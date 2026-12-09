@@ -54,7 +54,7 @@ def path (P : PrefixLaws) (s : ℝ) (v : State) : Option State := by
   classical
   exact if 0 ≤ s ∧ before (P.limit v) s then some (P.value v s) else none
 
-private theorem prefix3 (P : PrefixLaws) (v : State) {a b : ℝ}
+theorem prefix3 (P : PrefixLaws) (v : State) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (window : a+b ≤ 2*tau) (existsAt : before (P.limit v) b)
     (hi : distance3 v.val ≤ h3Radius a) :
     distance3 (P.value v b).val ≤ h3Radius (a+b) := by

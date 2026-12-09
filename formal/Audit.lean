@@ -416,6 +416,30 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.PeriodicIVP.successor
 #print axioms Toromi.PeriodicIVP.procedure
 #print axioms Toromi.PeriodicIVP.opposite_absolute
+#print axioms Toromi.MaximalFourier.restart_agrees
+#print axioms Toromi.OpeningWeight.sobolev_fourier
+#print axioms Toromi.OpeningWeight.original_interval
+#print axioms Toromi.OpeningPolynomial.residue_equation
+#print axioms Toromi.OpeningError.prefix_l2
+#print axioms Toromi.OpeningError.original_l2
+#print axioms Toromi.TorusSeries.multiply
+#print axioms Toromi.TorusExtraction.extract_velocity
+#print axioms Toromi.TorusCalculus.transport
+#print axioms Toromi.TorusPressure.physical_gradient
+#print axioms Toromi.TorusTime.physical_derivative
+#print axioms Toromi.TorusSmooth.velocity
+#print axioms Toromi.DoubledShear.original_velocity
+#print axioms Toromi.DoubledShear.momentum
+#print axioms Toromi.DoubledShear.physical_conditions
+#print axioms Toromi.DoubledShear.handoff
+#print axioms Toromi.DoubledShear.first_receiver
+#print axioms Toromi.DoubledShear.signed_rates
+#print axioms Toromi.DoubledShear.interval
+#print axioms Toromi.OpeningWeight.incoming_interval
+#print axioms Toromi.DoubledShear.exponential
+#print axioms Toromi.DoubledShear.spatial_smooth
+#check Toromi.DoubledShear.receiver
+#print axioms Toromi.DoubledShear.receiver
 
 open Lean in
 run_cmd

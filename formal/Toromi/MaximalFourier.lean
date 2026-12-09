@@ -151,5 +151,40 @@ def ivp (R : UniformLocal) : SameSolution.MaximalIVP where
       exact (not_lt_of_ge (upper (mem_image_of_mem _ ⟨hs.1,early.le⟩))) ((le_max_right C L).trans_lt high)
     exact ⟨s,⟨after,hs.2⟩,by rw [(value_at R (each s hs)).2]; exact (le_max_left C L).trans_lt high⟩
 
+private theorem shifted {U : ℝ → Hilbert} {a t : ℝ} (h : law U (a+t)) :
+    law (fun s => U (a+s)) t := by
+  have cont : Continuous (fun s : ℝ => a+s) := continuous_const.add continuous_id
+  obtain ⟨hu,h4,⟨s⟩⟩ := h
+  refine ⟨hu.comp cont.continuousAt,h4.comp (f := fun y => a+y) cont.continuousAt,⟨?_⟩⟩
+  refine {legal := s.legal, spatial := s.spatial, mode := s.mode, du := s.du,
+          equation := s.equation, right := ?_}
+  have d : HasDerivWithinAt (fun z : ℝ => a+z) 1 (Ici t) t := ((hasDerivAt_id t).const_add a).hasDerivWithinAt
+  simpa only [Function.comp_def,one_smul] using s.right.scomp t d
+    (fun z hz => add_le_add_right (show t ≤ z from hz) a)
+
+/-- Restarting from the true state at clock a gives the identical field at a+s
+on the common domain. This identifies the record receiver's path with the
+original IVP even when its initial data are described only by an enclosure. -/
+theorem restart_agrees (R : UniformLocal) (v : State) {a s : ℝ} (ha : 0 ≤ a) (hs : 0 ≤ s)
+    (old : before ((ivp R).limit v) (a+s))
+    (fresh : before ((ivp R).limit ((ivp R).value v a)) s) :
+    (ivp R).value ((ivp R).value v a) s = (ivp R).value v (a+s) := by
+  let v₂ := value R v a
+  obtain ⟨b,hb,hb'⟩ := (domain R v (a+s)).mp old
+  obtain ⟨c,hc,hc'⟩ := (domain R v₂ s).mp fresh
+  let T := min (b-a) c
+  have time : s < T := lt_min (by linarith) hc'
+  have left (x : ℝ) (hx : x ∈ Ico 0 T) : law (history R v) (a+x) := law_at R (add_nonneg ha hx.1)
+    ⟨b,hb,by linarith [hx.2.trans_le (min_le_left (b-a) c)]⟩
+  have right (x : ℝ) (hx : x ∈ Ico 0 T) := law_at R hx.1 (v := v₂)
+    ⟨c,hc,hx.2.trans_le (min_le_right (b-a) c)⟩
+  have atA : law (history R v) a := by simpa using left 0 ⟨le_rfl,hs.trans_lt time⟩
+  have start : history R v₂ 0 = (fun y => history R v (a+y)) 0 := by
+    simpa only [at_zero,add_zero] using (value_at R atA).2
+  have agree := unique 0 T (history R v₂) (fun y => history R v (a+y)) right
+    (fun x hx => shifted (left x hx)) start ⟨hs,time⟩
+  exact Subtype.ext ((value_at R (right s ⟨hs,time⟩)).1.trans
+    ((congrArg field agree).trans (value_at R (left s ⟨hs,time⟩)).1.symm))
+
 end
 end Toromi.MaximalFourier
