@@ -10,3 +10,5 @@ import Toromi.HeatHandoff
 import Toromi.Sobolev
 import Toromi.Scaling
 import Toromi.SobolevSeries
+import Toromi.HandoffBudget
+import Toromi.ShearBall

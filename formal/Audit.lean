@@ -321,6 +321,25 @@ import Lean.Util.CollectAxioms
 #check Toromi.ContinueReview.switch_review
 #print axioms Toromi.ContinueReview.switch_review
 
+#print axioms Toromi.ContinueReview.pays_iff
+#print axioms Toromi.ContinueReview.mixed_mode
+#print axioms Toromi.ContinueReview.phase_energy
+#print axioms Toromi.HandoffBudget.clock
+#print axioms Toromi.HandoffBudget.majorant
+#print axioms Toromi.HandoffBudget.switch
+#print axioms Toromi.HandoffBudget.comparison
+#print axioms Toromi.HandoffBudget.two_handoffs
+#print axioms Toromi.HandoffBudget.profiles
+#print axioms Toromi.HandoffBudget.fresh
+#print axioms Toromi.HandoffBudget.values
+#print axioms Toromi.ShearBall.difference
+#print axioms Toromi.ShearBall.enclose
+#print axioms Toromi.ShearBall.procedure
+#print axioms Toromi.ShearBall.refines
+#print axioms Toromi.ShearBall.two_handoffs
+#print axioms Toromi.ShearBall.snapshot
+#print axioms Toromi.ShearBall.schedule
+
 open Lean in
 run_cmd
   let env ← getEnv

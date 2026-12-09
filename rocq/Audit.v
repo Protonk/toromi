@@ -220,3 +220,10 @@ Print Assumptions Toromi.Collision.stretching_witness.
 From Toromi.Client Require Import ContinueReview.
 Check Toromi.Client.ContinueReview.switch_review.
 Print Assumptions Toromi.Client.ContinueReview.switch_review.
+Print Assumptions Toromi.Client.ContinueReview.pays_iff.
+Print Assumptions Toromi.Client.ContinueReview.mixed_mode.
+From Toromi Require Import HandoffBudget.
+Print Assumptions Toromi.HandoffBudget.clock.
+Print Assumptions Toromi.HandoffBudget.majorant.
+Print Assumptions Toromi.HandoffBudget.switch.
+Print Assumptions Toromi.HandoffBudget.values.
