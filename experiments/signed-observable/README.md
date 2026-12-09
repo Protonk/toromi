@@ -16,9 +16,11 @@ The Python calculation reads the published shear construction, recomputes all ni
 |---|---|
 | Select $\ell$, its sine polarization and the real test at $n$ | The verifier chooses fixed-coordinate linear functionals. The solution receives no input. |
 | Evaluate and group ordered routes | The verifier uses the full projected bilinear field. Tagging the $K$-pair changes only how the sum is reported. |
-| Read $Q$ along the opening prefixes | The original six-mode datum and the unforced dynamics supply the phase and amplitude. The enclosure and the weak equation justify the lower bound. |
+| Read $Q$ and $Z=-\operatorname{Im}\widehat u_z(\ell)$ along the opening prefixes | The original six-mode datum and the unforced dynamics supply the phase and polarization. The enclosure and the weak equation justify both lower bounds. |
 | Refine the packet at physical $\tau$ | The receiver stores a consequence proved for the existing state. Its time, velocity and background are carried by the original IVP. |
 | Test the refined packet | Two new initial data for independent IVPs have exactly the same $Q=d/192$ and opposite vertical imaginary components at $\ell$. Both obey the same packet. The only added rows are the documented conjugate pair at $\pm\ell$. |
 | Compare each witness trajectory to its own stationary initial polynomial | This is a proof reference for each witness. Its complete residual is $-\mathcal N(W)$, with checked squared norm at most $16$. The fluid still obeys the unforced equation. The original second-interval comparison continues to use its published 202-mode residual. |
+| Keep $Z\ge d/192$ with the refined packet | The original history supplies this bound. On the same flow it prices all four ordered routes touching $\pm\ell$, including the evolving partner at $(3,4,4)$. Their sum is at least $d/256$ through elapsed $d$. |
+| Change a competing pair in two test data | Both data keep the complete vector at $\ell$ fixed. An exact external calculation changes the $(2,1,2)$ pair and checks the opposite full rates. Each is a separate IVP for the paper comparison. |
 
-The missing input for the original third query is a signed polarization estimate and a margin over all other ordered products at the chosen physical time. [Open questions](../../OPEN-QUESTIONS.md)
+The missing input for the original third query is a signed margin for the sum of the other products at the chosen physical time. [Four-route theorem](../../formal/Toromi/ProducedPolarization.lean) · [Open questions](../../OPEN-QUESTIONS.md)

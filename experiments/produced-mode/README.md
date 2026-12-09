@@ -57,4 +57,4 @@ The public check exited zero after both kernels rejected all fifteen corruptions
 
 ### Additional information from the original history
 
-The opening prefixes of the same solution prove $Q(u(\tau))\ge\tau^3/192$. A receiver can add this one-sided entry to this episode's packet. The published counterexample for the packet as originally specified still applies. [Refinement, realization and uniform conclusion](../../notes/signed-observable.md#two-matched-comparisons)
+The opening prefixes of the same solution prove $Q(u(\tau))\ge\tau^3/192$. A receiver can add this one-sided entry to this episode's packet. The same opening error inside another signed equation also bounds $-\operatorname{Im}\widehat u_z(\ell)$. Carrying both comparisons lets a receiver certify a positive summed contribution from the produced Fourier pair into $(2,2,2)$. The original packet still has its two opposed realizations. [Refinement, realization and uniform conclusion](../../notes/signed-observable.md#two-matched-comparisons)

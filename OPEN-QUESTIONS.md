@@ -1,10 +1,10 @@
 # Open questions
 
-## Which polarization does the original history deliver at the third input?
+## What do the other routes contribute at the third frequency?
 
 The original doubled-shear history supplies $Q(u(t))\ge t^3/192$ through $\tau$. Adding $Q(v)\ge\tau^3/192$ to the joint record lets a fresh receiver certify a positive absolute reading at $\ell=(1,2,2)$ through elapsed $d=\tau^3$. The old joint record still has two realizations with opposite absolute signs at $d$. [Opening and refined packet](notes/signed-observable.md#what-the-opening-history-supplies) · [Old counterexamples](formal/Toromi/AbsoluteReading.lean)
 
-The frozen third product reads $\operatorname{Re}(\widehat{B(u,u)}_y-\widehat{B(u,u)}_z)$ at $n=(2,2,2)$. At the reference background its two tagged orders sum to $-4A\operatorname{Im}\widehat u_z(\ell)$. Two refined-packet states with the same positive $Q$ have opposite **complete rates throughout the window**. What sign does the original history supply for that polarization relative to its actual partner? To settle the original third rate, price the changing partner, the $\ell$ conjugate route and every competing product into $n$. [Specified test](spec/signed-observable.md) · [Opposed solutions](notes/signed-observable.md#the-third-product-needs-a-different-component)
+The original history also supplies $-\operatorname{Im}\widehat u_z(\ell)\ge d/192$ at receipt. For every state carrying this bound and the refined packet, the four ordered products touching $\pm\ell$ contribute at least $d/256$ to the complete real nonlinear reading $S$ at $n=(2,2,2)$ throughout $0\le s\le d$. The changing background and conjugate partner are priced. Can the original opening history give a signed lower bound for the **remaining routes** at $t=\tau+d$? A bound strictly above $-d/256$ would suffice. Two solutions with the same $Q$ already give opposite complete rates in Lean. A further exact-arithmetic pair keeps the entire $\ell$ coefficient fixed and changes a competing input at $(2,1,2)$. [Specified test](spec/signed-observable.md) · [Polarization, other routes and evidence levels](notes/signed-observable.md#what-enters-the-third-product-on-the-original-flow)
 
 ## Which regularity statement remains on paper?
 
