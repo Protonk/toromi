@@ -171,5 +171,38 @@ theorem test_equations (x : Point) (j : Fin 3) :
     norm_num [Fin.sum_univ_three,key,vector,Matrix.cons_val_two,phiComponent]
     ring
 
+/-- A finite real test in one Laplace eigenspace. All observations and both
+enclosures use normalized spatial integration. Each projected reference
+coefficient retains its sign. Summing the single-wave prices is sufficient. -/
+theorem eigenfunction_lower {ι : Type*} [Fintype ι] (k : ι → Lattice) (w : ι → CVec)
+    {eigenvalue : ℝ} (shell : ∀ i, length (k i)^2 = eigenvalue)
+    (transverse : ∀ i, inner ℂ (w i) (freq (k i)) = 0)
+    (C : ι → ℝ) (price : ∀ i, length (k i)*‖w i‖ ≤ C i)
+    (v : State) {start T : ℝ} (h0 : 0 ≤ start) (hT : 0 ≤ T)
+    (live : before (PeriodicIVP.flow.limit v) (start+T)) (V : ℝ → State) (B E : ℝ → ℝ)
+    (size : ∀ r ∈ Icc 0 T, norm2 (V r).val ≤ B r)
+    (close : ∀ r ∈ Icc 0 T, error2 (PeriodicIVP.flow.value v (start+r)).val (V r).val ≤ E r)
+    (integrable : ∀ i, IntervalIntegrable (fun r => Real.exp (-(T-r)*eigenvalue)*
+      (quadrature (w i) (bilinear (V r).val (V r).val (k i))-C i*(2*B r+E r)*E r)) volume 0 T) :
+    let observed (a : State) := ∑ i, mean (fun x => ∑ j, velocity a.val j x * waveTest (k i) (w i j) x)
+    (∫ r in (0:ℝ)..T, Real.exp (-(T-r)*eigenvalue)*((∑ i, quadrature (w i) (bilinear (V r).val (V r).val (k i)))-
+        (∑ i, C i)*(2*B r+E r)*E r)) ≤
+      observed (PeriodicIVP.flow.value v (start+T)) - Real.exp (-T*eigenvalue)*observed (PeriodicIVP.flow.value v start) := by
+  classical
+  let f i (r : ℝ) := Real.exp (-(T-r)*eigenvalue)*
+    (quadrature (w i) (bilinear (V r).val (V r).val (k i))-C i*(2*B r+E r)*E r)
+  have bound i := reference_lower v (k i) (w i) (transverse i) (price i) h0 hT live
+    (fun r => (V r).val) B E (fun r _ => (V r).property)
+    (fun r hr => (norms (V r) (V r)).1 ▸ size r hr)
+    (fun r hr => (norms _ _).2 ▸ close r hr)
+    (by simpa only [shell] using integrable i)
+  have point (a : State) i := spatial_pair (k i) (w i) a.val a.property.1.2.1 (absolute0 a)
+  have le := Finset.sum_le_sum (s := Finset.univ) (fun i _ => bound i)
+  simp only [shell] at le
+  change (∑ i, ∫ r in (0:ℝ)..T, f i r) ≤ _ at le
+  rw [←intervalIntegral.integral_finsetSum (fun i _ => integrable i : ∀ i ∈ Finset.univ,
+    IntervalIntegrable (f i) volume 0 T)] at le
+  simpa only [f,point,Finset.sum_sub_distrib,←Finset.mul_sum,←Finset.sum_mul] using le
+
 end
 end Toromi.NativeObservable

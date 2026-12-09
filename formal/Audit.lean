@@ -16,6 +16,7 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.SignedObservable.reference_lower
 #print axioms Toromi.NativeObservable.equation
 #print axioms Toromi.NativeObservable.lower
+#print axioms Toromi.NativeObservable.eigenfunction_lower
 #print axioms Toromi.NativeObservable.endpoint_enclosure
 #print axioms Toromi.NativeObservable.geometry
 #print axioms Toromi.NativeObservable.original_opening
