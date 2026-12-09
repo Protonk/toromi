@@ -27,6 +27,10 @@ Two smooth unforced velocities agree on the entire energy spectrum and on all ve
 
 Follow the doubled three-shear solution to $\tau=1/32768$. Its new Fourier pair at $(1,1,2)$ now interacts with the background. At $(1,2,2)$ read the imaginary part of the second component minus the third. For every $0<s\le\tau^3$, this reading exceeds its inherited heat evolution by at least $s\tau^2/64$. The two orders containing the first pair contribute at least $\tau^2/10$ to the instantaneous nonlinear rate. A fresh receiver can certify the gain from the joint record, although two admissible fields keep opposite absolute signs at the new key. Lean proves the gain on the original unforced solution and verifies its strong lifespan through $3\tau$. [Second interaction and proof levels](notes/produced-mode-successor.md) · [Reproduction and audit](experiments/produced-mode/README.md)
 
+## A signed reading from the opening history
+
+For the same velocity and the same reading at $(1,2,2)$, the opening history already gives $Q(u(t))\ge t^3/192$ for $0\le t\le\tau$. Its reference has zero reading at every one of these times. Testing the **equation** against $(0,-1,1)\sin(x+2y+2z)$ lets the signed reference nonlinearity and the existing error enclosure certify the sign. A fresh receiver who also receives this baseline obtains an absolute lower bound on the second interval. Two such receivers can still require opposite answers for the full nonlinear rate at $(2,2,2)$, even at elapsed time $d$. [Spatial estimate, comparison and counterexample](notes/signed-observable.md) · [Formal claims](CLAIMS.md#signed-work-on-the-original-opening-history)
+
 ## Reproduce
 
 Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2. The first full run fetches the checked-in mathlib revision and its pinned dependencies into this checkout, then downloads the mathlib proof objects needed by the imports. A populated checkout can run offline.
@@ -36,6 +40,7 @@ python3 experiments/phase-pair/reproduce.py
 python3 experiments/three-shear/reproduce.py
 python3 experiments/continuation/reproduce.py
 python3 experiments/produced-mode/reproduce.py --routes
+python3 experiments/signed-observable/reproduce.py
 ulimit -Sn 16384
 LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```

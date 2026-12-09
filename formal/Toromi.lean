@@ -13,3 +13,5 @@ import Toromi.SobolevSeries
 import Toromi.HandoffBudget
 import Toromi.ShearBall
 import Toromi.DoubledShear
+import Toromi.NativeObservable
+import Toromi.ThirdInput

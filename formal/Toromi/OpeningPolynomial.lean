@@ -112,7 +112,7 @@ private theorem decode_product (k : Lattice) (x y : State) :
     simp
   · rw [smul_smul,inv_mul_cancel₀ (pow_ne_zero 2 (zero_lt_one.trans_le (frequency_gap zero)).ne'),one_smul]
 
-private theorem expanded (t : ℝ) (k : Lattice) :
+theorem expanded (t : ℝ) (k : Lattice) :
     let b (X Y : Poly) := coefficients (Sparse.B X Y) k
     PeriodicStability.bilinear (ref t) (ref t) k =
       b A A + t • (b A D + b D A) + t^2 • (b A H + b D D + b H A) +

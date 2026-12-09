@@ -1,0 +1,82 @@
+# A lower bound for signed Fourier work
+
+Take the unique strong unforced solution on the normalized $2\pi$-periodic torus, with viscosity one. For $\ell=(1,2,2)$ set $\phi=(0,-1,1)\sin(\ell\cdot x)$. What sign does $\langle u,\phi\rangle$ have at the first handoff? The quadratic opening approximation gives exactly zero there. Its nonlinear term answers the question.
+
+## A signed estimate on an existing interval
+
+Let $u$ be a strong solution on $[t_0,t_0+s]$ with enough regularity to test its equation. Let $\phi$ be a smooth real divergence-free Laplace eigenfunction with $-\Delta\phi=\lambda\phi$, and use the spatial average as inner product. Write $Q(v)=\langle v,\phi\rangle$ and $F(v)=Q(-\mathbb P((v\cdot\nabla)v))$. Suppose a divergence-free reference $V(r)$ has $\|V(r)\|_2\le B(r)$, $\|u(t_0+r)-V(r)\|_2\le E(r)$ for every $0\le r\le s$. Write $C=\|\nabla\phi\|_{\infty,\mathrm{op}}$, or take any upper bound. If the lower integrand is integrable, then
+
+$$
+ Q(u(t_0+s))-e^{-\lambda s}Q(u(t_0))\ \ge\
+ \int_0^s e^{-\lambda(s-r)}\left\{F(V(r))-C[2B(r)+E(r)]E(r)\right\}\,dr .
+$$
+
+Indeed, periodic integration by parts gives $\langle\nabla p,\phi\rangle=-\langle p,\operatorname{div}\phi\rangle=0$. The projector is self-adjoint and fixes $\phi$. The diffusion pairs to $-\lambda Q(u)$, and incompressibility gives
+$$
+ F(v)=\left\langle \sum_{i,j}v_i v_j\partial_i\phi_j\right\rangle.
+$$
+With $e=u-V$, the difference of the two tensor products is $e\otimes V+V\otimes e+e\otimes e$. The operator norm bounds each contraction pointwise. Spatial Cauchy–Schwarz gives $|F(u)-F(V)|\le C(2\|V\|_2+\|e\|_2)\|e\|_2$. Multiply $q'+\lambda q=F(u)$ by the positive integrating factor and integrate. The computed $F(V)$ keeps its sign. Taking its absolute value at this step would remove the lower bound on the main contribution.
+
+For $\phi=\operatorname{Re}(w e^{ik\cdot x})$, real velocities and the two conjugate Fourier partners give $Q(v)=\operatorname{Re}(\overline w\cdot\widehat v(k))$. Here $w=(0,i,-i)$, $\lambda=9$, $Q(v)=\operatorname{Im}(\widehat v_y(\ell)-\widehat v_z(\ell))$, and $\|\phi\|_2=1$. The gradient is the rank-one map $h\mapsto(0,-1,1)(\ell\cdot h)\cos(\ell\cdot x)$, of norm at most $3\sqrt2<9/2$. The weak integrand is $(u_x+2u_y+2u_z)(u_z-u_y)\cos(\ell\cdot x)$. Expanding this product into its absolutely summable series gives the complete ordered Fourier sum after testing the Leray projection. Pressure still acts on the full velocity field. The observable is a signed velocity quadrature.
+
+In Lean the single-wave theorem takes any transverse $w$, output $k$, and a time strictly in the maximal strong IVP's domain. Its Fourier allowance uses $C\ge |k|\|w\|_2$. The specialization above takes **normalized spatial integrals** as its size, discrepancy, signed forcing and conclusion. The kernel checks their Fourier identities including Parseval, the weak integral, the right-time equation, and the integrating factor. The first displayed statement for an arbitrary smooth eigenfunction is the paper extension by the same integration-by-parts proof. [Fourier theorem](../formal/Toromi/SignedObservable.lean) · [Normalized pairing and weak work](../formal/Toromi/ObservablePairing.lean) · [Spatial theorem](../formal/Toromi/NativeObservable.lean)
+
+### How to supply the interval and enclosure
+
+Morosi and Pizzocchero, Definition 4.4 and Proposition 4.5, take $n>d/2+1$. For the present mean-zero problem use $n=3$, data in $H^5_{\Sigma0}$, and an approximation in $C H^5_{\Sigma0}\cap C^1 H^3_{\Sigma0}$. Use continuous nonnegative bounds on $H^3,H^4$ growth and the $H^3$ residual, and an initial $H^3$ error bound $\delta$. A nonnegative continuous control $\mathcal R$ with the prescribed Dini comparison and $\mathcal R(0)\ge\delta$ gives existence and the $H^3$ distance estimate on their control interval $t<T_c$. In the differential case one requires
+$$
+ \mathcal R'\ge-\nu\mathcal R+(G_3D_3+K_3D_4)\mathcal R+G_3\mathcal R^2+\eta .
+$$
+Their orthonormal characters in unnormalized volume multiply both our coefficients and our homogeneous norms by $(2\pi)^{3/2}$. Divide a source-normalized radius by that factor to obtain our $H^3$ radius. The mean-zero spectral gap then bounds our $L^2$ error. Our normalized nonlinear constants and the already proved IVP give another route to such a packet. Either route leaves the approximation available for signed evaluation. In the example below the already established relative-energy $L^2$ radius is sharper. [Morosi–Pizzocchero, v1, §§3–5](https://arxiv.org/pdf/1104.3832v1) · [Toromi constants and normalization](continuation-estimate.md)
+
+## What the opening history supplies
+
+Let $a=(\cos 2z,\cos x,\cos y)$, $D=J_1$, $H=J_2/2$, $U(t)=a+tD+t^2H$, $\tau=2^{-15}$ and $d=\tau^3$. Each table entry is the signed work of a full ordered product, after pressure projection at $\ell$. Rows are the advector.
+
+| $Q(B(\mathrm{row},\mathrm{column}))$ | $a$ | $D$ | $H$ |
+|---|---:|---:|---:|
+| $a$ | 0 | 0 | $1/4$ |
+| $D$ | 0 | $-1/8$ | 0 |
+| $H$ | $1/16$ | $9/16$ | $-147/128$ |
+
+All three **vector** coefficients at $\ell$ vanish in $a,D,H$. Collecting the table gives the identity for every real $t$
+$$
+ F(U(t))=\tfrac3{16}t^2+\tfrac9{16}t^3-\tfrac{147}{128}t^4 .
+$$
+On $[0,\tau]$, $9/16-147t/128\ge0$. The complete signed quadratic term is $3/16$. The tagged and untagged routes into this coefficient are available from the published pair calculation. The two tagged orders contribute $1/4-1/16=3/16$. The three untagged terms contribute $0-1/8+1/8=0$. [Opening arrays](../formal/Toromi/ObservableRows.lean) · [Full route table](../experiments/produced-mode/README.md)
+
+The initial squared norm is $3/2$. The absolute-coordinate sums of $D,H$ are $10,29$; the $|k|_1$-weighted sums are $21,163/2$. All active frequencies are nonzero, hence the latter majorize the former. Either pair proves $\|U(t)\|_2\le123/100+21t+(163/2)t^2<5/4$. The published bound on the same solution and the same prefixes is $E(t)\le(1264/3)t^3\le1/6$. The quoted test price gives $(9/2)(2\cdot5/4+1/6)=12$, so the nonlinear discrepancy is at most $5056t^3$. Thus
+$$
+ F(u(t))\ge(3/16-5056t)t^2,\qquad 3/16-5056\tau=17/512>1/32.
+$$
+The original reading is zero. Since $e^{-9(t-r)}\ge1-9\tau\ge1/2$ for $0\le r\le t\le\tau$, the integrating factor gives
+$$
+ Q(u(t))\ge \tfrac12\int_0^t r^2/32\,dr=t^3/192.
+$$
+This proves strict positivity at every positive opening time. In particular it gives a baseline during the first interval, before the certified participation of the $K=(1,1,2)$ pair during the second. [Original-solution proof](../formal/Toromi/OpeningObservable.lean)
+
+## Two matched comparisons
+
+* **Same instantaneous query, different retained information.** In the coarse $H^3$ ball about $U_\tau$, the center and its $K$-pair reversal have identical modewise energies. Their complete $F$ readings satisfy respectively $F(U_\tau)\ge(3/16-1/1000)\tau^2$ and $F(\mathrm{flip}\,U_\tau)\le-(3/16-1/1000)\tau^2$. The joint packet excludes this reversal by its tighter $L^2$ bound. Flipping snapshots along the actual short trajectory also reverses the rate with checked margins $\pm\tau^2/32$. A flipped snapshot serves as an algebraic comparison. [Finite rates](../formal/Toromi/ProducedMode.lean) · [Snapshot comparison](../formal/Toromi/DoubledShear.lean)
+* **Same original solution, same opening error, two deductions.** Direct Cauchy–Schwarz gives $-E(t)\le Q(u(t))\le E(t)$, because $Q(U(t))=0$ and $\|\phi\|_2=1$. At receipt the older packet has two realizations attaining $\pm(1264/3)d$, with opposite signs persisting at elapsed $d$. Retaining the time dependence and applying the same error estimate to $F(u)-F(U)$ before integration gives $Q(u(t))\ge t^3/192$. Its integrated discrepancy is at most $1264t^4$. This latter deduction uses the original datum and every opening prefix. [Opposed old realizations](../formal/Toromi/AbsoluteReading.lean) · [Opening comparison](../formal/Toromi/OpeningObservable.lean)
+
+A fresh receiver may now keep the old joint record **and** $Q(v)\ge d/192$. The actual $u(\tau)$ realizes that condition. For every realization the published uniform gain gives
+$$
+ Q(u_v(s))\ge e^{-9s}d/192+s\tau^2/64,\qquad 0\le s\le d .
+$$
+For the original history $u_v(s)=u(\tau+s)$ by uniqueness and the existing full-field handoff. The old packet still has its two incompatible absolute answers. The strong clock through $3\tau$, the interaction window $d$, the constant reference on that window, and its complete 202-mode residual all retain their published roles. Spatial smoothness and the pointwise right-time equation are kernel results. Joint smoothness of all mixed derivatives on the closed original episode has a paper proof. [Refined realization and uniform theorem](../formal/Toromi/OpeningObservable.lean) · [Same-solution handoff](../formal/Toromi/DoubledShear.lean)
+
+## The third product needs a different component
+
+The frozen candidate asks for the positive **instantaneous nonlinear rate** $S(v)=\operatorname{Re}(\widehat{B(v,v)}_y(n)-\widehat{B(v,v)}_z(n))$ at elapsed time $d$, $n=(2,2,2)=\ell+(1,0,0)$. The test $(0,1,-1)$ is transverse to $n$. The reference partner at $(1,0,0)$ is $A e_y$, $A=(1-\tau/2)^2/2$. At receipt the two orders with $z=\widehat v(\ell)$ read $2A Q(v)$ and $A\operatorname{Im}z_x$. Since $z_x+2z_y+2z_z=0$, their sum is $-4A\operatorname{Im}z_z$. The counterpropagating partner at $(3,4,4)$ is absent in the two witness polynomials. The fluid can generate that partner at later times.
+
+Put $\gamma=d/192$ and let $b=60d$ or $-60d$. In two copies of $U_\tau$, add $z=i(-2(y+b),y,b)$ at $\ell$, $y=b+\gamma$, and add the conjugate at $-\ell$. Both satisfy the complete refined packet and both have **exactly** $Q=\gamma$. The four pre-existing routes into $n$ contribute $3\tau^4/16$, the two new routes contribute $-4Ab$. The reproducer lists all six, including the zero route.
+
+| $\operatorname{Im} z_z/d$ | $Q/d$ | Full $S/d$ at receipt | Full $S/d$ through $s=d$ |
+|---:|---:|---:|---:|
+| $60$ | $1/192$ | $-64422540303/536870912$ | $\le-41$ |
+| $-60$ | $1/192$ | $64422546447/536870912$ | $\ge41$ |
+
+For the last column, evolve each witness from its own datum $W$ by the same unforced IVP. Its refined record supplies the required lifespan. Use $W$ as a stationary reference for this comparison. The exact full field satisfies $\|\mathcal N(W)\|_2\le4$, $\|\nabla W\|_{\infty,\mathrm{op}}\le5$ and $\|W\|_2^2\le3/2$. The squared error $Y=\|u_W-W\|_2^2$ starts at zero and obeys $Y'\le10Y+8\sqrt Y$. The positive comparison $L(s)=d+5s\le6d<1/5$ has $10L^2+8L<10L=(L^2)'$. Right-derivative comparison gives $\sqrt Y\le6d$ throughout. Applying the single-mode estimate with $|n|\|(0,1,-1)\|=\sqrt{24}<5$ costs at most $5(2\cdot5/4+6d)6d\le78d$. Each starting magnitude exceeds $119d$. This controls all newly generated routes on the entire interval. [Witnesses, membership and evolution](../formal/Toromi/ThirdInput.lean) · [Exact reproduction](../experiments/signed-observable/reproduce.py)
+
+Thus the refined record authorizes the positive absolute reading at $\ell$ even at the output time. Its realizations require incompatible answers to the specified third query at the same time. The next original-history estimate is a signed bound for $\operatorname{Im}\widehat u_z(\ell)$ relative to the actual background, together with the other routes into $n$ and their error allowance. Neither witness identifies the original trajectory's third sign.

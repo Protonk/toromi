@@ -227,6 +227,8 @@ def main():
         run([sys.executable, ROOT / "experiments/continuation/reproduce.py"],
             report=report / "continuation-arithmetic.txt")
         run([sys.executable, SUCCESSOR / "reproduce.py", "--routes"], report=report / "successor-arithmetic.txt")
+        run([sys.executable, ROOT / "experiments/signed-observable/reproduce.py"],
+            report=report / "signed-observable-arithmetic.txt")
         for fixture in json.loads((EPISODE / "corruptions.json").read_text()):
             inputs(fixture)
             lean("Rejection", dest=report / f"{fixture}-lean-assumptions.txt")

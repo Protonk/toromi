@@ -1,0 +1,16 @@
+Signed-observable public replay
+Published input revision c78bd90bdec789ac34533494ab1f29e7973441d6
+Specification and fixed third query 21ec61192c775f0ffeb9b67643f41cddeb80c5bb
+
+Reproduce in a checkout with the pinned toolchains
+  ulimit -Sn 16384
+  LEAN_NUM_THREADS=2 ./scripts/check.sh
+
+Inspect all ordered routes independently
+  python3 experiments/signed-observable/reproduce.py
+
+The public gate uses ordinary Lean proof elaboration and leanchecker replay.
+It rechecks each Rocq library and reviewer with rocq check. The mathematical
+finite inputs are reconstructed by the two kernels from their own Fourier
+operators. The source has no new externally supplied coefficient tables.
+The preceding episode's durable report is experiments/produced-mode/proof-report.txt.

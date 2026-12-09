@@ -16,11 +16,13 @@ def squareSummable (u : Field) := Summable (fun k => ‖u k‖^2)
 theorem read_inner (z : CVec) : (inner ℂ test z).re = read z := by
   simp [test, read, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, Complex.mul_re, sub_eq_add_neg]
 
-theorem pressure (z : CVec) : read (projection key z) = read z := by
-  rw [← read_inner, pressure_pair, read_inner]
+theorem test_transverse : inner ℂ test (freq key) = 0 := by
   norm_num [key, test, freq, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, Matrix.cons_val_two]
 
-private theorem geometry : length key = 3 ∧ ‖test‖ ≤ 3/2 := by
+theorem pressure (z : CVec) : read (projection key z) = read z := by
+  rw [← read_inner, pressure_pair key z test test_transverse, read_inner]
+
+theorem geometry : length key = 3 ∧ ‖test‖ ≤ 3/2 := by
   constructor
   · norm_num [length,key,vector,EuclideanSpace.norm_eq,Fin.sum_univ_three, Matrix.cons_val_two]
     exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).mpr (by norm_num)
@@ -46,45 +48,68 @@ theorem term_bound (a b : CVec) : |term a b| ≤ (9/2)*‖a‖*‖b‖ := by
   apply h.trans
   nlinarith [mul_le_mul_of_nonneg_left geometry.2 (mul_nonneg (norm_nonneg a) (norm_nonneg b))]
 
-private theorem finite_bound (a b : Field) (ha : squareSummable a) (hb : squareSummable b)
+def modeSum (k : Lattice) (w : CVec) (a b : Field) :=
+  ∑' p, work k (a p) (b (k-p)) w
+
+private theorem bounded_term (k : Lattice) (w : CVec) {C : ℝ} (price : length k * ‖w‖ ≤ C) (a b : CVec) :
+    |work k a b w| ≤ C*‖a‖*‖b‖ := by
+  calc _ ≤ length k * ‖a‖ * ‖b‖ * ‖w‖ := work_bound k a b w
+       _ = (length k * ‖w‖)*‖a‖*‖b‖ := by ring
+       _ ≤ _ := by gcongr
+
+private theorem finite_bound (k : Lattice) (w : CVec) {C : ℝ} (price : length k * ‖w‖ ≤ C)
+    (a b : Field) (ha : squareSummable a) (hb : squareSummable b)
     (S : Finset Lattice) :
-    (∑ p ∈ S, |term (a p) (b (key-p))|) ≤ (9/2)*l2 a*l2 b := by
+    (∑ p ∈ S, |work k (a p) (b (k-p)) w|) ≤ C*l2 a*l2 b := by
   have lo : Real.sqrt (∑ p ∈ S, ‖a p‖^2) ≤ l2 a :=
     Real.sqrt_le_sqrt (ha.sum_le_tsum S (fun p _ => sq_nonneg ‖a p‖))
-  have reindex : (∑ p ∈ S, ‖b (key-p)‖^2) =
-      ∑ p ∈ S.image (fun j => key-j), ‖b p‖^2 := by
+  have reindex : (∑ p ∈ S, ‖b (k-p)‖^2) =
+      ∑ p ∈ S.image (fun j => k-j), ‖b p‖^2 := by
     rw [Finset.sum_image]
     intro i _ j _ eq
     exact sub_right_injective eq
-  have hi : Real.sqrt (∑ p ∈ S, ‖b (key-p)‖^2) ≤ l2 b := by
+  have hi : Real.sqrt (∑ p ∈ S, ‖b (k-p)‖^2) ≤ l2 b := by
     rw [reindex]
     exact Real.sqrt_le_sqrt (hb.sum_le_tsum _ (fun p _ => sq_nonneg ‖b p‖))
   calc
-    _ ≤ ∑ p ∈ S, (9/2)*(‖a p‖*‖b (key-p)‖) := sum_le_sum (fun p _ => by
-      simpa only [mul_assoc] using term_bound (a p) (b (key-p)))
-    _ = (9/2)* ∑ p ∈ S, ‖a p‖*‖b (key-p)‖ := (mul_sum ..).symm
-    _ ≤ (9/2)*(l2 a*l2 b) := by
-      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    _ ≤ ∑ p ∈ S, C*(‖a p‖*‖b (k-p)‖) := sum_le_sum (fun p _ => by
+      simpa only [mul_assoc] using bounded_term k w price (a p) (b (k-p)))
+    _ = C* ∑ p ∈ S, ‖a p‖*‖b (k-p)‖ := (mul_sum ..).symm
+    _ ≤ C*(l2 a*l2 b) := by
+      apply mul_le_mul_of_nonneg_left _ ((mul_nonneg (norm_nonneg _) (norm_nonneg _)).trans price)
       exact (Real.sum_mul_le_sqrt_mul_sqrt S _ _).trans
         (mul_le_mul lo hi (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
     _ = _ := by ring
 
-theorem absolute (a b : Field) (ha : squareSummable a) (hb : squareSummable b) :
-    Summable (fun p => |term (a p) (b (key-p))|) ∧
-    |reading a b| ≤ (9/2)*l2 a*l2 b := by
-  have bound := finite_bound a b ha hb
-  have hs := summable_of_sum_le (fun p => abs_nonneg (term (a p) (b (key-p)))) bound
+theorem mode_absolute (k : Lattice) (w : CVec) {C : ℝ} (price : length k * ‖w‖ ≤ C)
+    (a b : Field) (ha : squareSummable a) (hb : squareSummable b) :
+    Summable (fun p => |work k (a p) (b (k-p)) w|) ∧
+    |modeSum k w a b| ≤ C*l2 a*l2 b := by
+  have bound := finite_bound k w price a b ha hb
+  have hs := summable_of_sum_le (fun p => abs_nonneg (work k (a p) (b (k-p)) w)) bound
   refine ⟨hs, ?_⟩
-  have h := norm_tsum_le_tsum_norm (f := fun p => term (a p) (b (key-p)))
+  have h := norm_tsum_le_tsum_norm (f := fun p => work k (a p) (b (k-p)) w)
     (by simpa only [Real.norm_eq_abs] using hs)
   simp only [Real.norm_eq_abs] at h
   exact h.trans (Real.tsum_le_of_sum_le (fun p => abs_nonneg _) bound)
 
-private theorem term_delta (a b c d : CVec) :
-    term a b - term c d = term (a-c) b + term c (b-d) := by
-  simp only [term,work,inner_sub_right,Complex.sub_re,Complex.mul_re,Complex.mul_im,
+private theorem work_delta (k : Lattice) (w a b c d : CVec) :
+    work k a b w - work k c d w = work k (a-c) b w + work k c (b-d) w := by
+  simp only [work,inner_sub_right,Complex.sub_re,Complex.mul_re,Complex.mul_im,
     Complex.sub_im]
   ring
+
+
+theorem fixed_price : length key * ‖test‖ ≤ 9/2 := by
+  rw [geometry.1]
+  linarith [geometry.2]
+
+theorem absolute (a b : Field) (ha : squareSummable a) (hb : squareSummable b) :
+    Summable (fun p => |term (a p) (b (key-p))|) ∧
+    |reading a b| ≤ (9/2)*l2 a*l2 b := mode_absolute key test fixed_price a b ha hb
+
+private theorem term_delta (a b c d : CVec) :
+    term a b - term c d = term (a-c) b + term c (b-d) := work_delta key test a b c d
 
 theorem difference (u v : Field) (hu : squareSummable u) (hv : squareSummable v)
     (he : squareSummable (u-v)) :
@@ -100,26 +125,33 @@ theorem difference (u v : Field) (hu : squareSummable u) (hv : squareSummable v)
     (absolute _ _ hv he).2).trans (le_of_eq (by ring)))
 
 /-- A centered bound avoids reconstructing the norm of the exact solution. -/
-theorem centered_difference (u v : Field) (hu : squareSummable u) (hv : squareSummable v)
+theorem mode_centered (k : Lattice) (w : CVec) {C : ℝ} (price : length k * ‖w‖ ≤ C)
+    (u v : Field) (hu : squareSummable u) (hv : squareSummable v)
     (he : squareSummable (u-v)) :
-    |reading u u - reading v v| ≤ (9/2)*(2*l2 v+l2 (u-v))*l2 (u-v) := by
+    |modeSum k w u u - modeSum k w v v| ≤ C*(2*l2 v+l2 (u-v))*l2 (u-v) := by
   let e := u-v
   have summ (a b : Field) (a' : squareSummable a) (b' : squareSummable b) :
-      Summable (fun p => term (a p) (b (key-p))) := (absolute a b a' b').1.of_abs
-  have split : reading u u - reading v v = reading e e + reading e v + reading v e := by
-    simp only [reading, ← (summ u u hu hu).tsum_sub (summ v v hv hv),
+      Summable (fun p => work k (a p) (b (k-p)) w) := (mode_absolute k w price a b a' b').1.of_abs
+  have split : modeSum k w u u - modeSum k w v v = modeSum k w e e + modeSum k w e v + modeSum k w v e := by
+    simp only [modeSum, ← (summ u u hu hu).tsum_sub (summ v v hv hv),
       ← (summ e e he he).tsum_add (summ e v he hv),
       ← ((summ e e he he).add (summ e v he hv)).tsum_add (summ v e hv he)]
     apply tsum_congr
     intro p
-    simp only [e,Pi.sub_apply,term,work,inner_sub_right,Complex.sub_re,
+    simp only [e,Pi.sub_apply,work,inner_sub_right,Complex.sub_re,
       Complex.mul_re,Complex.mul_im,Complex.sub_im]
     ring
   rw [split]
   apply (abs_add_le ..).trans
-  have one := (abs_add_le (reading e e) (reading e v)).trans
-    (add_le_add (absolute _ _ he he).2 (absolute _ _ he hv).2)
-  exact (add_le_add one (absolute _ _ hv he).2).trans (le_of_eq (by ring))
+  have one := (abs_add_le (modeSum k w e e) (modeSum k w e v)).trans
+    (add_le_add (mode_absolute k w price _ _ he he).2 (mode_absolute k w price _ _ he hv).2)
+  exact (add_le_add one (mode_absolute k w price _ _ hv he).2).trans (le_of_eq (by ring))
+
+
+theorem centered_difference (u v : Field) (hu : squareSummable u) (hv : squareSummable v)
+    (he : squareSummable (u-v)) :
+    |reading u u - reading v v| ≤ (9/2)*(2*l2 v+l2 (u-v))*l2 (u-v) :=
+  mode_centered key test fixed_price u v hu hv he
 
 theorem coefficient_le (u : Field) (hu : squareSummable u) (k : Lattice) : ‖u k‖ ≤ l2 u := by
   have le := hu.sum_le_tsum {k} (fun i _ => sq_nonneg ‖u i‖)

@@ -54,3 +54,7 @@ The inventory at the proof revision covers 2,545 declarations in 77 Lean library
 `leanchecker -v Toromi` replayed the modules in the inventory and the root import, followed by separate replays of the four positive clients. The full `rocq check -silent -o` replay reported predicative Set, disabled rewrite rules, and empty lists for axioms, type-in-type, unsafe fixpoints and assumed positivity. The four inherited index-irrelevance entries are the same as in the earlier continuation audit. Each run writes `lean-assumptions.txt`, `rocq-assumptions.txt`, `lean-replay.txt` and `rocq-replay.txt` alongside the fixture diagnostics. [Earlier audit](../../notes/continuation-audit.md)
 
 The public check exited zero after both kernels rejected all fifteen corruptions and replayed every targeted refusal. The archived report gives the tool and dependency revisions, selected declaration assumption lists, Rocq's replay context, and the names of all rejected fixtures. [Proof and assumption report](proof-report.txt)
+
+### Additional information from the original history
+
+The opening prefixes of the same solution prove $Q(u(\tau))\ge\tau^3/192$. A receiver can add this one-sided entry to this episode's packet. The published counterexample for the packet as originally specified still applies. [Refinement, realization and uniform conclusion](../../notes/signed-observable.md#two-matched-comparisons)

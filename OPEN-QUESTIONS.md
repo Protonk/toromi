@@ -1,8 +1,10 @@
 # Open questions
 
-## Can the second output meet a third input condition?
+## Which polarization does the original history deliver at the third input?
 
-The same doubled-shear IVP supplies two successive interactions. On $0<s\le d=\tau^3$ the pair at $(1,1,2)$ contributes at least $\tau^2/10$ to the nonlinear rate of $Q=\operatorname{Im}(\widehat u_y-\widehat u_z)$ at $(1,2,2)$. The actual gain over inherited heat is at least $s\tau^2/64$. Two explicit real, transverse polynomials satisfying the full incoming record retain opposite absolute signs at this output even at $s=d$. For the original datum, a sufficient next test for positive absolute sign at $\tau+d$ is $Q(u(\tau))>-e^{9d}d\tau^2/64$. Can a sharper opening estimate prove it? Alternatively, which specified third product can use the certified variation directly? Either calculation must retain every route into its output key. [Second interval](notes/produced-mode-successor.md) · [Two compatible states](formal/Toromi/AbsoluteReading.lean)
+The original doubled-shear history supplies $Q(u(t))\ge t^3/192$ through $\tau$. Adding $Q(v)\ge\tau^3/192$ to the joint record lets a fresh receiver certify a positive absolute reading at $\ell=(1,2,2)$ through elapsed $d=\tau^3$. The old joint record still has two realizations with opposite absolute signs at $d$. [Opening and refined packet](notes/signed-observable.md#what-the-opening-history-supplies) · [Old counterexamples](formal/Toromi/AbsoluteReading.lean)
+
+The frozen third product reads $\operatorname{Re}(\widehat{B(u,u)}_y-\widehat{B(u,u)}_z)$ at $n=(2,2,2)$. At the reference background its two tagged orders sum to $-4A\operatorname{Im}\widehat u_z(\ell)$. Two refined-packet states with the same positive $Q$ have opposite **complete rates throughout the window**. What sign does the original history supply for that polarization relative to its actual partner? To settle the original third rate, price the changing partner, the $\ell$ conjugate route and every competing product into $n$. [Specified test](spec/signed-observable.md) · [Opposed solutions](notes/signed-observable.md#the-third-product-needs-a-different-component)
 
 ## Which regularity statement remains on paper?
 

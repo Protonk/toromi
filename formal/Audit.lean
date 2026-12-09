@@ -5,6 +5,41 @@ import Toromi.Client.ContinueReview
 import Toromi.Client.SuccessorReview
 import Lean.Util.CollectAxioms
 
+#print axioms Toromi.ObservableRows.rows
+#print axioms Toromi.ObservableRows.quadratic_split
+#print axioms Toromi.ObservableRows.reference_data
+#print axioms Toromi.ObservableRows.third_routes
+#print axioms Toromi.ObservableRows.third_opposed
+#print axioms Toromi.ObservableRows.witness_bounds
+#print axioms Toromi.SignedObservable.projected_work
+#print axioms Toromi.SignedObservable.duhamel_lower
+#print axioms Toromi.SignedObservable.reference_lower
+#print axioms Toromi.NativeObservable.equation
+#print axioms Toromi.NativeObservable.lower
+#print axioms Toromi.NativeObservable.endpoint_enclosure
+#print axioms Toromi.NativeObservable.geometry
+#print axioms Toromi.NativeObservable.original_opening
+#print axioms Toromi.NativeObservable.original_gain
+#print axioms Toromi.NativeObservable.same_test
+#print axioms Toromi.NativeObservable.test_equations
+#print axioms Toromi.ObservablePairing.spatial_pair
+#print axioms Toromi.ObservablePairing.sine_test
+#print axioms Toromi.ObservablePairing.weak_work
+#print axioms Toromi.OpeningObservable.reference_polynomial
+#print axioms Toromi.OpeningObservable.reference_blind
+#print axioms Toromi.OpeningObservable.reference_size
+#print axioms Toromi.OpeningObservable.rate
+#print axioms Toromi.OpeningObservable.opening
+#print axioms Toromi.OpeningObservable.original_refined
+#print axioms Toromi.OpeningObservable.fresh
+#print axioms Toromi.OpeningObservable.combined
+#print axioms Toromi.ThirdInput.tagged_background
+#print axioms Toromi.ThirdInput.receives
+#print axioms Toromi.ThirdInput.receipt_rates
+#print axioms Toromi.ThirdInput.motion
+#print axioms Toromi.ThirdInput.opposed
+#print axioms Toromi.ThirdInput.incompatible_at_end
+
 #check Toromi.Records.attained_iff
 #print axioms Toromi.Records.attained_iff
 #check Toromi.Records.lookup_iff
