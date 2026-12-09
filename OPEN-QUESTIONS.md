@@ -6,7 +6,7 @@ A paid change of approximation already covers arbitrary smooth data in an $H^3$ 
 
 ## Can an incoming certificate propagate a stretching bound?
 
-A planar shear and a cyclic shear have identical total homogeneous Sobolev norms and zero initial integrated stretching. For the cyclic shear the stretching derivative is $3/4$; for the planar shear it stays zero. Which retained geometric information bounds the two ordered correlations at *later times*, uniformly over nonplanar compatible fields? The three-wave collision also leaves the full low velocity and modewise spectrum insufficient for exact updating. Neither obstruction excludes a sound enclosure. [Exact counterexamples and the next estimate](notes/continuation-obligations.md)
+A planar shear and a cyclic shear have identical total homogeneous Sobolev norms and zero initial integrated stretching. For the cyclic shear the stretching derivative is $3/4$. For the planar shear it stays zero. Which retained geometric information bounds the two ordered correlations at *later times*, uniformly over nonplanar compatible fields? The three-wave collision also leaves the full low velocity and modewise spectrum insufficient for exact updating. Neither obstruction excludes a sound enclosure. [Exact counterexamples and the next estimate](notes/continuation-obligations.md)
 
 ## Can the three-shear endpoint drive a second interaction?
 

@@ -34,6 +34,6 @@ python3 experiments/continuation/reproduce.py
 ./scripts/check.sh
 ```
 
-The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with nine corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Durable audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
+The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with nine corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
 
 The analytic bridge currently includes Lean proofs of Fourier synthesis, coefficient recovery by volume integration and the initial triangular momentum calculation. The global continuation of this triangular solution is a paper proof. The three-shear receiver has a quantitative interval. A construction for concentration still needs a successor driven by the complete state of this same flow. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)
