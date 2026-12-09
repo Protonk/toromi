@@ -17,7 +17,7 @@ The full initial energy spectrum does not determine the initial energy transfer 
 
 ## A Mode Pressure Will Not Let Through
 
-Start instead with three cyclic shears. The equal-frequency velocity keeps every nonzero diagonal Fourier coefficient zero throughout its smooth lifespan. Doubling one frequency breaks that symmetry. For the unforced solution from (cos 2z, cos x, cos y), the initially absent real third-component reading at (1,1,2) is at least **t²/16 for 0 < t ≤ 1/32768**. Both kernels check the complete jets and quadratic residual. An explicit paper proof constructs the smooth solution and derives its energy inequality. Lean also checks the real scalar comparison from that inequality. [Opening example](notes/a-mode-pressure-will-not-let-through.md) · [Interval proof](notes/three-shear-interval.md) · [Actual endpoint](experiments/three-shear/README.md)
+Start instead with three cyclic shears. The equal-frequency velocity keeps every nonzero diagonal Fourier coefficient zero throughout its smooth lifespan. Doubling one frequency breaks that symmetry. For the unforced solution from (cos 2z, cos x, cos y), the initially absent real third-component reading at (1,1,2) is at least **t²/16 for 0 < t ≤ 1/32768**. Both kernels check the complete jets and quadratic residual. Lean now constructs the strong unforced solution, derives the opening energy inequality and checks this reading as a normalized Fourier integral. The original weighted-space existence proof remains available on paper. [Opening example](notes/a-mode-pressure-will-not-let-through.md) · [Interval proof](notes/three-shear-interval.md) · [Actual endpoint](experiments/three-shear/README.md)
 
 ## Who can authorize another interval?
 
@@ -25,7 +25,7 @@ Two smooth unforced velocities agree on the entire energy spectrum and on all ve
 
 ## A produced mode enters the next interaction
 
-Follow the doubled three-shear solution to $\tau=1/32768$. Its new Fourier pair at $(1,1,2)$ now interacts with the background. At $(1,2,2)$ read the imaginary part of the second component minus the third. For every $0<s\le\tau^3$, this reading exceeds its inherited heat evolution by at least $s\tau^2/64$. Both orders of the product containing the first pair are counted. A fresh receiver can certify this from the joint endpoint record. The independent Sobolev estimate extends smooth existence to $3\tau$. [Second interaction and proof levels](notes/produced-mode-successor.md) · [Reproduction and audit](experiments/produced-mode/README.md)
+Follow the doubled three-shear solution to $\tau=1/32768$. Its new Fourier pair at $(1,1,2)$ now interacts with the background. At $(1,2,2)$ read the imaginary part of the second component minus the third. For every $0<s\le\tau^3$, this reading exceeds its inherited heat evolution by at least $s\tau^2/64$. The two orders containing the first pair contribute at least $\tau^2/10$ to the instantaneous nonlinear rate. A fresh receiver can certify the gain from the joint record, although two admissible fields keep opposite absolute signs at the new key. Lean proves the gain on the original unforced solution and verifies its strong lifespan through $3\tau$. [Second interaction and proof levels](notes/produced-mode-successor.md) · [Reproduction and audit](experiments/produced-mode/README.md)
 
 ## Reproduce
 
@@ -40,6 +40,6 @@ ulimit -Sn 16384
 LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```
 
-The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with fifteen corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
+The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with fifteen corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Second-interaction audit](experiments/produced-mode/README.md#revisions-and-proof-reports) · [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
 
-The analytic bridge currently includes Lean proofs of Fourier synthesis, coefficient recovery by volume integration and the initial triangular momentum calculation. The global continuation of this triangular solution is a paper proof. The three-shear receiver has a quantitative interval. A third interaction would need a receiver condition that the newly enclosed state satisfies. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)
+The analytic bridge includes the local strong periodic IVP, Fourier synthesis and normalized extraction, and the pointwise momentum equation with recovered pressure. The first phase-pair control has a separate global heat and passive-scalar proof on paper. A third interaction would need a receiver condition that the newly enclosed state satisfies. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)

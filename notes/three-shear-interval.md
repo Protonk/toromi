@@ -1,6 +1,6 @@
 # An explicit unforced interval
 
-On the $2\pi$-periodic three-torus, take normalized Haar measure, viscosity one, zero force and $a=(\cos 2z,\cos x,\cos y)$. We prove smooth existence through $T_{\rm loc}=1/16384$ and the receiver inequality in the note. The fixed-point argument and the identification with the PDE below are paper proofs. The exact coefficient, norm-sum and scalar theorems are listed by prover in the claim ledger. [Episode](a-mode-pressure-will-not-let-through.md) · [Claim ledger](../CLAIMS.md)
+On the $2\pi$-periodic three-torus, take normalized Haar measure, viscosity one, zero force and $a=(\cos 2z,\cos x,\cos y)$. We prove smooth existence through $T_{\rm loc}=1/16384$ and the receiver inequality in the note. The weighted fixed-point argument below is the original paper proof. A subsequent Lean proof constructs the strong solution in $\dot H^3$, proves its exponential bound, and derives the opening receiver inequality for normalized integrals of its velocity. [Episode](a-mode-pressure-will-not-let-through.md) · [Joined kernel proof](../formal/Toromi/DoubledShear.lean) · [Claim ledger](../CLAIMS.md)
 
 ## Smooth existence with a specified clock
 

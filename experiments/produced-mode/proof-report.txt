@@ -1,0 +1,92 @@
+Toromi produced-mode proof replay, 2026-12-09
+Git revision 6f6e9da69296d88157f81802b14d48fbdc3165be
+Fresh checkout, no Toromi artifacts at start
+ulimit -Sn 16384
+LEAN_NUM_THREADS=2 ./scripts/check.sh
+
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+The Rocq Prover, version 9.3.0
+compiled with OCaml 5.5.2
+Stdlib 9.2.0 (Homebrew stable resource)
+{
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+  "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+  "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+  "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+  "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+  "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+  "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+}
+
+Lean transitive assumption audit across 77 Toromi and client modules, 2545 declarations
+Selected declaration reports
+'Toromi.ProducedMode.flip_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.FlipDiagnostic.opposite_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.EndpointConversion.convert_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.EndpointConversion.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.PeriodicStability.strong_norm_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.JoinedInteraction.instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.MaximalFourier.ivp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.MildStrongTime.uniform_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.PeriodicIVP.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.PeriodicIVP.opposite_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.TorusParseval.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.TorusParseval.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.spatial_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.first_receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.signed_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.spatial_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rocq declarations reported closed under the global context: 133
+Rocq kernel replay context
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+* Inductives relying on indices not mattering:
+    Corelib.Init.Datatypes.eq_true
+    Stdlib.btauto.Algebra.null
+    Stdlib.Logic.EqdepFacts.eq_dep
+    Corelib.Init.Logic.eq
+
+Replayed positive Lean clients
+replaying Toromi.Client.Review
+replaying Toromi.Client.ShearReview
+replaying Toromi.Client.ContinueReview
+replaying Toromi.Client.SuccessorReview
+
+Both reviewers refused each submitted corruption and replayed its specific refusal
+phase-sign
+reversed-advection
+missing-generated-pair
+wrong-energy-derivative
+omit-final-pressure
+drop-one-order
+double-the-taylor-term
+truncate-residual
+insufficient-sign-margin
+zero-initial-mismatch
+lost-conjugate-partner
+missing-generated-advector
+unpaid-recentering
+missing-successor-residual
+lifespan-as-interaction-time
+
+Both provers compiled, audited and replayed all listed targets.

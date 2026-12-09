@@ -29,4 +29,4 @@ For $m=2$, a smooth solution allows two time differentiations of its Fourier int
 $$
 \boxed{\displaystyle L(u(t))\ge t^2/16>0\quad (0<t\le1/32768).}
 $$
-The continuing velocity is $u(1/32768)$. Its positive off-axis coefficient already rules out a restart as three pure axial shears. A different successor would need conditions the enclosed field actually satisfies. [Complete interval proof](three-shear-interval.md) · [Exact certificate and endpoint record](../experiments/three-shear/README.md) · [Independent review](three-shear-review.md)
+The continuing velocity is $u(1/32768)$. Its positive off-axis coefficient rules out a restart as three pure axial shears. With the background retained, that same pair contributes a signed nonlinear gain at $(1,2,2)$ over a further physical interval. [Complete interval proof](three-shear-interval.md) · [Exact certificate and endpoint record](../experiments/three-shear/README.md) · [Independent review](three-shear-review.md) · [Second interaction](produced-mode-successor.md)

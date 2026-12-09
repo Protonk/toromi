@@ -6,7 +6,7 @@ The construction target is one unforced periodic solution. At each proposed conc
 
 The rank-three input has now produced a signed off-axis coefficient over a specified interval. Pressure exactly cancels the corresponding reading in the cyclically symmetric control. At the endpoint the three-axial-shear input template is already incompatible with the actual field. [Interval result](notes/a-mode-pressure-will-not-let-through.md) · [Endpoint record and intervention ledger](experiments/three-shear/README.md)
 
-The next construction question is whether a successor with a permitted background can accept this endpoint. Specify its phase and polarization tolerances, amplitude, scale and timing, then test the condition against the full enclosure. The reference and receiver alone do not determine the next nonlinear product. A proved incompatibility would give a reason to change the proposed successor. [Open questions](OPEN-QUESTIONS.md)
+The mixed mode now participates in the signed nonlinear production at $(1,2,2)$ during $0<s\le\tau^3$ after the handoff. Its background, including unobserved modes, is paid for by the joint enclosure. The next construction question is whether the gain relative to inherited heat satisfies a specified third input condition. An absolute sign at the new key would require a sharper comparison with its incoming coefficient. [Second interaction](notes/produced-mode-successor.md) · [Open questions](OPEN-QUESTIONS.md)
 
 ## What counts as continuation
 
