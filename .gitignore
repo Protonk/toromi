@@ -1,0 +1,9 @@
+/formal/.lake/
+/.build/
+__pycache__/
+*.vo
+*.vos
+*.vok
+*.glob
+.*.aux
+.DS_Store

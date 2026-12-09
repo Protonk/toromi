@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/Protonk/landfall",
+  "revision": "0ae637a90ae33828bc557e74b4085e2343cd1427",
+  "edition": "remote main identified in the founding brief",
+  "snapshot_date": "2026-12-09",
+  "acquisition": {
+    "method": "git clone --no-local --no-checkout of existing local object store into a separate temporary repository, then git checkout --detach of the full revision",
+    "sibling_status": "HEAD matched; untracked .DS_Store and papers/.DS_Store were left in place",
+    "attribution": "Landfall, Adam Hyland (Protonk)",
+    "license": "The pinned tree has no project-wide LICENSE or COPYING file. Toromi carries no Landfall proof, program or book text."
+  },
+  "read_sources_sha256": {
+    "README.md": "0ad642b0e8534cae1cec82521d4bdc0c2fe691fa843c7d7144a2fbbad83b5ca9",
+    "papers/book/introduction.md": "0ec1969bcfff519b1a7a1b0a62bddb0350c2c8bfd2ff4109a24cf88ad79de1b6",
+    "papers/book/prerequisites.md": "65e1f4749d691f12a8550733d0157a0fe346976310e95c3bdcec30969ff55a8b",
+    "papers/book/library.md": "2b8df3d23a61965670ca2cc4bef96c743bb50569f923b9e1123911f86cad31b2",
+    "clients/README.md": "af7f191be43cef5c6ee85671eae0505e3f1d5b2d7f4b86ffe45528bdc5654900",
+    "clients/check.sh": "688ca503bcefdd3e30a9f3e8dc1c351df84e3c56c35d540a4851f995a3a87906",
+    "formal/Arithmetic/Continuation/CompleteRecord.lean": "2cf81fe491a3eb76618ccf24c04c52b8e8c8717039d4c1163d2671dd31d55b49",
+    "rocq/continuation/CompleteRecord.v": "0e92fc6baa3dedb5182c914e5d3403bdd7b47611df4dc496a6dfaf027ca808c1",
+    "clients/what-must-be-put-right/RepairOrders.lean": "df82904a21fcb2f868919c92ed6e99701c5dc1133009caf129ae5e268c430e7e",
+    "clients/what-must-be-put-right/RepairOrders.v": "a1655e1d5de96bde0e1b40eea00991cff07949befa73e5145ce4ec6a1ae6ff0b",
+    "papers/there-and-back-again/THERE-AND-BACK-AGAIN.md": "33b1e65530c742dc641c3b27875bae8056fd31df2c5e62bde3dcabd50e1db6d3",
+    "papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md": "d7d5bc31f1a8089fe3a29792b70749cb0236980b6ffd4b00f2fd24e141c60fc0",
+    "papers/which-way-is-out/WHICH-WAY-IS-OUT.md": "e12d2bf9812c2523a4603b746964900e28d20184abee97ad32ea399e31e57f61"
+  },
+  "copied_metadata": [
+    {
+      "source": "formal/lake-manifest.json",
+      "destination": "formal/lake-manifest.json",
+      "source_sha256": "983464c37ce20a3c3ea68d49996396be707c452e33623038118a1732f19fa0b1",
+      "destination_sha256": "420c22845faa43fd76b0c29834afbdb9cf19ec8885ff4b48572f80b1b932366c",
+      "use": "Dependency metadata with the root package name changed from landfall to toromi.",
+      "attribution": "Landfall compatibility metadata; package pins are factual identifiers."
+    },
+    {
+      "source": "formal/lean-toolchain",
+      "destination": "formal/lean-toolchain",
+      "source_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "destination_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "use": "Exact toolchain identifier.",
+      "attribution": "Landfall compatibility metadata; package pins are factual identifiers."
+    },
+    {
+      "source": "rocq/toolchain",
+      "destination": "rocq/toolchain",
+      "source_sha256": "609250f8aacca1478b5c2bc14faddd6f9fc60555669d93c3a429112944800a78",
+      "destination_sha256": "609250f8aacca1478b5c2bc14faddd6f9fc60555669d93c3a429112944800a78",
+      "use": "Exact package version tuple.",
+      "attribution": "Landfall compatibility metadata; package pins are factual identifiers."
+    }
+  ],
+  "ported_definitions_or_proofs": []
+}

@@ -1,0 +1,202 @@
+"""Run under lake env from check.sh. A nonzero result invalidates this run."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+FORMAL = ROOT / "formal"
+CLIENT = ROOT / "clients/phase-pair"
+EPISODE = ROOT / "experiments/phase-pair"
+BUILD = ROOT / ".build"
+
+
+def run(command, *, cwd=ROOT, env=None, report=None, reject=None):
+    command = list(map(str, command))
+    p = subprocess.run(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, text=True)
+    if report:
+        report.write_text(p.stdout)
+    if reject:
+        if p.returncode <= 0 or not re.search(reject, p.stdout):
+            raise RuntimeError(f"expected a false certificate diagnostic from {command}\n{p.stdout}")
+    elif p.returncode:
+        raise RuntimeError(f"{command} exited {p.returncode}\n{p.stdout}")
+    return p.stdout
+
+
+def versions():
+    lean = run(["lean", "--version"]).strip()
+    rocq = run(["rocq", "--version"]).strip()
+    ocaml = run(["ocamlc", "-version"]).strip()
+    pin = (ROOT / "rocq/toolchain").read_text().strip()
+    if pin != "ocaml-base-compiler.5.5.2,rocq-core.9.3.0,rocq-stdlib.9.2.0":
+        raise RuntimeError(f"unrecognized Rocq pin {pin}")
+    if not re.search(r"version 4\.33\.1[,)]", lean) or "version 9.3.0\n" not in rocq or "OCaml 5.5.2" not in rocq or ocaml != "5.5.2":
+        raise RuntimeError(f"toolchain mismatch\n{lean}\n{rocq}\nOCaml {ocaml}")
+    lib = Path(run(["rocq", "c", "-where"]).strip())
+    prelude = (lib / "user-contrib/Stdlib/Init/Prelude.vo").resolve(strict=True)
+    prefix = Path(shutil.which("rocq")).resolve().parents[1]
+    recipe = prefix / ".brew/rocq.rb"
+    version = None
+    if recipe.is_file() and prefix in prelude.parents:
+        if "releases/download/V9.2.0/stdlib-9.2.0.tar.gz" in recipe.read_text().split("livecheck", 1)[0]:
+            version = "Homebrew stable resource"
+    if not version and shutil.which("opam"):
+        opam_prefix = Path(run(["opam", "var", "prefix"]).strip()).resolve()
+        if opam_prefix in prelude.parents and run(
+                ["opam", "list", "--installed", "--short", "--columns=version", "rocq-stdlib"]).strip() == "9.2.0":
+            version = "installed opam switch"
+    if not version:
+        raise RuntimeError(f"could not verify Stdlib 9.2.0 for {prelude}")
+    manifest = json.loads((FORMAL / "lake-manifest.json").read_text())
+    revisions = {}
+    for pkg in manifest["packages"]:
+        path = FORMAL / manifest["packagesDir"] / pkg["name"]
+        revisions[pkg["name"]] = run(["git", "rev-parse", "HEAD"], cwd=path).strip()
+        if revisions[pkg["name"]] != pkg["rev"]:
+            raise RuntimeError(f"dependency revision mismatch at {path}")
+    if revisions.get("mathlib") != "0df444a360eaa60ab8c11dca51a86af692955474":
+        raise RuntimeError("mathlib revision mismatch")
+    return f"{lean}\n{rocq}\nStdlib 9.2.0 ({version})\n" + json.dumps(revisions, indent=2) + "\n"
+
+
+def sources():
+    files = list((FORMAL / "Toromi").rglob("*.lean")) + [FORMAL / "Toromi.lean", FORMAL / "Audit.lean"]
+    files += list((ROOT / "rocq").rglob("*.v")) + list(CLIENT.glob("*.lean")) + list(CLIENT.glob("*.v"))
+    forbidden = re.compile(r"\b(sorry|admit|admitted|axioms?|native_decide|native_compute|"
+                           r"ofReduceBool|implemented_by|extern|unsafeCast)\b|"
+                           r"\bUnset\s+(Guard|Positivity|Universe|Indices)|\bSet\s+Type\s+in\s+Type",
+                           re.IGNORECASE)
+    for path in files:
+        # Admission keywords in ordinary comments/strings can be reviewed with the policy.
+        for no, line in enumerate(path.read_text().splitlines(), 1):
+            if forbidden.search(line) and path != FORMAL / "Audit.lean":
+                raise RuntimeError(f"forbidden source construct at {path}:{no}")
+    return files
+
+
+def prepare_mathlib(files):
+    imports = sorted({name for p in files if p.suffix == ".lean" for name in
+                      re.findall(r"^import (Mathlib\.[\w.]+)", p.read_text(), re.M)})
+    cache = FORMAL / ".lake/packages/mathlib/.lake/build/lib/lean"
+    missing = [m for m in imports if not (cache / (m.replace(".", "/") + ".olean")).exists()]
+    if missing:
+        print("Fetching pinned mathlib artifacts", flush=True)
+        run(["lake", "exe", "cache", "get", *missing], cwd=FORMAL)
+
+
+def check_context(output):
+    expected = {
+        "Theory": {"Set is predicative", "Rewrite rules are not allowed"},
+        "Axioms": {"<none>"},
+        "Constants/Inductives relying on type-in-type": {"<none>"},
+        "Constants/Inductives relying on unsafe (co)fixpoints": {"<none>"},
+        "Inductives whose positivity is assumed": {"<none>"},
+        "Inductives relying on indices not mattering": {
+            "Corelib.Init.Datatypes.eq_true", "Stdlib.btauto.Algebra.null",
+            "Stdlib.Logic.EqdepFacts.eq_dep", "Corelib.Init.Logic.eq"},
+    }
+    actual = {}
+    for key, block in re.findall(r"^\* ([^:\n]+):[ \t]*(.*?)(?=^\* |\Z)", output, re.M | re.S):
+        actual.setdefault(key, set()).update(block.split() if key.endswith("not mattering") else [block.strip()])
+    if actual != expected:
+        raise RuntimeError(f"unexpected Rocq kernel context\n{output}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--certificate", type=Path, help="check another pair against the fixed public goals")
+    args = parser.parse_args()
+    cert = (Path(os.environ["TOROMI_INVOCATION_DIR"]) / args.certificate).resolve() if args.certificate else EPISODE / "pair.json"
+    BUILD.mkdir(exist_ok=True)
+    # Keep logs from failed and simultaneous runs separate.
+    report = Path(tempfile.mkdtemp(prefix="reports-", dir=BUILD))
+    print(f"Proof and assumption reports: {report}", flush=True)
+    files = sources()
+    (report / "versions.txt").write_text(versions())
+    prepare_mathlib(files)
+    run(["lake", "build"], cwd=FORMAL, report=report / "lean-build.txt")
+    print("Lean library built. Compiling reviewer clients.", flush=True)
+    with tempfile.TemporaryDirectory(prefix="toromi-", dir=BUILD) as tmp:
+        stage = Path(tmp)
+        lib = stage / "Toromi"
+        clients = lib / "Client"
+        shutil.copytree(FORMAL / ".lake/build/lib/lean/Toromi", lib)
+        shutil.copy2(FORMAL / ".lake/build/lib/lean/Toromi.olean", stage)
+        clients.mkdir()
+        for p in CLIENT.glob("*"):
+            if p.suffix in {".lean", ".v"}:
+                shutil.copy2(p, clients)
+        for p in (ROOT / "rocq/Toromi").glob("*.v"):
+            shutil.copy2(p, lib)
+        en = dict(os.environ, LEAN_PATH=str(stage) + os.pathsep + os.environ["LEAN_PATH"])
+        proj = ["-Q", lib, "Toromi"]
+        units = [Path(s).name for s in (ROOT / "rocq/_CoqProject").read_text().splitlines() if s.endswith(".v")]
+        if set(units) != {p.name for p in (ROOT / "rocq/Toromi").glob("*.v")}:
+            raise RuntimeError("the Rocq build manifest does not cover all library modules")
+        for unit in units:
+            run(["rocq", "c", "-q", *proj, lib / unit], cwd=stage)
+
+        def lean(unit, reject=None, dest=None):
+            run(["lean", "-DwarningAsError=true", "-R", stage, "-o", clients / f"{unit}.olean",
+                 clients / f"{unit}.lean"], cwd=FORMAL, env=en, reject=reject, report=dest)
+
+        def rocq(unit, reject=None, dest=None):
+            run(["rocq", "c", "-q", *proj, clients / f"{unit}.v"], cwd=stage, reject=reject, report=dest)
+
+        def inputs(fixture=None):
+            cmd = [sys.executable, CLIENT / "translate.py", EPISODE / "pair.json" if fixture else cert, clients]
+            if fixture:
+                cmd.extend(["--corrupt", fixture])
+            run(cmd)
+            lean("Inputs")
+            rocq("Inputs")
+
+        lean("Certificate")
+        rocq("Certificate")
+        inputs()
+        lean("Review")
+        rocq("Review")
+        assumptions = run(["lean", "-DwarningAsError=true", FORMAL / "Audit.lean"], cwd=FORMAL, env=en,
+            report=report / "lean-assumptions.txt")
+        audited = set(re.findall(r"^assumption audit (\S+) ", assumptions, re.M))
+        required = {".".join(p.relative_to(FORMAL).with_suffix("").parts)
+                    for p in (FORMAL / "Toromi").rglob("*.lean")}
+        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review"))
+        if not required <= audited:
+            raise RuntimeError(f"missing Lean assumption audits for {required - audited}")
+        shutil.copy2(ROOT / "rocq/Audit.v", stage)
+        audit = run(["rocq", "c", "-q", *proj, "Audit.v"], cwd=stage, report=report / "rocq-assumptions.txt")
+        expected = (ROOT / "rocq/Audit.v").read_text().count("Print Assumptions ")
+        if audit.count("Closed under the global context") != expected:
+            raise RuntimeError("Rocq assumption count mismatch")
+        print("Replaying Toromi exports with leanchecker and rocq check.", flush=True)
+        run(["leanchecker", "-v", "Toromi"], cwd=FORMAL, env=en, report=report / "lean-replay.txt")
+        context = run(["rocq", "check", "-silent", "-o", *proj, *["Toromi."+Path(p).stem for p in units],
+                       "Toromi.Client.Review"], cwd=stage, report=report / "rocq-replay.txt")
+        check_context(context)
+        run([sys.executable, EPISODE / "reproduce.py"], report=report / "arithmetic.txt")
+        for fixture in json.loads((EPISODE / "corruptions.json").read_text()):
+            inputs(fixture)
+            lean("Rejection")
+            rocq("Rejection")
+            run(["leanchecker", "-v", "Toromi.Client.Rejection"], cwd=FORMAL, env=en,
+                report=report / f"{fixture}-lean-replay.txt")
+            run(["rocq", "check", "-silent", "-o", *proj, "Toromi.Client.Rejection"], cwd=stage,
+                report=report / f"{fixture}-rocq-replay.txt")
+            lean("Review", r"Tactic `decide` failed for proposition\s+accepts false minus = true",
+                 report / f"{fixture}-lean.txt")
+            rocq("Review", r'Unable to unify "true" with "false"', report / f"{fixture}-rocq.txt")
+            print(f"Both clients rejected {fixture}", flush=True)
+    (report / "PASS").write_text("Both provers compiled, audited and replayed all listed targets.\n")
+    print(f"PASS   {report}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,113 @@
+import Toromi
+import Toromi.Client.Review
+import Lean.Util.CollectAxioms
+
+#check Toromi.Records.attained_iff
+#print axioms Toromi.Records.attained_iff
+#check Toromi.Records.lookup_iff
+#print axioms Toromi.Records.lookup_iff
+#check Toromi.Records.unattained_iff
+#print axioms Toromi.Records.unattained_iff
+#check Toromi.Records.decoder_iff_same_answers
+#print axioms Toromi.Records.decoder_iff_same_answers
+#check Toromi.Records.update_iff
+#print axioms Toromi.Records.update_iff
+#check Toromi.leray_transverse
+#print axioms Toromi.leray_transverse
+#check Toromi.leray_fixes
+#print axioms Toromi.leray_fixes
+#check Toromi.leray_idempotent
+#print axioms Toromi.leray_idempotent
+#check Toromi.leray_linear
+#print axioms Toromi.leray_linear
+#check Toromi.paired_leray
+#print axioms Toromi.paired_leray
+#check Toromi.paired_advect
+#print axioms Toromi.paired_advect
+#check Toromi.pressure_work
+#print axioms Toromi.pressure_work
+#check Toromi.coeff_compact
+#print axioms Toromi.coeff_compact
+#check Toromi.nonlinear_work_zero
+#print axioms Toromi.nonlinear_work_zero
+#check Toromi.nonlinear_energy_cancel
+#print axioms Toromi.nonlinear_energy_cancel
+#check Toromi.energy_identity
+#print axioms Toromi.energy_identity
+#check Toromi.PhasePair.rhs_eq
+#print axioms Toromi.PhasePair.rhs_eq
+#check Toromi.PhasePair.spectrum_eq
+#print axioms Toromi.PhasePair.spectrum_eq
+#check Toromi.PhasePair.energyAt_eq
+#print axioms Toromi.PhasePair.energyAt_eq
+#check Toromi.PhasePair.initial
+#print axioms Toromi.PhasePair.initial
+#check Toromi.PhasePair.rates
+#print axioms Toromi.PhasePair.rates
+#check Toromi.PhasePair.no_spectrum_decoder
+#print axioms Toromi.PhasePair.no_spectrum_decoder
+#check Toromi.PhasePair.sign_bit
+#print axioms Toromi.PhasePair.sign_bit
+#check Toromi.Client.certificate_ok
+#print axioms Toromi.Client.certificate_ok
+#check Toromi.Client.lookup_trial
+#print axioms Toromi.Client.lookup_trial
+#check Toromi.Client.update_trial
+#print axioms Toromi.Client.update_trial
+#check Toromi.Client.projection_trial
+#print axioms Toromi.Client.projection_trial
+#check Toromi.Interpretation.input_synthesis
+#print axioms Toromi.Interpretation.input_synthesis
+#check Toromi.Interpretation.rhs_synthesis
+#print axioms Toromi.Interpretation.rhs_synthesis
+#check Toromi.Interpretation.vertical_rhs
+#print axioms Toromi.Interpretation.vertical_rhs
+#check Toromi.Interpretation.gradient_synthesis
+#print axioms Toromi.Interpretation.gradient_synthesis
+#check Toromi.Interpretation.triangular_initial_acceleration
+#print axioms Toromi.Interpretation.triangular_initial_acceleration
+#check Toromi.Interpretation.fourierCoeff_synth
+#print axioms Toromi.Interpretation.fourierCoeff_synth
+#check Toromi.Interpretation.vertical_acceleration_coefficient
+#print axioms Toromi.Interpretation.vertical_acceleration_coefficient
+#check Toromi.Interpretation.acceleration_amplitudes
+#print axioms Toromi.Interpretation.acceleration_amplitudes
+#check Toromi.Interpretation.physical_totals
+#print axioms Toromi.Interpretation.physical_totals
+
+#check Toromi.real_iff
+#print axioms Toromi.real_iff
+#check Toromi.compact_solenoidal
+#print axioms Toromi.compact_solenoidal
+#check Toromi.checked_energy_identity
+#print axioms Toromi.checked_energy_identity
+#check Toromi.coeff_project
+#print axioms Toromi.coeff_project
+#check Toromi.rhs_transverse
+#print axioms Toromi.rhs_transverse
+#check Toromi.rhs_mean_zero
+#print axioms Toromi.rhs_mean_zero
+#check Toromi.rhs_real
+#print axioms Toromi.rhs_real
+#check Toromi.PhasePair.split_rate
+#print axioms Toromi.PhasePair.split_rate
+#check Toromi.PhasePair.no_pointwise_decoder
+#print axioms Toromi.PhasePair.no_pointwise_decoder
+
+open Lean in
+run_cmd
+  let env ← getEnv
+  let modules := env.header.moduleNames
+  let allowed := #[`propext, `Quot.sound, `Classical.choice]
+  let mut counts : Std.HashMap Name Nat := {}
+  for (n, ci) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? n then
+      let mod := modules[idx.toNat]!
+      if (`Toromi).isPrefixOf mod then
+        if ci.isUnsafe then throwError "unsafe declaration {n} in {mod}"
+        let deps ← collectAxioms n
+        for dep in deps do
+          unless allowed.contains dep do throwError "unapproved axiom {dep} in {mod}.{n}"
+        counts := counts.insert mod (counts.getD mod 0 + 1)
+  for (m, count) in counts.toList do
+    logInfo m!"assumption audit {m} ({count} declarations)"
