@@ -323,6 +323,7 @@ import Lean.Util.CollectAxioms
 
 #print axioms Toromi.ContinueReview.pays_iff
 #print axioms Toromi.ContinueReview.mixed_mode
+#print axioms Toromi.ContinueReview.low_second
 #print axioms Toromi.ContinueReview.phase_energy
 #print axioms Toromi.HandoffBudget.clock
 #print axioms Toromi.HandoffBudget.majorant

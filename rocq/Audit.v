@@ -222,6 +222,7 @@ Check Toromi.Client.ContinueReview.switch_review.
 Print Assumptions Toromi.Client.ContinueReview.switch_review.
 Print Assumptions Toromi.Client.ContinueReview.pays_iff.
 Print Assumptions Toromi.Client.ContinueReview.mixed_mode.
+Print Assumptions Toromi.Client.ContinueReview.low_second.
 From Toromi Require Import HandoffBudget.
 Print Assumptions Toromi.HandoffBudget.clock.
 Print Assumptions Toromi.HandoffBudget.majorant.

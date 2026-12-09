@@ -1,5 +1,5 @@
-From Stdlib Require Import QArith Qcanon Bool Lqa.
-From Toromi Require Import Fourier PhasePair Sparse Collision.
+From Stdlib Require Import QArith Qcanon Bool List Lqa.
+From Toromi Require Import Fourier PhasePair Sparse ThreeShear Collision.
 Open Scope Qc_scope.
 
 Definition prior := Q2Qc (1#4) + ofZ 512 * Q2Qc (1#2048).
@@ -39,3 +39,9 @@ Theorem mixed_mode :
   hsq 3 p = Q2Qc (1#128) /\ coeff u k = vzero /\
   coeff (laplacian 1 u) k = vzero /\ vz (coeff (rhs 1 u) k) = C 0 (Q2Qc ((-1)#32)).
 Proof. repeat split; first [reflexivity | compute_eq Qc_eq_dec | compute_eq vec_dec | compute_eq c_dec]. Qed.
+
+Theorem low_second (positive : bool) :
+  let u := Collision.input true positive in
+  low (ThreeShear.second 1 u (ThreeShear.first 1 u)) =
+    sinWave 1 0 (if positive then ofZ (-12) else ofZ (-4)).
+Proof. destruct positive; compute_eq (list_eq_dec mode_dec). Qed.
