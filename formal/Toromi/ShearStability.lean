@@ -111,4 +111,9 @@ theorem receiver_lower {observed q t : ℝ} (ht : t ∈ Icc 0 (1/32768 : ℝ))
   have h := (abs_le.mp (hread.trans (coefficient_error_budget ht hq))).1
   nlinarith [sq_nonneg t]
 
+/-- Transfer after integration, with just the uniform cubic majorant. -/
+theorem receiver_from_cubic {t observed : ℝ} (ht : t ∈ Icc 0 (1/32768 : ℝ))
+    (hread : t^2/8 - (1264/3)*t^3 ≤ observed) : t^2/16 ≤ observed := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr ht.2) (sq_nonneg t), sq_nonneg t]
+
 end Toromi.ShearStability

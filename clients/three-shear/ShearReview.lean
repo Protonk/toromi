@@ -58,6 +58,10 @@ theorem lifespan_budget : 0 < Tloc ∧ (1/128 : ℚ)^2 = Tloc ∧
 theorem interval_budget : 0 < g ∧ 0 < r ∧ 0 < tau ∧ tau ≤ 1 ∧ 2*tau ≤ Tloc ∧
     2*g*tau ≤ 1 ∧ 32*r*tau ≤ 3 := by decide +kernel
 
+theorem receiver_margin : cubic_error_factor = 2*r/3 ∧ receiver_lower_factor = 1/16 ∧
+    0 < receiver_lower_factor ∧
+    cubic_error_factor*tau ≤ doubled_quadratic.z.re - receiver_lower_factor := by decide +kernel
+
 theorem interval_values : g = 107 ∧ r = 632 ∧ Tloc = 1/16384 ∧ tau = 1/32768 := by decide +kernel
 
 end Toromi.ShearReview

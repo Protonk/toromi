@@ -46,7 +46,7 @@ $$
  \tfrac12(\|e\|_2^2)' + \|\nabla e\|_2^2
  =-\langle e,(e\cdot\nabla)U\rangle-\langle e,\rho\rangle .
 $$
-Thus $E=\|e\|_2^2$ begins at zero and satisfies $E'\le2gE+2rt^2\sqrt E$. For $\epsilon>0$ take $y_\epsilon=\sqrt{E+\epsilon^2}$. It obeys $y_\epsilon'\le g y_\epsilon+rt^2$, including every zero of $E$. Integrating with the factor $e^{-gt}$ and taking $\epsilon\downarrow0$ gives $\|e(t)\|_2\le e^{gt} rt^3/3$. Lean checks this real-variable implication from the squared-error hypotheses. Cauchy–Schwarz against the unit-modulus Fourier character gives $|L(e)|\le\|e\|_2$.
+Thus $E=\|e\|_2^2$ begins at zero and satisfies $E'\le2gE+2rt^2\sqrt E$. For $\epsilon>0$ take $y_\epsilon=\sqrt{E+\epsilon^2}$. It obeys $y_\epsilon'\le g y_\epsilon+rt^2$, including every zero of $E$. Integrating with the factor $e^{-gt}$ and taking $\epsilon\downarrow0$ gives $\|e(t)\|_2\le e^{gt} rt^3/3$. Lean checks this real-variable implication from the squared-error hypotheses. Rocq independently transfers the resulting cubic bound to a receiver at any constructive real time in the certified interval. Cauchy–Schwarz against the unit-modulus Fourier character gives $|L(e)|\le\|e\|_2$.
 
 Set $\tau=1/32768$. It satisfies $2\tau=T_{\rm loc}$, $2g\tau\le1$, $32r\tau\le3$, and $\tau\le1$. For $0\le x\le1/2$, $e^{-x}\ge1-x\ge1/2$, so $e^{gt}\le2$ here. The error is at most $(1264/3)t^3\le t^2/16$ throughout $[0,\tau]$. Since $L(U(t))=t^2/8$, the actual receiver is at least $t^2/16>0$ for every positive real time in this interval.
 

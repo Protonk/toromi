@@ -70,5 +70,22 @@ Proof. calculate. Qed.
 Theorem interval_budget : 0 < g /\ 0 < r /\ 0 < tau /\ tau <= 1 /\ ofZ 2*tau <= Tloc /\
     ofZ 2*g*tau <= 1 /\ ofZ 32*r*tau <= ofZ 3.
 Proof. calculate. Qed.
+Theorem receiver_margin : cubic_error_factor = ofZ 2*r/ofZ 3 /\ receiver_lower_factor = q 1 16 /\
+    0 < receiver_lower_factor /\
+    cubic_error_factor*tau <= re (vz doubled_quadratic) - receiver_lower_factor.
+Proof. calculate. Qed.
 Theorem interval_values : g = ofZ 107 /\ r = ofZ 632 /\ Tloc = q 1 16384 /\ tau = q 1 32768.
 Proof. calculate. Qed.
+
+From Stdlib Require Import ConstructiveCauchyReals ConstructiveCauchyRealsMult.
+From Toromi Require Import Receiver.
+Open Scope CReal_scope.
+Theorem real_receiver_from_certificate (t y : CReal) :
+  0 <= t -> t <= inject_Q tau ->
+  inject_Q (re (vz doubled_quadratic))*(t*t) - inject_Q cubic_error_factor*t*(t*t) <= y ->
+  inject_Q receiver_lower_factor*(t*t) <= y.
+Proof.
+  destruct interval_values as [_ [hr [_ htau]]].
+  destruct receiver_margin as [hc [hl _]]. rewrite hc,hl,hr,htau.
+  exact (receiver_real t y).
+Qed.

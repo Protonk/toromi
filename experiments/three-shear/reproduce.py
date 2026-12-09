@@ -69,7 +69,8 @@ def certificate():
     return dict(format="toromi.three-shear.v1", control=control, doubled=doubled,
         residual=[rows(a) for a in rho], gradient_sums=grad, residual_sums=residual_bounds,
         initial_weighted_sum=str(norm(polynomial[0], lambda k: 2**sum(map(abs,k)))),
-        g="107", r="632", Tloc="1/16384", tau="1/32768")
+        g="107", r="632", Tloc="1/16384", tau="1/32768",
+        cubic_error_factor=str(2*F(632)/3), receiver_lower_factor="1/16")
 
 
 def serialize(doc):

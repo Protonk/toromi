@@ -572,5 +572,7 @@
   "g": "107",
   "r": "632",
   "Tloc": "1/16384",
-  "tau": "1/32768"
+  "tau": "1/32768",
+  "cubic_error_factor": "1264/3",
+  "receiver_lower_factor": "1/16"
 }

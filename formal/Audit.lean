@@ -198,6 +198,12 @@ import Lean.Util.CollectAxioms
 #check Toromi.ThreeShear.family_derivative
 #print axioms Toromi.ThreeShear.family_derivative
 
+#check Toromi.ShearStability.receiver_from_cubic
+#print axioms Toromi.ShearStability.receiver_from_cubic
+
+#check Toromi.ShearReview.receiver_margin
+#print axioms Toromi.ShearReview.receiver_margin
+
 open Lean in
 run_cmd
   let env ← getEnv

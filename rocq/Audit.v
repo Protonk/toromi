@@ -1,6 +1,6 @@
 From Toromi Require Import Records Fourier Algebra Energy Admissible PhasePair.
 From Toromi.Client Require Import Review ShearReview.
-From Toromi Require Import Sparse ThreeShear Cyclic ShearFamily.
+From Toromi Require Import Sparse ThreeShear Cyclic ShearFamily Receiver.
 
 Check Toromi.Records.attained_iff.
 Print Assumptions Toromi.Records.attained_iff.
@@ -162,3 +162,11 @@ Check Toromi.ShearFamily.family_projection.
 Print Assumptions Toromi.ShearFamily.family_projection.
 Check Toromi.ShearFamily.family_derivative.
 Print Assumptions Toromi.ShearFamily.family_derivative.
+Check Toromi.Receiver.receiver_real.
+Print Assumptions Toromi.Receiver.receiver_real.
+Check Toromi.Receiver.positive_reading.
+Print Assumptions Toromi.Receiver.positive_reading.
+Check Toromi.Client.ShearReview.real_receiver_from_certificate.
+Print Assumptions Toromi.Client.ShearReview.real_receiver_from_certificate.
+Check Toromi.Client.ShearReview.receiver_margin.
+Print Assumptions Toromi.Client.ShearReview.receiver_margin.

@@ -54,7 +54,7 @@ def emit(doc, directory, module='ShearData', fault=None):
             pieces.append(part)
         definition(name,('Poly','poly'),tuple([' ++ '.join(pieces) or '[]']*2))
     expected = {'format','control','doubled','residual','gradient_sums','residual_sums',
-                'initial_weighted_sum','g','r','Tloc','tau'}
+                'initial_weighted_sum','g','r','Tloc','tau','cubic_error_factor','receiver_lower_factor'}
     if set(doc) != expected or doc['format'] != 'toromi.three-shear.v1':
         raise ValueError('invalid interval certificate')
     for label, m in [('control',1),('doubled',2)]:
@@ -75,7 +75,7 @@ def emit(doc, directory, module='ShearData', fault=None):
         pairs=[rational(x) for x in doc[f]]
         definition(f,('List ℚ','list Qc'),('['+','.join(x for x,_ in pairs)+']',
                                               '['+';'.join(y for _,y in pairs)+']'))
-    for f in ('initial_weighted_sum','g','r','Tloc','tau'):
+    for f in ('initial_weighted_sum','g','r','Tloc','tau','cubic_error_factor','receiver_lower_factor'):
         definition(f,('ℚ','Qc'),rational(doc[f]))
     if fault is not None:
         definition('fault',('Nat','nat'),(str(fault),str(fault)+'%nat'))
@@ -109,6 +109,7 @@ def corrupt(doc, name, faults):
         layer[:] = [row for row in layer if row[0] not in (k,[-z for z in k])]
     elif op['operation'] == 'raise-valid-residual-bound':
         doc['r'] = op['r']
+        doc['cubic_error_factor'] = str(2*literals.rational(op['r'])/3)
     else:
         raise ValueError('unknown corruption operation')
 

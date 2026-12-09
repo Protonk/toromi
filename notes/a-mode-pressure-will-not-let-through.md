@@ -14,6 +14,8 @@ Now replace only the first shear by $\cos 2z$. At $K=(1,1,2)$ each ordered produ
 | Complex Fourier coefficient multiplying $t^2$ | $(-1/8,-1/8,1/8)$ |
 | Real cosine amplitude multiplying $t^2$, combining both signed keys | $(-1/4,-1/4,1/4)$ |
 
+The real cosine amplitude of $J_2$ itself is $(-1/2,-1/2,1/2)$.
+
 For a positive integer $m$, the first nonlinear term is $(m\cos y\sin mz,\cos mz\sin x,\cos x\sin y)$. The portion of the two raw outer products using all three axes is
 $$
 (2m\cos x\sin y\sin mz,\;2m\sin x\cos y\sin mz,\;2\sin x\sin y\cos mz).
