@@ -12,3 +12,4 @@ import Toromi.Scaling
 import Toromi.SobolevSeries
 import Toromi.HandoffBudget
 import Toromi.ShearBall
+import Toromi.FlipDiagnostic

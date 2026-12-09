@@ -1,22 +1,20 @@
 # Open questions
 
-## What would certify another genuinely three-dimensional interval?
+## Can the second output meet a third input condition?
 
-A paid change of approximation already covers arbitrary smooth data in an $H^3$ ball on paper. The two-harmonic heat family also has a directly checked updater. To close the general kernel bridge, start with a smooth periodic unforced solution and a reference in $C H^5\cap C^1 H^3$. Derive the upper right slope of their Fourier $H^3$ distance, including zero error, using $K_3=64,G_3=96$. Then implement the bounded-$H^3$ continuation alternative for the maximal strong IVP. An $L^2$ enclosure at the earlier three-shear endpoint still needs a justified conversion to the next certificate's $H^3$ input. [Norms and hypotheses](notes/continuation-estimate.md)
+The same doubled-shear IVP supplies two successive interactions. On $0<s\le\tau^3$ the pair at $(1,1,2)$ contributes at least $\tau^2/10$ to the nonlinear rate of $Q=\operatorname{Im}(u_{y}-u_{z})$ at $(1,2,2)$. The actual gain relative to inherited heat is at least $s\tau^2/64$. The incoming reading $Q(u(\tau))$ remains enclosed on both sides of zero. What sharper incoming comparison would fix the sign of the absolute output, or which specified third product could use the variation directly? Any proposal must retain all other routes into its output key. [Second interval](notes/produced-mode-successor.md) · [Exact receiver](spec/produced-mode-successor.md)
+
+## Which analytical input is still external to the kernels?
+
+The strong Fourier norm-slope proof now treats zero error and both ordered terms, and the bounded-prefix comparison excludes an early maximal time given the local strong theory. The first actual three-shear endpoint still enters through the original paper construction. An end-to-end formal theorem needs an independently constructed smooth local IVP, its agreement with the periodic physical velocity and the opening quantitative enclosure. [Kernel boundary](notes/periodic-stability-kernel.md) · [First interval](notes/three-shear-interval.md)
 
 ## Can an incoming certificate propagate a stretching bound?
 
 A planar shear and a cyclic shear have identical total homogeneous Sobolev norms and zero initial integrated stretching. For the cyclic shear the stretching derivative is $3/4$. For the planar shear it stays zero. Which retained geometric information bounds the two ordered correlations at *later times*, uniformly over nonplanar compatible fields? The three-wave collision also leaves the full low velocity and modewise spectrum insufficient for exact updating. Neither obstruction excludes a sound enclosure. [Exact counterexamples and the next estimate](notes/continuation-obligations.md)
 
-## Can the three-shear endpoint drive a second interaction?
+## Can the signed interaction be followed for a longer time?
 
-Take the unforced solution from $(\cos 2z,\cos x,\cos y)$ on the $2\pi$-periodic torus at viscosity one. At $\tau=1/32768$, the real part of its third Fourier component at $(1,1,2)$ is at least $\tau^2/16$. Every sum of three pure axial shears has zero coefficient there. This rules out using $u(\tau)$ as another exact three-axial-shear input. [Interval result](notes/a-mode-pressure-will-not-let-through.md)
-
-Can a proposed next interaction tolerate the other modes present at $\tau$? Specify what it requires of phase, polarization, location, amplitude and timing. The test is whether the actual endpoint meets those conditions and whether the unforced equation then produces the proposed output with all modes retained. An incompatibility would rule out that particular successor. [Endpoint and intervention ledger](experiments/three-shear/README.md)
-
-## What would the next input condition require us to measure?
-
-The certificate places $u(\tau)$ within $(1264/3)\tau^3$ of the explicit quadratic polynomial $U(\tau)$ in normalized $L^2$. It also bounds the weighted Fourier norm by 16. On the proved smooth interval, the $L^2$ enclosure and the known coefficient of $U$ suffice for the signed receiver. Would these bounds settle the next input condition, or could two fields satisfying all the recorded bounds give different answers? In the latter case, which additional coefficient or tail estimate would distinguish them? [Endpoint enclosure](experiments/three-shear/README.md#endpoint-record) · [Independent review](notes/three-shear-review.md)
+The constant center gives smooth existence through $3\tau$ but a signed second interaction only through $\tau+\tau^3$. Would an affine center pay for a longer signed interval once its initial mismatch, complete residual, both orders and all competing inputs are charged? The pair-flipped reference changes the sign and fits the coarse Sobolev ball. The published $L^2$ enclosure excludes that witness. [Budgets and sign test](notes/produced-mode-successor.md)
 
 ## Which steps of the interval proof still need a kernel proof?
 

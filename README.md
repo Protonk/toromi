@@ -23,6 +23,10 @@ Start instead with three cyclic shears. The equal-frequency velocity keeps every
 
 Two smooth unforced velocities agree on the entire energy spectrum and on all velocity frequencies of length at most one. Their low energies separate at positive times. A single $H^3$ certificate nevertheless gives both an existence interval. In a second experiment the verifier drops a harmonic from its approximation, pays its exact cost, and continues the same fluid through physical time $3/2048$. [Branch charter and calculations](AUTONOMOUS-CONTINUATION.md) · [Proof and constants](notes/continuation-estimate.md) · [Open questions](OPEN-QUESTIONS.md)
 
+## A produced mode enters the next interaction
+
+Follow the doubled three-shear solution to $\tau=1/32768$. Its new Fourier pair at $(1,1,2)$ now interacts with the background. At $(1,2,2)$ read the imaginary part of the second component minus the third. For every $0<s\le\tau^3$, this reading exceeds its inherited heat evolution by at least $s\tau^2/64$. Both orders of the product containing the first pair are counted. A fresh receiver can certify this from the joint endpoint record. The independent Sobolev estimate extends smooth existence to $3\tau$. [Second interaction and proof levels](notes/produced-mode-successor.md) · [Reproduction and audit](experiments/produced-mode/README.md)
+
 ## Reproduce
 
 Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2. The first full run fetches the checked-in mathlib revision and its pinned dependencies into this checkout, then downloads the mathlib proof objects needed by the imports. A populated checkout can run offline.
@@ -31,9 +35,11 @@ Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 
 python3 experiments/phase-pair/reproduce.py
 python3 experiments/three-shear/reproduce.py
 python3 experiments/continuation/reproduce.py
-./scripts/check.sh
+python3 experiments/produced-mode/reproduce.py --routes
+ulimit -Sn 16384
+LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```
 
-The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with nine corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
+The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with fifteen corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
 
-The analytic bridge currently includes Lean proofs of Fourier synthesis, coefficient recovery by volume integration and the initial triangular momentum calculation. The global continuation of this triangular solution is a paper proof. The three-shear receiver has a quantitative interval. A construction for concentration still needs a successor driven by the complete state of this same flow. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)
+The analytic bridge currently includes Lean proofs of Fourier synthesis, coefficient recovery by volume integration and the initial triangular momentum calculation. The global continuation of this triangular solution is a paper proof. The three-shear receiver has a quantitative interval. A third interaction would need a receiver condition that the newly enclosed state satisfies. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)

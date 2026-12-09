@@ -1,0 +1,8 @@
+{
+  "zero-initial-mismatch": {"kind": "zero-initial-l2", "check": 0},
+  "lost-conjugate-partner": {"kind": "remove-row", "table": "center", "key": [-1,-1,-2], "check": 1},
+  "missing-generated-advector": {"kind": "drop-ordered-term", "index": 0, "check": 2},
+  "unpaid-recentering": {"kind": "flip-center-pair", "key": [1,1,2], "check": 3},
+  "missing-successor-residual": {"kind": "remove-row", "table": "residual", "key": [-3,-2,-2], "check": 4},
+  "lifespan-as-interaction-time": {"kind": "use-lifespan-for-interaction", "check": 5}
+}

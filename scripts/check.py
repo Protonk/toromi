@@ -16,6 +16,8 @@ CLIENT = ROOT / "clients/phase-pair"
 EPISODE = ROOT / "experiments/phase-pair"
 SHEAR_CLIENT = ROOT / "clients/three-shear"
 CONTINUATION_CLIENT = ROOT / "clients/continuation"
+SUCCESSOR_CLIENT = ROOT / "clients/produced-mode"
+SUCCESSOR = ROOT / "experiments/produced-mode"
 SHEAR = ROOT / "experiments/three-shear"
 BUILD = ROOT / ".build"
 
@@ -129,7 +131,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--certificate", type=Path, help="check another pair against the fixed public goals")
     parser.add_argument("--shear-certificate", type=Path, help="check a complete three-shear interval candidate")
+    parser.add_argument("--successor-certificate", type=Path, help="check the produced-mode handoff candidate")
     args = parser.parse_args()
+    successor_cert = ((Path(os.environ["TOROMI_INVOCATION_DIR"]) / args.successor_certificate).resolve()
+                      if args.successor_certificate else SUCCESSOR / "successor.json")
     shear_cert = ((Path(os.environ["TOROMI_INVOCATION_DIR"]) / args.shear_certificate).resolve()
                   if args.shear_certificate else SHEAR / "interval.json")
     cert = (Path(os.environ["TOROMI_INVOCATION_DIR"]) / args.certificate).resolve() if args.certificate else EPISODE / "pair.json"
@@ -149,7 +154,8 @@ def main():
         shutil.copytree(FORMAL / ".lake/build/lib/lean/Toromi", lib)
         shutil.copy2(FORMAL / ".lake/build/lib/lean/Toromi.olean", stage)
         clients.mkdir()
-        for p in [*CLIENT.glob("*"), *SHEAR_CLIENT.glob("*"), *CONTINUATION_CLIENT.glob("*")]:
+        for p in [*CLIENT.glob("*"), *SHEAR_CLIENT.glob("*"), *CONTINUATION_CLIENT.glob("*"),
+                  *SUCCESSOR_CLIENT.glob("*")]:
             if p.suffix in {".lean", ".v"}:
                 shutil.copy2(p, clients)
         for p in (ROOT / "rocq/Toromi").glob("*.v"):
@@ -189,12 +195,17 @@ def main():
         rocq("ShearReview")
         lean("ContinueReview")
         rocq("ContinueReview")
+        run([sys.executable, SUCCESSOR_CLIENT / "translate.py", successor_cert, clients])
+        lean("SuccessorData")
+        rocq("SuccessorData")
+        lean("SuccessorReview")
+        rocq("SuccessorReview")
         assumptions = run(["lean", "-DwarningAsError=true", FORMAL / "Audit.lean"], cwd=FORMAL, env=en,
             report=report / "lean-assumptions.txt")
         audited = set(re.findall(r"^assumption audit (\S+) ", assumptions, re.M))
         required = {".".join(p.relative_to(FORMAL).with_suffix("").parts)
                     for p in (FORMAL / "Toromi").rglob("*.lean")}
-        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview"))
+        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview", "SuccessorData", "SuccessorReview"))
         if not required <= audited:
             raise RuntimeError(f"missing Lean assumption audits for {required - audited}")
         shutil.copy2(ROOT / "rocq/Audit.v", stage)
@@ -204,16 +215,18 @@ def main():
             raise RuntimeError("Rocq assumption count mismatch")
         print("Replaying Toromi exports with leanchecker and rocq check.", flush=True)
         run(["leanchecker", "-v", "Toromi"], cwd=FORMAL, env=en, report=report / "lean-replay.txt")
-        for unit in ("Review", "ShearReview", "ContinueReview"):
+        for unit in ("Review", "ShearReview", "ContinueReview", "SuccessorReview"):
             run(["leanchecker", "-v", "Toromi.Client." + unit], cwd=FORMAL, env=en,
                 report=report / f"{unit}-lean-replay.txt")
         context = run(["rocq", "check", "-silent", "-o", *proj, *["Toromi."+Path(p).stem for p in units],
-                       "Toromi.Client.Review", "Toromi.Client.ShearReview", "Toromi.Client.ContinueReview"], cwd=stage, report=report / "rocq-replay.txt")
+                       "Toromi.Client.Review", "Toromi.Client.ShearReview", "Toromi.Client.ContinueReview",
+                       "Toromi.Client.SuccessorReview"], cwd=stage, report=report / "rocq-replay.txt")
         check_context(context)
         run([sys.executable, EPISODE / "reproduce.py"], report=report / "arithmetic.txt")
         run([sys.executable, SHEAR / "reproduce.py"], report=report / "three-shear-arithmetic.txt")
         run([sys.executable, ROOT / "experiments/continuation/reproduce.py"],
             report=report / "continuation-arithmetic.txt")
+        run([sys.executable, SUCCESSOR / "reproduce.py", "--routes"], report=report / "successor-arithmetic.txt")
         for fixture in json.loads((EPISODE / "corruptions.json").read_text()):
             inputs(fixture)
             lean("Rejection", dest=report / f"{fixture}-lean-assumptions.txt")
@@ -239,6 +252,20 @@ def main():
                               cwd=stage, report=report / f"{fixture}-rocq-replay.txt"))
             lean("ShearReview", r"Tactic `decide` failed for proposition", report / f"{fixture}-lean.txt")
             rocq("ShearReview", r"false three-shear certificate obligation", report / f"{fixture}-rocq.txt")
+            print(f"Both clients rejected {fixture}", flush=True)
+        for fixture in json.loads((SUCCESSOR / "corruptions.json").read_text()):
+            run([sys.executable, SUCCESSOR_CLIENT / "translate.py", SUCCESSOR / "successor.json", clients,
+                 "--corrupt", fixture])
+            lean("SuccessorData")
+            rocq("SuccessorData")
+            lean("SuccessorTrial", dest=report / f"{fixture}-lean-assumptions.txt")
+            rocq("SuccessorTrial", dest=report / f"{fixture}-rocq-assumptions.txt")
+            run(["leanchecker", "-v", "Toromi.Client.SuccessorTrial"], cwd=FORMAL, env=en,
+                report=report / f"{fixture}-lean-replay.txt")
+            check_context(run(["rocq", "check", "-silent", "-o", *proj, "Toromi.Client.SuccessorTrial"],
+                              cwd=stage, report=report / f"{fixture}-rocq-replay.txt"))
+            lean("SuccessorReview", r"Tactic `decide` failed for proposition", report / f"{fixture}-lean.txt")
+            rocq("SuccessorReview", r"false produced-mode certificate obligation", report / f"{fixture}-rocq.txt")
             print(f"Both clients rejected {fixture}", flush=True)
     (report / "PASS").write_text("Both provers compiled, audited and replayed all listed targets.\n")
     print(f"PASS   {report}", flush=True)

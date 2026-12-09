@@ -32,3 +32,8 @@ Both kernels check complete finite arrays, the all-frequency family identity, cy
 ## Continuation from a changed center
 
 The new collision pairs compare a complete projected Fourier polynomial with spatial trigonometric derivatives. Their energy-ratio limits along the two actual IVPs additionally use smooth existence and differentiation through the finite low projection. The general two-stage example uses an $H^3$ relative estimate and a separate maximal-lifespan alternative. For a transverse heat shear, the solution and certificate can be evaluated directly. [Unforced examples](../AUTONOMOUS-CONTINUATION.md) · [Quantified bridge](continuation-estimate.md) · [Claim and assumption table](../CLAIMS.md#autonomous-continuation)
+
+
+## From the same endpoint to a second ordered interaction
+
+For $u(0)=(\cos 2z,\cos x,\cos y)$, the opening smooth construction supplies the actual $u(\tau)$ and its sharp joint record. Both kernels check an opposite-sign field in the coarse Sobolev ball, the complete constant-center residual and both orders of the selected interaction. Lean proves the full-lattice receiver bounds, transfers the weighted Fourier budget to $H^3$ and compares errors along strong Fourier trajectories. The physical proof uses local strong existence, its continuation alternative and overlap uniqueness. The gain through $\tau+\tau^3$ and the $H^3$ lifespan through $3\tau$ have different endpoints. [Joined argument](produced-mode-successor.md) · [Assumptions and declarations](../CLAIMS.md#the-produced-mode-enters-a-second-product)

@@ -228,3 +228,25 @@ Print Assumptions Toromi.HandoffBudget.clock.
 Print Assumptions Toromi.HandoffBudget.majorant.
 Print Assumptions Toromi.HandoffBudget.switch.
 Print Assumptions Toromi.HandoffBudget.values.
+
+From Toromi Require Import ProducedMode.
+From Toromi.Client Require Import SuccessorReview.
+Print Assumptions Toromi.ProducedMode.reference_support.
+Print Assumptions Toromi.ProducedMode.flip_legal.
+Print Assumptions Toromi.ProducedMode.flip_coeff.
+Print Assumptions Toromi.ProducedMode.flip_energy.
+Print Assumptions Toromi.ProducedMode.flip_readings.
+Print Assumptions Toromi.ProducedMode.flip_distance.
+Print Assumptions Toromi.ProducedMode.reference_estimators.
+Print Assumptions Toromi.ProducedMode.background_coefficients.
+Print Assumptions Toromi.ProducedMode.readB_spec.
+Print Assumptions Toromi.ProducedMode.successor_readings.
+Print Assumptions Toromi.ProducedMode.flip_rate_margin.
+Print Assumptions Toromi.ProducedMode.residual_coeff.
+Print Assumptions Toromi.ProducedMode.post_margin.
+Print Assumptions Toromi.Client.SuccessorReview.accepted.
+Print Assumptions Toromi.Client.SuccessorReview.fields.
+Print Assumptions Toromi.Client.SuccessorReview.budgets.
+Print Assumptions Toromi.Client.SuccessorReview.residual_at.
+Print Assumptions Toromi.Client.SuccessorReview.rows.
+Print Assumptions Toromi.Client.SuccessorReview.clock_and_readings.

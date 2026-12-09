@@ -2,6 +2,7 @@ import Toromi
 import Toromi.Client.Review
 import Toromi.Client.ShearReview
 import Toromi.Client.ContinueReview
+import Toromi.Client.SuccessorReview
 import Lean.Util.CollectAxioms
 
 #check Toromi.Records.attained_iff
@@ -340,6 +341,67 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.ShearBall.two_handoffs
 #print axioms Toromi.ShearBall.snapshot
 #print axioms Toromi.ShearBall.schedule
+
+#print axioms Toromi.ProducedMode.reference_support
+#print axioms Toromi.ProducedMode.flip_legal
+#print axioms Toromi.ProducedMode.flip_energy
+#print axioms Toromi.ProducedMode.flip_readings
+#print axioms Toromi.ProducedMode.flip_distance
+#print axioms Toromi.ProducedMode.reference_estimators
+#print axioms Toromi.ProducedMode.flip_rate_margin
+#print axioms Toromi.ProducedMode.successor_readings
+#print axioms Toromi.ProducedMode.residual_coeff
+#print axioms Toromi.ProducedMode.post_margin
+#print axioms Toromi.SuccessorReview.accepted
+#print axioms Toromi.SuccessorReview.fields
+#print axioms Toromi.SuccessorReview.clock_and_readings
+#print axioms Toromi.FlipDiagnostic.opposite_rates
+#print axioms Toromi.FlipDiagnostic.along_path
+#print axioms Toromi.SuccessorReview.budgets
+#print axioms Toromi.SuccessorReview.residual_at
+#print axioms Toromi.SuccessorReview.rows
+#print axioms Toromi.EndpointConversion.convert_norm
+#print axioms Toromi.EndpointConversion.decreasing_tail
+#print axioms Toromi.EndpointConversion.endpoint
+#print axioms Toromi.EndpointConversion.signed_endpoint
+#print axioms Toromi.EndpointConversion.coefficients_are_fourier
+#print axioms Toromi.EndpointConversion.flip_h3
+#print axioms Toromi.EndpointConversion.reference_gradient
+#print axioms Toromi.EndpointConversion.reference_estimates
+#print axioms Toromi.FiniteEvolution.bilinear
+#print axioms Toromi.FiniteEvolution.rhs
+#print axioms Toromi.FiniteEvolution.residual
+#print axioms Toromi.FixedReceiver.absolute
+#print axioms Toromi.FixedReceiver.centered_difference
+#print axioms Toromi.FixedReceiver.pair_sum
+#print axioms Toromi.FixedReceiver.pair_difference
+#print axioms Toromi.FiniteReceiver.center_margins
+#print axioms Toromi.PeriodicStability.norm_slope
+#print axioms Toromi.PeriodicStability.derivative_at_zero
+#print axioms Toromi.PeriodicStability.strong_norm_slope
+#print axioms Toromi.PeriodicStability.strong_certified_interval
+#print axioms Toromi.PeriodicStability.strong_restart_unique
+#print axioms Toromi.PeriodicL2.transport_zero
+#print axioms Toromi.PeriodicL2.gradient_work
+#print axioms Toromi.PeriodicL2.strong_energy_at
+#print axioms Toromi.SuccessorStrong.constantStrongPair
+#print axioms Toromi.SuccessorStrong.prefix_bound
+#print axioms Toromi.SuccessorStrong.finite_lifespan
+#print axioms Toromi.SuccessorBudget.heat_gain
+#print axioms Toromi.SuccessorBudget.weighted_restart_budget
+#eval Toromi.SuccessorProcedure.stepQ Toromi.SuccessorProcedure.opening
+#print axioms Toromi.SuccessorBudget.l2_comparison_from
+#print axioms Toromi.SuccessorBudget.h3_majorant
+#print axioms Toromi.SuccessorBudget.nonlinear_gain
+#print axioms Toromi.JoinedInteraction.receive
+#print axioms Toromi.JoinedInteraction.incoming_rate
+#print axioms Toromi.JoinedInteraction.instant
+#print axioms Toromi.PhysicalInteraction.strong_interval
+#print axioms Toromi.SuccessorProcedure.through_horizon
+#print axioms Toromi.SameSolution.realized
+#print axioms Toromi.SameSolution.procedure
+#print axioms Toromi.SameSolution.record_uniform
+#print axioms Toromi.SameSolution.original_solution
 
 open Lean in
 run_cmd
