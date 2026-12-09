@@ -1,6 +1,6 @@
 # Toromi
 
-Toromi studies the unforced three-dimensional incompressible Navier–Stokes equations. We start on the flat torus of side 2π, at viscosity one, with a smooth, real, divergence-free, mean-zero velocity. Can one such datum give a smooth solution that loses regularity in finite time? The whole-space construction question has its own hypotheses. [Conventions and equation](spec/conventions.md) · [Research plan](PLAN.md)
+Toromi studies the unforced three-dimensional incompressible Navier–Stokes equations. We start on the flat torus of side 2π, at viscosity one, with a smooth, real, divergence-free, mean-zero velocity. Can one such datum give a smooth solution that loses regularity in finite time? The whole-space construction question has its own hypotheses. [Open questions](OPEN-QUESTIONS.md) · [Conventions and equation](spec/conventions.md) · [Research plan](PLAN.md)
 
 > A finite machine may reveal an obstruction, certify an interaction, or supply part of a construction. It becomes a Navier–Stokes result only through a proved connection to the unforced equation.
 
