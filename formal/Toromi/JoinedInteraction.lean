@@ -24,8 +24,8 @@ structure Incoming (clock : ℝ) (v : Field) : Prop where
   vectorBound : ‖v produced-center produced‖ ≤ epsilon
   signedBound : |(v produced 2).re - tau^2/8| ≤ epsilon
 
-/-- These are exactly the source facts used at τ. The original interval
-supplies the three physical hypotheses on paper. All additional entries follow. -/
+/-- The opening weighted sum and L² enclosure determine the rest
+of the received record. `DoubledShear.interval` obtains them on the original path. -/
 theorem receive (v : Field) (legal : PeriodicStability.admissible v)
     (sum : Summable (EndpointConversion.weighted v))
     (weight : (∑' k, EndpointConversion.weighted v k) ≤ 16)

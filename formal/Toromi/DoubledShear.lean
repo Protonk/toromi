@@ -4,6 +4,7 @@ import Toromi.OpeningWeight
 import Toromi.FlipDiagnostic
 import Toromi.TorusMomentum
 import Toromi.TorusExtraction
+import Toromi.TorusParseval
 import Toromi.TorusSmooth
 
 namespace Toromi.DoubledShear
@@ -53,6 +54,21 @@ theorem handoff {s : ℝ} (hs : s ∈ Icc 0 (2*tau)) :
     simpa only [P,SameSolution.laws,zero_add] using prefix2 P (u tau) le_rfl hs.1 window fresh initial2
   · rw [←same]
     simpa only [P,SameSolution.laws,zero_add] using prefix3 P (u tau) le_rfl hs.1 window fresh initial3
+
+/-- The paid error measured by normalized spatial integration of the
+actual velocity minus the published reference. -/
+theorem spatial_error {s : ℝ} (hs : s ∈ Icc 0 (2*tau)) :
+    TorusParseval.spatialSquare (fun j x => velocityAt (tau+s) j x -
+      velocity JoinedInteraction.center j x) ≤ (l2Radius s)^2 := by
+  let a := (u (tau+s)).val
+  have ha := (OpeningWeight.sobolev_fourier 0 a (u (tau+s)).property.1.1
+    (lower_order (u (tau+s)).property.1.1 (by decide) (u (tau+s)).property.2)).1
+  have realPair := (SuccessorStrong.admissible_sub (u (tau+s)).property.1
+    FiniteEvolution.reference_admissible).2.1
+  change TorusParseval.spatialSquare (fun j x => velocity a j x - velocity JoinedInteraction.center j x) ≤ _
+  rw [TorusParseval.difference a JoinedInteraction.center realPair ha
+    (EndpointConversion.fourier_majorant 0 ProducedMode.reference).1]
+  exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (handoff hs).2.1 2
 
 theorem signed_rates {s : ℝ} (hs : s ∈ Icc 0 duration) :
     let a := (u (tau+s)).val

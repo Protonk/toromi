@@ -432,6 +432,9 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.DoubledShear.momentum
 #print axioms Toromi.DoubledShear.physical_conditions
 #print axioms Toromi.DoubledShear.handoff
+#print axioms Toromi.TorusParseval.parseval
+#print axioms Toromi.TorusParseval.difference
+#print axioms Toromi.DoubledShear.spatial_error
 #print axioms Toromi.DoubledShear.first_receiver
 #print axioms Toromi.DoubledShear.signed_rates
 #print axioms Toromi.DoubledShear.interval
