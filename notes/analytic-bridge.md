@@ -1,0 +1,6 @@
+# From a list to a solution
+
+1. **Arithmetic.** Read each rational complex coefficient exactly. Extend the finite input by zero, differentiate, convolve every ordered pair and apply the Leray projection. Equality of arrays is equality at every integer key.
+2. **One instant.** Synthesize the polynomial with exp(ik·x). Finite sums may be differentiated term by term. Multiplication adds keys. Incompressibility removes the longitudinal part of the acceleration by a periodic pressure. The phase-pair derivation specializes this argument to real trigonometric polynomials with constant spatial pressure.
+3. **An interval.** To follow a trial path v(t), display R = ∂ₜv − N₁(v), its initial mismatch, the norm and the stability estimate on a specified physical interval. An enclosure has to include newly generated modes and its tail. An initial derivative alone gives no quantitative interval.
+4. **One continuing solution.** At every handoff the endpoint belongs to the same initial-value problem. If stages accumulate, specify their physical times, uniform estimates, convergence topology and survival of the stage inequalities. Data chosen separately for each depth require an additional compatibility proof.
