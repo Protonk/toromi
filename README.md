@@ -15,15 +15,20 @@ Write down (0, 8 cos x, sin y + cos(x+y)). Change the sign of sin y. Every Fouri
 
 The full initial energy spectrum does not determine the initial energy transfer into this selected mode. Diffusion costs that component one energy unit per unit time. Advection supplies +2 or −2. The total energy rate is −67/2 in both fields. A single sign bit answers the selected query on this two-element family. Both data evolve smoothly for all positive time by a heat and passive-scalar argument. This is a permanent negative control for proposed singularity criteria. [Hand calculation](notes/problem.md) · [Certificate and intervention ledger](experiments/phase-pair/README.md) · [Second review](notes/review.md)
 
+## A Mode Pressure Will Not Let Through
+
+Start instead with three cyclic shears. The equal-frequency velocity keeps every nonzero diagonal Fourier coefficient zero throughout its smooth lifespan. Doubling one frequency breaks that symmetry. For the unforced solution from (cos 2z, cos x, cos y), the initially absent real third-component reading at (1,1,2) is at least **t²/16 for 0 < t ≤ 1/32768**. Both kernels check the complete jets and quadratic residual. An explicit paper proof constructs the smooth solution and derives its energy inequality. Lean also checks the real scalar comparison from that inequality. [Opening example](notes/a-mode-pressure-will-not-let-through.md) · [Interval proof](notes/three-shear-interval.md) · [Actual endpoint](experiments/three-shear/README.md)
+
 ## Reproduce
 
 Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2. The first full run fetches the checked-in mathlib revision and its pinned dependencies into this checkout, then downloads the mathlib proof objects needed by the imports. A populated checkout can run offline.
 
 ```sh
 python3 experiments/phase-pair/reproduce.py
+python3 experiments/three-shear/reproduce.py
 ./scripts/check.sh
 ```
 
-The public check builds the importable libraries, compiles the two clients against the literal inputs, inspects assumptions, replays the exports, and challenges both checkers with four corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Verification and assumptions](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
+The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with nine corrupted certificates. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Durable audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
 
-The analytic bridge currently includes Lean proofs of Fourier synthesis, coefficient recovery by volume integration and the initial triangular momentum calculation. The global continuation of this triangular solution is a paper proof. A construction for concentration still needs a quantitative interval estimate and compatible successive stages of one unforced solution. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)
+The analytic bridge currently includes Lean proofs of Fourier synthesis, coefficient recovery by volume integration and the initial triangular momentum calculation. The global continuation of this triangular solution is a paper proof. The three-shear receiver has a quantitative interval. A construction for concentration still needs a successor driven by the complete state of this same flow. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)

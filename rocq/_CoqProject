@@ -5,3 +5,7 @@ Toromi/Algebra.v
 Toromi/Energy.v
 Toromi/Admissible.v
 Toromi/PhasePair.v
+Toromi/Sparse.v
+Toromi/ThreeShear.v
+Toromi/Cyclic.v
+Toromi/ShearFamily.v

@@ -1,5 +1,6 @@
 From Toromi Require Import Records Fourier Algebra Energy Admissible PhasePair.
-From Toromi.Client Require Import Review.
+From Toromi.Client Require Import Review ShearReview.
+From Toromi Require Import Sparse ThreeShear Cyclic ShearFamily.
 
 Check Toromi.Records.attained_iff.
 Print Assumptions Toromi.Records.attained_iff.
@@ -83,3 +84,81 @@ Check Toromi.Energy.coeff_laplacian.
 Print Assumptions Toromi.Energy.coeff_laplacian.
 Check Toromi.Energy.energyRate_eq_meanWork.
 Print Assumptions Toromi.Energy.energyRate_eq_meanWork.
+Check Toromi.Sparse.at_merge.
+Print Assumptions Toromi.Sparse.at_merge.
+Check Toromi.Sparse.at_raw.
+Print Assumptions Toromi.Sparse.at_raw.
+Check Toromi.Sparse.at_B.
+Print Assumptions Toromi.Sparse.at_B.
+Check Toromi.ThreeShear.first_coeff.
+Print Assumptions Toromi.ThreeShear.first_coeff.
+Check Toromi.ThreeShear.receiver_budget.
+Print Assumptions Toromi.ThreeShear.receiver_budget.
+Check Toromi.Cyclic.dot_rotate.
+Print Assumptions Toromi.Cyclic.dot_rotate.
+Check Toromi.Cyclic.advect_rotate.
+Print Assumptions Toromi.Cyclic.advect_rotate.
+Check Toromi.Cyclic.leray_rotate.
+Print Assumptions Toromi.Cyclic.leray_rotate.
+Check Toromi.Cyclic.coeff_rotate.
+Print Assumptions Toromi.Cyclic.coeff_rotate.
+Check Toromi.Cyclic.lap_rotate.
+Print Assumptions Toromi.Cyclic.lap_rotate.
+Check Toromi.Cyclic.raw_rotate.
+Print Assumptions Toromi.Cyclic.raw_rotate.
+Check Toromi.Cyclic.project_rotate.
+Print Assumptions Toromi.Cyclic.project_rotate.
+Check Toromi.Cyclic.bilinear_rotate.
+Print Assumptions Toromi.Cyclic.bilinear_rotate.
+Check Toromi.Cyclic.rhs_rotate.
+Print Assumptions Toromi.Cyclic.rhs_rotate.
+Check Toromi.Cyclic.diagonal_zero.
+Print Assumptions Toromi.Cyclic.diagonal_zero.
+Check Toromi.Cyclic.diagonal_field.
+Print Assumptions Toromi.Cyclic.diagonal_field.
+Check Toromi.Cyclic.equal_input.
+Print Assumptions Toromi.Cyclic.equal_input.
+Check Toromi.Client.ShearReview.control_jets.
+Print Assumptions Toromi.Client.ShearReview.control_jets.
+Check Toromi.Client.ShearReview.doubled_jets.
+Print Assumptions Toromi.Client.ShearReview.doubled_jets.
+Check Toromi.Client.ShearReview.control_receiver.
+Print Assumptions Toromi.Client.ShearReview.control_receiver.
+Check Toromi.Client.ShearReview.doubled_receiver.
+Print Assumptions Toromi.Client.ShearReview.doubled_receiver.
+Check Toromi.Client.ShearReview.residual_zero.
+Print Assumptions Toromi.Client.ShearReview.residual_zero.
+Check Toromi.Client.ShearReview.residual_two.
+Print Assumptions Toromi.Client.ShearReview.residual_two.
+Check Toromi.Client.ShearReview.residual_three.
+Print Assumptions Toromi.Client.ShearReview.residual_three.
+Check Toromi.Client.ShearReview.residual_four.
+Print Assumptions Toromi.Client.ShearReview.residual_four.
+Check Toromi.Client.ShearReview.norm_sums.
+Print Assumptions Toromi.Client.ShearReview.norm_sums.
+Check Toromi.Client.ShearReview.lifespan_budget.
+Print Assumptions Toromi.Client.ShearReview.lifespan_budget.
+Check Toromi.Client.ShearReview.interval_budget.
+Print Assumptions Toromi.Client.ShearReview.interval_budget.
+Check Toromi.Client.ShearReview.interval_values.
+Print Assumptions Toromi.Client.ShearReview.interval_values.
+Check Toromi.Sparse.at_scale.
+Print Assumptions Toromi.Sparse.at_scale.
+Check Toromi.ThreeShear.polynomial_read.
+Print Assumptions Toromi.ThreeShear.polynomial_read.
+Check Toromi.Client.ShearReview.trial_admissible.
+Print Assumptions Toromi.Client.ShearReview.trial_admissible.
+Check Toromi.Client.ShearReview.polynomial_receiver.
+Print Assumptions Toromi.Client.ShearReview.polynomial_receiver.
+Check Toromi.ShearFamily.input_absent.
+Print Assumptions Toromi.ShearFamily.input_absent.
+Check Toromi.ShearFamily.first_absent.
+Print Assumptions Toromi.ShearFamily.first_absent.
+Check Toromi.ShearFamily.raw_left.
+Print Assumptions Toromi.ShearFamily.raw_left.
+Check Toromi.ShearFamily.raw_right.
+Print Assumptions Toromi.ShearFamily.raw_right.
+Check Toromi.ShearFamily.family_projection.
+Print Assumptions Toromi.ShearFamily.family_projection.
+Check Toromi.ShearFamily.family_derivative.
+Print Assumptions Toromi.ShearFamily.family_derivative.

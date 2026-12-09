@@ -1,5 +1,6 @@
 import Toromi
 import Toromi.Client.Review
+import Toromi.Client.ShearReview
 import Lean.Util.CollectAxioms
 
 #check Toromi.Records.attained_iff
@@ -106,6 +107,96 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.energyRate_eq_meanWork
 #check Toromi.Interpretation.shear_laplacian
 #print axioms Toromi.Interpretation.shear_laplacian
+
+#check Toromi.Sparse.at_merge
+#print axioms Toromi.Sparse.at_merge
+#check Toromi.Sparse.at_raw
+#print axioms Toromi.Sparse.at_raw
+#check Toromi.Sparse.at_B
+#print axioms Toromi.Sparse.at_B
+#check Toromi.ThreeShear.first_coeff
+#print axioms Toromi.ThreeShear.first_coeff
+#check Toromi.ThreeShear.receiver_budget
+#print axioms Toromi.ThreeShear.receiver_budget
+#check Toromi.Cyclic.dot_rotate
+#print axioms Toromi.Cyclic.dot_rotate
+#check Toromi.Cyclic.advect_rotate
+#print axioms Toromi.Cyclic.advect_rotate
+#check Toromi.Cyclic.leray_rotate
+#print axioms Toromi.Cyclic.leray_rotate
+#check Toromi.Cyclic.coeff_rotate
+#print axioms Toromi.Cyclic.coeff_rotate
+#check Toromi.Cyclic.lap_rotate
+#print axioms Toromi.Cyclic.lap_rotate
+#check Toromi.Cyclic.raw_rotate
+#print axioms Toromi.Cyclic.raw_rotate
+#check Toromi.Cyclic.project_rotate
+#print axioms Toromi.Cyclic.project_rotate
+#check Toromi.Cyclic.bilinear_rotate
+#print axioms Toromi.Cyclic.bilinear_rotate
+#check Toromi.Cyclic.rhs_rotate
+#print axioms Toromi.Cyclic.rhs_rotate
+#check Toromi.Cyclic.diagonal_zero
+#print axioms Toromi.Cyclic.diagonal_zero
+#check Toromi.Cyclic.diagonal_field
+#print axioms Toromi.Cyclic.diagonal_field
+#check Toromi.Cyclic.equal_input
+#print axioms Toromi.Cyclic.equal_input
+#check Toromi.ShearReview.control_jets
+#print axioms Toromi.ShearReview.control_jets
+#check Toromi.ShearReview.doubled_jets
+#print axioms Toromi.ShearReview.doubled_jets
+#check Toromi.ShearReview.control_receiver
+#print axioms Toromi.ShearReview.control_receiver
+#check Toromi.ShearReview.doubled_receiver
+#print axioms Toromi.ShearReview.doubled_receiver
+#check Toromi.ShearReview.residual_zero
+#print axioms Toromi.ShearReview.residual_zero
+#check Toromi.ShearReview.residual_two
+#print axioms Toromi.ShearReview.residual_two
+#check Toromi.ShearReview.residual_three
+#print axioms Toromi.ShearReview.residual_three
+#check Toromi.ShearReview.residual_four
+#print axioms Toromi.ShearReview.residual_four
+#check Toromi.ShearReview.norm_sums
+#print axioms Toromi.ShearReview.norm_sums
+#check Toromi.ShearReview.lifespan_budget
+#print axioms Toromi.ShearReview.lifespan_budget
+#check Toromi.ShearReview.interval_budget
+#print axioms Toromi.ShearReview.interval_budget
+#check Toromi.ShearReview.interval_values
+#print axioms Toromi.ShearReview.interval_values
+#check Toromi.ShearStability.heat_multiplier
+#print axioms Toromi.ShearStability.heat_multiplier
+#check Toromi.ShearStability.lifespan_budget
+#print axioms Toromi.ShearStability.lifespan_budget
+#check Toromi.ShearStability.cubic_error
+#print axioms Toromi.ShearStability.cubic_error
+#check Toromi.ShearStability.coefficient_error_budget
+#print axioms Toromi.ShearStability.coefficient_error_budget
+#check Toromi.ShearStability.receiver_lower
+#print axioms Toromi.ShearStability.receiver_lower
+
+#check Toromi.Sparse.at_scale
+#print axioms Toromi.Sparse.at_scale
+#check Toromi.ThreeShear.polynomial_read
+#print axioms Toromi.ThreeShear.polynomial_read
+#check Toromi.ShearReview.trial_admissible
+#print axioms Toromi.ShearReview.trial_admissible
+#check Toromi.ShearReview.polynomial_receiver
+#print axioms Toromi.ShearReview.polynomial_receiver
+#check Toromi.ThreeShear.input_absent
+#print axioms Toromi.ThreeShear.input_absent
+#check Toromi.ThreeShear.first_absent
+#print axioms Toromi.ThreeShear.first_absent
+#check Toromi.ThreeShear.raw_left
+#print axioms Toromi.ThreeShear.raw_left
+#check Toromi.ThreeShear.raw_right
+#print axioms Toromi.ThreeShear.raw_right
+#check Toromi.ThreeShear.family_projection
+#print axioms Toromi.ThreeShear.family_projection
+#check Toromi.ThreeShear.family_derivative
+#print axioms Toromi.ThreeShear.family_derivative
 
 open Lean in
 run_cmd

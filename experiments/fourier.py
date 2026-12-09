@@ -56,14 +56,33 @@ def laplacian(field, nu=F(1)):
     return {k: tuple(c.scale(-nu * sq(k)) for c in v) for k, v in field.items()}
 
 
-def rhs(field, nu=F(1)):
-    result = laplacian(field, nu)
-    for p, u in field.items():
-        for q, v in field.items():
+def combine(*fields):
+    result = {}
+    for field in fields:
+        for k, v in field.items():
+            add_mode(result, k, v)
+    return {k: v for k, v in result.items() if v != ZERO}
+
+
+def scale(t, field):
+    return {k: tuple(c.scale(t) for c in v) for k, v in field.items()}
+
+
+def advection(left, right, projected=True):
+    result = {}
+    for p, u in left.items():
+        for q, v in right.items():
             k = tuple(a + b for a, b in zip(p, q))
             multiplier = C(0, -1) * wave_dot(q, u)
-            add_mode(result, k, project(k, tuple(multiplier * c for c in v)))
+            if multiplier != C():
+                add_mode(result, k, tuple(multiplier * c for c in v))
+    if projected:
+        result = {k: project(k, v) for k, v in result.items()}
     return {k: v for k, v in result.items() if v != ZERO}
+
+
+def rhs(field, nu=F(1)):
+    return combine(laplacian(field, nu), advection(field, field))
 
 
 def spectrum(field):

@@ -1,0 +1,7 @@
+{
+  "omit-final-pressure": {"operation": "unproject-both-outer-products"},
+  "drop-one-order": {"operation": "omit-B(a,d)"},
+  "double-the-taylor-term": {"operation": "use-J2-as-quadratic"},
+  "truncate-residual": {"operation": "remove-residual-pair", "degree": 4, "key": [3,2,2]},
+  "insufficient-sign-margin": {"operation": "raise-valid-residual-bound", "r": "32768"}
+}

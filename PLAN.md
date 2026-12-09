@@ -2,13 +2,11 @@
 
 The construction target is one unforced periodic solution. At each proposed concentrating stage, identify what supplies the successor's phase, polarization, location, amplitude and physical time. An obstruction is a reason to revise the construction.
 
-## Next experiment — three cyclic shears
+## After the three-shear interval
 
-Use u₀ = (cos 2z, cos x, cos y). The three initial conjugate pairs span a rank-three lattice, and each shear transports the next. The triangular negative control has no transport by its vertical velocity. Two independent wavevectors and all their integer sums stay in a rank-at-most-two lattice, which is the obstruction behind the choice of three directions.
+The rank-three input has now produced a signed off-axis coefficient over a specified interval. Pressure exactly cancels the corresponding reading in the cyclically symmetric control. At the endpoint the three-axial-shear input template is already incompatible with the actual field. [Interval result](notes/a-mode-pressure-will-not-let-through.md) · [Endpoint record and intervention ledger](experiments/three-shear/README.md)
 
-Ask for the mixed coefficient of the **second time derivative** at k=(1,1,2), where u and its first derivative vanish. Differentiate the *full* unforced vector field, giving DN₁(u₀)[N₁(u₀)]. Keep every first- and second-stage output before reading the one key. The review predicts a raw coefficient (−1/2,−1/2,−1/4) and a projected coefficient (−1/4,−1/4,1/4). With cos z in the first component, pressure removes the mixed coefficient at (1,1,1) entirely. These are hand and rational-computation predictions for the next pair of clients. No interval advance has been certified. [Independent desk calculation](notes/review.md)
-
-The full state is the periodic velocity. The observer reads the signed mixed coefficient. The analytic proposition will identify the computed second derivative with that of the smooth solution. Initial phases, polarizations, location and amplitudes are written once into u₀. Viscosity and the fluid's current state supply both differentiations. Choosing the mixed key is a verifier action. The equal-frequency trial uses another initial datum. The experiment has no reset, scale switch, hidden schedule or cutoff. Its success would establish a three-direction interaction inside one local Taylor expansion.
+The next construction question is whether a successor with a permitted background can accept this endpoint. Specify its phase and polarization tolerances, amplitude, scale and timing, then test the condition against the full enclosure. The reference and receiver alone do not determine the next nonlinear product. A proved incompatibility would give a reason to change the proposed successor.
 
 ## What counts as continuation
 

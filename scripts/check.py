@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
 CLIENT = ROOT / "clients/phase-pair"
 EPISODE = ROOT / "experiments/phase-pair"
+SHEAR_CLIENT = ROOT / "clients/three-shear"
+SHEAR = ROOT / "experiments/three-shear"
 BUILD = ROOT / ".build"
 
 
@@ -78,7 +80,7 @@ def versions():
 
 def sources():
     files = list((FORMAL / "Toromi").rglob("*.lean")) + [FORMAL / "Toromi.lean", FORMAL / "Audit.lean"]
-    files += list((ROOT / "rocq").rglob("*.v")) + list(CLIENT.glob("*.lean")) + list(CLIENT.glob("*.v"))
+    files += list((ROOT / "rocq").rglob("*.v")) + list((ROOT / "clients").rglob("*.lean")) + list((ROOT / "clients").rglob("*.v"))
     forbidden = re.compile(r"\b(sorry|admit|admitted|native_decide|native_compute|"
                            r"ofReduceBool|implemented_by|extern|unsafeCast)\b|"
                            r"^\s*(?:(?:local|private|protected|global)\s+)*axioms?\s+|\bUnset\s+(Guard|Positivity|Universe|Indices)|\bSet\s+Type\s+in\s+Type",
@@ -125,7 +127,10 @@ def check_context(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--certificate", type=Path, help="check another pair against the fixed public goals")
+    parser.add_argument("--shear-certificate", type=Path, help="check a complete three-shear interval candidate")
     args = parser.parse_args()
+    shear_cert = ((Path(os.environ["TOROMI_INVOCATION_DIR"]) / args.shear_certificate).resolve()
+                  if args.shear_certificate else SHEAR / "interval.json")
     cert = (Path(os.environ["TOROMI_INVOCATION_DIR"]) / args.certificate).resolve() if args.certificate else EPISODE / "pair.json"
     BUILD.mkdir(exist_ok=True)
     # Keep logs from failed and simultaneous runs separate.
@@ -143,7 +148,7 @@ def main():
         shutil.copytree(FORMAL / ".lake/build/lib/lean/Toromi", lib)
         shutil.copy2(FORMAL / ".lake/build/lib/lean/Toromi.olean", stage)
         clients.mkdir()
-        for p in CLIENT.glob("*"):
+        for p in [*CLIENT.glob("*"), *SHEAR_CLIENT.glob("*")]:
             if p.suffix in {".lean", ".v"}:
                 shutil.copy2(p, clients)
         for p in (ROOT / "rocq/Toromi").glob("*.v"):
@@ -176,12 +181,17 @@ def main():
         inputs()
         lean("Review")
         rocq("Review")
+        run([sys.executable, SHEAR_CLIENT / "translate.py", shear_cert, clients])
+        lean("ShearData")
+        rocq("ShearData")
+        lean("ShearReview")
+        rocq("ShearReview")
         assumptions = run(["lean", "-DwarningAsError=true", FORMAL / "Audit.lean"], cwd=FORMAL, env=en,
             report=report / "lean-assumptions.txt")
         audited = set(re.findall(r"^assumption audit (\S+) ", assumptions, re.M))
         required = {".".join(p.relative_to(FORMAL).with_suffix("").parts)
                     for p in (FORMAL / "Toromi").rglob("*.lean")}
-        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review"))
+        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview"))
         if not required <= audited:
             raise RuntimeError(f"missing Lean assumption audits for {required - audited}")
         shutil.copy2(ROOT / "rocq/Audit.v", stage)
@@ -191,10 +201,14 @@ def main():
             raise RuntimeError("Rocq assumption count mismatch")
         print("Replaying Toromi exports with leanchecker and rocq check.", flush=True)
         run(["leanchecker", "-v", "Toromi"], cwd=FORMAL, env=en, report=report / "lean-replay.txt")
+        for unit in ("Review", "ShearReview"):
+            run(["leanchecker", "-v", "Toromi.Client." + unit], cwd=FORMAL, env=en,
+                report=report / f"{unit}-lean-replay.txt")
         context = run(["rocq", "check", "-silent", "-o", *proj, *["Toromi."+Path(p).stem for p in units],
-                       "Toromi.Client.Review"], cwd=stage, report=report / "rocq-replay.txt")
+                       "Toromi.Client.Review", "Toromi.Client.ShearReview"], cwd=stage, report=report / "rocq-replay.txt")
         check_context(context)
         run([sys.executable, EPISODE / "reproduce.py"], report=report / "arithmetic.txt")
+        run([sys.executable, SHEAR / "reproduce.py"], report=report / "three-shear-arithmetic.txt")
         for fixture in json.loads((EPISODE / "corruptions.json").read_text()):
             inputs(fixture)
             lean("Rejection", dest=report / f"{fixture}-lean-assumptions.txt")
@@ -206,6 +220,20 @@ def main():
             lean("Review", r"Tactic `decide` failed for proposition\s+accepts false minus = true",
                  report / f"{fixture}-lean.txt")
             rocq("Review", r'Unable to unify "true" with "false"', report / f"{fixture}-rocq.txt")
+            print(f"Both clients rejected {fixture}", flush=True)
+        for fixture in json.loads((SHEAR / "corruptions.json").read_text()):
+            run([sys.executable, SHEAR_CLIENT / "translate.py", SHEAR / "interval.json", clients,
+                 "--corrupt", fixture])
+            lean("ShearData")
+            rocq("ShearData")
+            lean("ShearTrial", dest=report / f"{fixture}-lean-assumptions.txt")
+            rocq("ShearTrial", dest=report / f"{fixture}-rocq-assumptions.txt")
+            run(["leanchecker", "-v", "Toromi.Client.ShearTrial"], cwd=FORMAL, env=en,
+                report=report / f"{fixture}-lean-replay.txt")
+            check_context(run(["rocq", "check", "-silent", "-o", *proj, "Toromi.Client.ShearTrial"],
+                              cwd=stage, report=report / f"{fixture}-rocq-replay.txt"))
+            lean("ShearReview", r"Tactic `decide` failed for proposition", report / f"{fixture}-lean.txt")
+            rocq("ShearReview", r"false three-shear certificate obligation", report / f"{fixture}-rocq.txt")
             print(f"Both clients rejected {fixture}", flush=True)
     (report / "PASS").write_text("Both provers compiled, audited and replayed all listed targets.\n")
     print(f"PASS   {report}", flush=True)
