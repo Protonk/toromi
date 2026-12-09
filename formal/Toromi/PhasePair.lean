@@ -26,7 +26,6 @@ set_option maxRecDepth 8192 in
 theorem rhs_eq (positive : Bool) : rhs 1 (input positive) = acceleration positive := by
   cases positive <;> decide +kernel
 
-def spectrum (u : Poly) := (compact u).map fun m => (m.k, m.v.absSq / 2)
 def cosine (u : Poly) : ℚ := 2 * (coeff u sumKey).z.re
 def newSine (u : Poly) : ℚ := -2 * (coeff u newKey).z.im
 def selectedRate (u a : Poly) : ℚ := cosine u * cosine a / 2

@@ -94,6 +94,19 @@ import Lean.Util.CollectAxioms
 #check Toromi.PhasePair.no_pointwise_decoder
 #print axioms Toromi.PhasePair.no_pointwise_decoder
 
+#check Toromi.solenoidal_iff
+#print axioms Toromi.solenoidal_iff
+#check Toromi.checked_rhs
+#print axioms Toromi.checked_rhs
+#check Toromi.coeff_add
+#print axioms Toromi.coeff_add
+#check Toromi.coeff_laplacian
+#print axioms Toromi.coeff_laplacian
+#check Toromi.energyRate_eq_meanWork
+#print axioms Toromi.energyRate_eq_meanWork
+#check Toromi.Interpretation.shear_laplacian
+#print axioms Toromi.Interpretation.shear_laplacian
+
 open Lean in
 run_cmd
   let env ← getEnv

@@ -18,7 +18,7 @@ Proof.
         - right. now rewrite e, neg_neg.
         - left. now rewrite <- (neg_neg k), <- e, neg_neg. }
       rewrite !outside_keys by assumption. coordinates.
-  - intros h k _. destruct vec_dec; firstorder.
+  - intros h k _. destruct vec_dec as [e|e]; [reflexivity|exfalso; exact (e (h k))].
 Qed.
 Theorem compact_solenoidal u : solenoidalb u = true -> forall m, In m (compact u) -> dotK (key m) (value m) = czero.
 Proof.
@@ -122,4 +122,54 @@ Theorem rhs_real nu u : Permutation (map mirror u) u -> forall k,
   coeff (rhs nu u) (kneg k) = vconj (coeff (rhs nu u) k).
 Proof. intros h k. unfold rhs. rewrite !coeff_compact, <- coeff_mirror. symmetry.
   apply coeff_perm, rhs_pairs, h.
+Qed.
+
+Theorem solenoidal_iff u : solenoidalb u = true <-> forall k, dotK k (coeff u k) = czero.
+Proof.
+  unfold solenoidalb. rewrite forallb_forall. split.
+  - intros h k. destruct (in_dec wave_dec k (keys u)) as [e|e].
+    + specialize (h k e). destruct c_dec; congruence.
+    + rewrite outside_keys by assumption. coordinates.
+  - intros h k _. destruct c_dec as [e|e]; [reflexivity|exfalso; exact (e (h k))].
+Qed.
+Local Lemma conj_twice v : vconj (vconj v) = v.
+Proof. coordinates. Qed.
+Local Lemma mirror_twice m : mirror (mirror m) = m.
+Proof. destruct m as [k v]. unfold mirror; cbn [key value]. now rewrite neg_neg,conj_twice. Qed.
+Local Lemma compact_member u m : In m (compact u) <-> coeff u (key m) = value m /\ value m <> vzero.
+Proof.
+  unfold compact. rewrite filter_In, in_map_iff. split.
+  - intros [[k [<- hk]] hn]. cbn in *. split; auto. destruct vec_dec; congruence.
+  - intros [hv hn]. split.
+    + exists (key m). split; [destruct m; cbn in *; congruence|].
+      destruct (in_dec wave_dec (key m) (keys u)); auto. exfalso. apply hn.
+      rewrite <- hv. now apply outside_keys.
+    + destruct vec_dec; congruence.
+Qed.
+Local Lemma nodup_map_inj {A B} (f : A -> B) (l : list A) :
+  (forall x y, f x = f y -> x=y) -> NoDup l -> NoDup (map f l).
+Proof.
+  intros inj h. induction h; cbn; constructor; auto.
+  intro e. apply in_map_iff in e as [y [e hy]]. apply inj in e. congruence.
+Qed.
+Local Lemma compact_pairs u : realb u = true -> Permutation (map mirror (compact u)) (compact u).
+Proof.
+  intro hr. assert (keep : forall m, In m (compact u) -> In (mirror m) (compact u)).
+  { intros m hm. apply compact_member in hm as [hv hn]. apply compact_member. cbn [mirror key value].
+    split; [rewrite (proj1 (real_iff u) hr),hv; reflexivity|].
+    intro e. apply hn. rewrite <- (conj_twice (value m)), e. coordinates. }
+  assert (nd : NoDup (compact u)).
+  { apply NoDup_filter, nodup_map_inj; [intros a b e; exact (f_equal key e)|apply keys_nodup]. }
+  apply NoDup_Permutation; auto.
+  - apply nodup_map_inj; auto. intros x y e. now rewrite <- (mirror_twice x), <- (mirror_twice y), e.
+  - intro m. rewrite in_map_iff. split.
+    + intros [n [<- hn]]. now apply keep.
+    + intro hm. exists (mirror m). split; [apply mirror_twice|now apply keep].
+Qed.
+Theorem checked_rhs nu u : realb u = true -> solenoidalb u = true ->
+  let a := rhs nu (compact u) in realb a = true /\ solenoidalb a = true /\ meanZerob a = true.
+Proof.
+  intros hr hs a. split; [apply real_iff,rhs_real,compact_pairs,hr|]. split.
+  - apply solenoidal_iff,rhs_transverse. intro k. rewrite coeff_compact. now apply solenoidal_iff.
+  - unfold meanZerob,a. rewrite rhs_mean_zero by (now apply compact_solenoidal). destruct vec_dec; congruence.
 Qed.

@@ -1,5 +1,6 @@
 """Run under lake env from check.sh. A nonzero result invalidates this run."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -50,15 +51,24 @@ def versions():
     if not version and shutil.which("opam"):
         opam_prefix = Path(run(["opam", "var", "prefix"]).strip()).resolve()
         if opam_prefix in prelude.parents and run(
-                ["opam", "list", "--installed", "--short", "--columns=version", "rocq-stdlib"]).strip() == "9.2.0":
+                ["opam", "list", "--installed", "--short", "rocq-stdlib.9.2.0"]).strip() == "rocq-stdlib":
             version = "installed opam switch"
     if not version:
-        raise RuntimeError(f"could not verify Stdlib 9.2.0 for {prelude}")
+        # Other installations can identify the same release by its distributed sources.
+        stdlib = lib / "user-contrib/Stdlib"
+        digest = hashlib.sha256()
+        for source in sorted(stdlib.rglob("*.v"), key=lambda p: p.relative_to(stdlib).as_posix()):
+            digest.update(source.relative_to(stdlib).as_posix().encode() + b"\0")
+            digest.update(hashlib.sha256(source.read_bytes()).digest())
+        if digest.hexdigest() != "65e116adf61f1817ab4697970b59b7d5120110c686055e5fa317b1e439da2457":
+            raise RuntimeError(f"could not verify Stdlib 9.2.0 for {prelude}")
+        version = "installed Stdlib source tree digest"
     manifest = json.loads((FORMAL / "lake-manifest.json").read_text())
     revisions = {}
     for pkg in manifest["packages"]:
         path = FORMAL / manifest["packagesDir"] / pkg["name"]
         revisions[pkg["name"]] = run(["git", "rev-parse", "HEAD"], cwd=path).strip()
+        run(["git", "--no-optional-locks", "diff", "--quiet", "--no-ext-diff", "HEAD", "--"], cwd=path)
         if revisions[pkg["name"]] != pkg["rev"]:
             raise RuntimeError(f"dependency revision mismatch at {path}")
     if revisions.get("mathlib") != "0df444a360eaa60ab8c11dca51a86af692955474":
@@ -69,14 +79,14 @@ def versions():
 def sources():
     files = list((FORMAL / "Toromi").rglob("*.lean")) + [FORMAL / "Toromi.lean", FORMAL / "Audit.lean"]
     files += list((ROOT / "rocq").rglob("*.v")) + list(CLIENT.glob("*.lean")) + list(CLIENT.glob("*.v"))
-    forbidden = re.compile(r"\b(sorry|admit|admitted|axioms?|native_decide|native_compute|"
+    forbidden = re.compile(r"\b(sorry|admit|admitted|native_decide|native_compute|"
                            r"ofReduceBool|implemented_by|extern|unsafeCast)\b|"
-                           r"\bUnset\s+(Guard|Positivity|Universe|Indices)|\bSet\s+Type\s+in\s+Type",
+                           r"^\s*(?:(?:local|private|protected|global)\s+)*axioms?\s+|\bUnset\s+(Guard|Positivity|Universe|Indices)|\bSet\s+Type\s+in\s+Type",
                            re.IGNORECASE)
     for path in files:
         # Admission keywords in ordinary comments/strings can be reviewed with the policy.
         for no, line in enumerate(path.read_text().splitlines(), 1):
-            if forbidden.search(line) and path != FORMAL / "Audit.lean":
+            if forbidden.search(line):
                 raise RuntimeError(f"forbidden source construct at {path}:{no}")
     return files
 
@@ -105,7 +115,10 @@ def check_context(output):
     actual = {}
     for key, block in re.findall(r"^\* ([^:\n]+):[ \t]*(.*?)(?=^\* |\Z)", output, re.M | re.S):
         actual.setdefault(key, set()).update(block.split() if key.endswith("not mattering") else [block.strip()])
-    if actual != expected:
+    indices = "Inductives relying on indices not mattering"
+    used = actual.pop(indices, None)
+    allowed = expected.pop(indices)
+    if actual != expected or used is None or not (used - {"<none>"}) <= allowed:
         raise RuntimeError(f"unexpected Rocq kernel context\n{output}")
 
 
@@ -184,12 +197,12 @@ def main():
         run([sys.executable, EPISODE / "reproduce.py"], report=report / "arithmetic.txt")
         for fixture in json.loads((EPISODE / "corruptions.json").read_text()):
             inputs(fixture)
-            lean("Rejection")
-            rocq("Rejection")
+            lean("Rejection", dest=report / f"{fixture}-lean-assumptions.txt")
+            rocq("Rejection", dest=report / f"{fixture}-rocq-assumptions.txt")
             run(["leanchecker", "-v", "Toromi.Client.Rejection"], cwd=FORMAL, env=en,
                 report=report / f"{fixture}-lean-replay.txt")
-            run(["rocq", "check", "-silent", "-o", *proj, "Toromi.Client.Rejection"], cwd=stage,
-                report=report / f"{fixture}-rocq-replay.txt")
+            check_context(run(["rocq", "check", "-silent", "-o", *proj, "Toromi.Client.Rejection"],
+                              cwd=stage, report=report / f"{fixture}-rocq-replay.txt"))
             lean("Review", r"Tactic `decide` failed for proposition\s+accepts false minus = true",
                  report / f"{fixture}-lean.txt")
             rocq("Review", r'Unable to unify "true" with "false"', report / f"{fixture}-rocq.txt")

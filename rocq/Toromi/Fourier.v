@@ -66,6 +66,7 @@ Definition solenoidalb u := forallb (fun k => if c_dec (dotK k (coeff u k)) czer
 Definition meanZerob u := if vec_dec (coeff u kz0) vzero then true else false.
 Definition total {A} (l : list A) (f : A -> Qc) := fold_right (fun a s => f a+s) 0 l.
 Definition energyAt u k := norm2 (coeff u k) / (ofZ 2).
+Definition spectrum u := map (fun m => (key m, norm2 (value m)/ofZ 2)) (compact u).
 Definition energy u := total (keys u) (energyAt u).
 Definition dissipation u := total (keys u) (fun k => ksq k*norm2 (coeff u k)).
 Definition energyRate u a := total (keys u) (fun k => re (dot (vconj (coeff u k)) (coeff a k))).

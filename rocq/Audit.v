@@ -73,3 +73,13 @@ Check Toromi.PhasePair.split_rate.
 Print Assumptions Toromi.PhasePair.split_rate.
 Check Toromi.PhasePair.no_extensional_decoder.
 Print Assumptions Toromi.PhasePair.no_extensional_decoder.
+Check Toromi.Admissible.solenoidal_iff.
+Print Assumptions Toromi.Admissible.solenoidal_iff.
+Check Toromi.Admissible.checked_rhs.
+Print Assumptions Toromi.Admissible.checked_rhs.
+Check Toromi.Energy.coeff_add.
+Print Assumptions Toromi.Energy.coeff_add.
+Check Toromi.Energy.coeff_laplacian.
+Print Assumptions Toromi.Energy.coeff_laplacian.
+Check Toromi.Energy.energyRate_eq_meanWork.
+Print Assumptions Toromi.Energy.energyRate_eq_meanWork.

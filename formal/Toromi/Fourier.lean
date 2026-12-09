@@ -87,6 +87,7 @@ def isSolenoidal (u : Poly) : Bool :=
   (keys u).all fun k => decide (dotK k (coeff u k) = .zero)
 def meanZero (u : Poly) : Bool := decide (coeff u .origin = .zero)
 def energyAt (u : Poly) (k : Wave) : ℚ := (coeff u k).absSq / 2
+def spectrum (u : Poly) := (compact u).map fun m => (m.k, m.v.absSq / 2)
 def energy (u : Poly) : ℚ := ((keys u).map (energyAt u)).sum
 def dissipation (u : Poly) : ℚ := ((keys u).map fun k => k.sq * (coeff u k).absSq).sum
 def energyRate (u a : Poly) : ℚ := ((keys u).map fun k => (dot (coeff u k).conj (coeff a k)).re).sum

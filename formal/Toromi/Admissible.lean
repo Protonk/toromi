@@ -155,4 +155,62 @@ theorem rhs_real (ν : ℚ) (u : Poly) (h : (u.map mirror).Perm u) (k : Wave) :
   simp only [rhs, coeff_compact]
   rw [← coeff_mirror, coeff_perm (rhs_pairs ν u h)]
 
+theorem solenoidal_iff (u : Poly) : isSolenoidal u = true ↔ ∀ k, dotK k (coeff u k) = .zero := by
+  simp only [isSolenoidal, List.all_eq_true, decide_eq_true_eq]
+  constructor
+  · intro h k
+    by_cases hk : k ∈ keys u
+    · exact h k hk
+    · rw [absent _ _ hk]; ext <;> simp [dotK, Vec.zero, Gaussian.zero, Gaussian.plus, Gaussian.scale]
+  · exact fun h k _ => h k
+
+private theorem conj_twice (v : Vec) : v.conj.conj = v := by ext <;> simp [Vec.conj, Gaussian.conj]
+
+private theorem mirror_twice (m : Mode) : mirror (mirror m) = m := by
+  cases m
+  simp [mirror, neg_twice, conj_twice]
+
+private theorem mem_compact (u : Poly) (m : Mode) :
+    m ∈ compact u ↔ coeff u m.k = m.v ∧ m.v ≠ .zero := by
+  constructor
+  · intro h
+    obtain ⟨h₁, h₂⟩ := List.mem_filter.mp h
+    obtain ⟨_, _, rfl⟩ := List.mem_map.mp h₁
+    exact ⟨rfl, bne_iff_ne.mp h₂⟩
+  · rintro ⟨hv, hn⟩
+    apply List.mem_filter.mpr
+    refine ⟨List.mem_map.mpr ⟨m.k, ?_, by cases m; simp_all⟩, bne_iff_ne.mpr hn⟩
+    by_contra h
+    exact hn (hv.symm.trans (absent _ _ h))
+
+private theorem compact_pairs (u : Poly) (h : isReal u = true) :
+    ((compact u).map mirror).Perm (compact u) := by
+  have keep (m : Mode) (hm : m ∈ compact u) : mirror m ∈ compact u := by
+    obtain ⟨hv, hn⟩ := (mem_compact _ _).mp hm
+    apply (mem_compact _ _).mpr
+    refine ⟨((real_iff u).mp h m.k).trans (congrArg Vec.conj hv), ?_⟩
+    intro e
+    have zero : Vec.zero.conj = Vec.zero := by decide +kernel
+    exact hn (by simpa only [mirror, conj_twice, zero] using congrArg Vec.conj e)
+  have nd : (compact u).Nodup :=
+    ((List.nodup_reverse.mpr (List.nodup_dedup _) : (keys u).Nodup).map
+      (f := fun k => (⟨k, coeff u k⟩ : Mode)) (fun _ _ e => congrArg Mode.k e)).filter _
+  apply (List.perm_ext_iff_of_nodup (nd.map (Function.LeftInverse.injective mirror_twice)) nd).mpr
+  intro m
+  constructor
+  · intro e
+    obtain ⟨n, hn, rfl⟩ := List.mem_map.mp e
+    exact keep n hn
+  · intro hm
+    exact List.mem_map.mpr ⟨mirror m, keep _ hm, mirror_twice _⟩
+
+/-- Every legal finite polynomial admits a canonical input on which all three RHS checks pass. -/
+theorem checked_rhs (ν : ℚ) (u : Poly) (hr : isReal u = true) (hs : isSolenoidal u = true) :
+    let a := rhs ν (compact u)
+    isReal a = true ∧ isSolenoidal a = true ∧ meanZero a = true := by
+  refine ⟨(real_iff _).mpr (rhs_real _ _ (compact_pairs _ hr)), (solenoidal_iff _).mpr ?_, ?_⟩
+  · apply rhs_transverse
+    simpa only [coeff_compact] using (solenoidal_iff _).mp hs
+  · exact decide_eq_true (rhs_mean_zero _ _ (compact_solenoidal _ hs))
+
 end Toromi

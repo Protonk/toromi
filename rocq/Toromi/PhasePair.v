@@ -28,7 +28,6 @@ Ltac compute_eq dec := apply (decision_true (dec _ _)); vm_compute; reflexivity.
 Theorem rhs_eq b : rhs 1 (input b) = acceleration b.
 Proof. destruct b; compute_eq (list_eq_dec mode_dec). Qed.
 
-Definition spectrum u := map (fun m => (key m, norm2 (value m)/ofZ 2)) (compact u).
 Definition cosine u := ofZ 2 * re (vz (coeff u sumKey)).
 Definition newSine u := ofZ (-2) * im (vz (coeff u newKey)).
 Definition selectedRate u a := cosine u * cosine a / ofZ 2.
