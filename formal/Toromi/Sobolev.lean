@@ -144,7 +144,7 @@ private theorem length_reverse (p q : Lattice) : length q ≤ length p + length 
   rw [vector_add, add_sub_cancel_left] at h
   simpa only [length, vector_add, add_comm] using h
 
-private theorem radius_le (p : Lattice) : (radius p : ℝ) ≤ length p := by
+theorem radius_le (p : Lattice) : (radius p : ℝ) ≤ length p := by
   have at_coord (i : Fin 3) := PiLp.norm_apply_le (vector p) i
   simp only [radius, Nat.cast_max, max_le_iff]
   exact ⟨by simpa [vector,length] using at_coord 0,

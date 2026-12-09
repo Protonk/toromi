@@ -402,6 +402,20 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.SameSolution.procedure
 #print axioms Toromi.SameSolution.record_uniform
 #print axioms Toromi.SameSolution.original_solution
+#print axioms Toromi.AbsoluteReading.distances
+#print axioms Toromi.AbsoluteReading.incoming_signs
+#print axioms Toromi.AbsoluteReading.rate_bound
+#print axioms Toromi.AbsoluteReading.opposite_absolute
+#print axioms Toromi.MildRestart.local_solution
+#print axioms Toromi.MildEquation.differential
+#print axioms Toromi.StrongRestart.unforced_alternative
+#print axioms Toromi.MaximalFourier.ivp
+#print axioms Toromi.MildStrongTime.uniform_local
+#print axioms Toromi.H5Translation.persistence
+#print axioms Toromi.EndpointConversion.all_orders
+#print axioms Toromi.PeriodicIVP.successor
+#print axioms Toromi.PeriodicIVP.procedure
+#print axioms Toromi.PeriodicIVP.opposite_absolute
 
 open Lean in
 run_cmd

@@ -59,8 +59,8 @@ def laws (M : MaximalIVP) : PrefixLaws where
 
 private def massRow (k : Wave) := 2^(ThreeShear.length₁ k) * ThreeShear.mass (coeff ProducedMode.reference k)
 
-private theorem center_weight : Summable (EndpointConversion.weighted JoinedInteraction.center) ∧
-    (∑' k, EndpointConversion.weighted JoinedInteraction.center k) ≤ 16 := by
+theorem center_weight : Summable (EndpointConversion.weighted JoinedInteraction.center) ∧
+    (∑' k, EndpointConversion.weighted JoinedInteraction.center k) ≤ 9 := by
   let S := ((keys ProducedMode.reference).map EndpointConversion.seat).toFinset
   have off (k : Lattice) (hk : k ∉ S) : EndpointConversion.weighted JoinedInteraction.center k = 0 := by
     have hc : coeff ProducedMode.reference (EndpointConversion.wave k) = Vec.zero := by
@@ -77,7 +77,7 @@ private theorem center_weight : Summable (EndpointConversion.weighted JoinedInte
     simp [EndpointConversion.weighted,JoinedInteraction.center,EndpointConversion.coefficients_zero _ _ hc]
   have total : HasSum (EndpointConversion.weighted JoinedInteraction.center)
       (∑ k ∈ S, EndpointConversion.weighted JoinedInteraction.center k) := hasSum_sum_of_ne_finset_zero off
-  have rat : (∑ k ∈ S, massRow (EndpointConversion.wave k)) ≤ 16 := by
+  have rat : (∑ k ∈ S, massRow (EndpointConversion.wave k)) ≤ 9 := by
     dsimp only [S]
     decide +kernel
   refine ⟨total.summable,total.tsum_eq.trans_le ?_⟩
@@ -93,7 +93,7 @@ solution. Its center is used solely to witness nonemptiness. -/
 theorem realized : ∃ v : State, Incoming tau v.val := by
   refine ⟨⟨JoinedInteraction.center,FiniteEvolution.reference_admissible,
     EndpointConversion.finite_square_summable 5 _⟩, receive _ FiniteEvolution.reference_admissible
-      center_weight.1 center_weight.2 ?_⟩
+      center_weight.1 (center_weight.2.trans (by norm_num)) ?_⟩
   simp [distance2,l2,totalSize,epsilon,tau]
 
 def procedure (M : MaximalIVP) :=

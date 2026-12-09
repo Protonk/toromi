@@ -140,9 +140,9 @@ theorem gradient_work (e v : Coeffs) (E : Hilbert) (mode : ∀ k, E k = e k)
        _ ≤ ∑' q, g q*‖E‖^2 := major.tsum_le_tsum (fun q => (fs q).2) gsum
        _ = _ := tsum_mul_right
 
-theorem error_work {v e : Coeffs} {E D R : Hilbert} (eqn : ErrorEquation v e E D R 1)
-    (sum : Summable (profile 1 v)) (g : (∑' q, profile 1 v q) ≤ 5) (res : ‖unweight R‖ ≤ 10) :
-    (inner ℂ (unweight E) (unweight D)).re ≤ 5 * ‖unweight E‖^2 + 10*‖unweight E‖ := by
+theorem error_work_bound {v e : Coeffs} {E D R : Hilbert} {G F : ℝ} (eqn : ErrorEquation v e E D R 1)
+    (sum : Summable (profile 1 v)) (g : (∑' q, profile 1 v q) ≤ G) (res : ‖unweight R‖ ≤ F) :
+    (inner ℂ (unweight E) (unweight D)).re ≤ G * ‖unweight E‖^2 + F*‖unweight E‖ := by
   have ea := eqn.error_admissible
   have va := eqn.reference_admissible
   have e0 := lower_order ea.1 (by decide : 0 ≤ 3) eqn.error3
@@ -167,20 +167,33 @@ theorem error_work {v e : Coeffs} {E D R : Hilbert} (eqn : ErrorEquation v e E D
   simp only [map_sub,map_add,inner_sub_right,inner_add_right,Complex.add_re,Complex.sub_re,ve,ee,ev]
   linarith [sq_nonneg ‖unweight E‖]
 
+theorem error_work {v e : Coeffs} {E D R : Hilbert} (eqn : ErrorEquation v e E D R 1)
+    (sum : Summable (profile 1 v)) (g : (∑' q, profile 1 v q) ≤ 5) (res : ‖unweight R‖ ≤ 10) :
+    (inner ℂ (unweight E) (unweight D)).re ≤ 5 * ‖unweight E‖^2 + 10*‖unweight E‖ :=
+  error_work_bound eqn sum g res
+
 /-- The squared physical L² error law follows from the unforced strong mode equation.
 The stated residual is the actual reference residual at this time. -/
-theorem strong_energy_at {U V : ℝ → Hilbert} {x : ℝ} (s : StrongPairAt U V x 1)
-    (sum : Summable (profile 1 s.ref)) (g : (∑' q, profile 1 s.ref q) ≤ 5)
-    (res : ‖unweight s.residual‖ ≤ 10) :
+theorem strong_energy_at_bound {U V : ℝ → Hilbert} {x G F : ℝ} (s : StrongPairAt U V x 1)
+    (sum : Summable (profile 1 s.ref)) (g : (∑' q, profile 1 s.ref q) ≤ G)
+    (res : ‖unweight s.residual‖ ≤ F) :
     ∃ D, HasDerivWithinAt (fun y => ‖unweight (U y - V y)‖^2) D (Ioi x) x ∧
-      D ≤ 10*‖unweight (U x - V x)‖^2 + 20*‖unweight (U x - V x)‖ := by
+      D ≤ 2*G*‖unweight (U x - V x)‖^2 + 2*F*‖unweight (U x - V x)‖ := by
   let : InnerProductSpace ℝ Hilbert := InnerProductSpace.rclikeToReal ℂ Hilbert
   have hd := s.du_right.fun_sub s.dv_right
   have weightedDeriv := unweight.hasFDerivAt.comp_hasDerivWithinAt x hd
   have squared := weightedDeriv.norm_sq
   refine ⟨_,squared.Ioi_of_Ici,?_⟩
   change 2*(inner ℂ (unweight (U x - V x)) (unweight (s.du-s.dv))).re ≤ _
-  linarith [error_work s.errorEquation sum g res]
+  linarith [error_work_bound s.errorEquation sum g res]
+
+theorem strong_energy_at {U V : ℝ → Hilbert} {x : ℝ} (s : StrongPairAt U V x 1)
+    (sum : Summable (profile 1 s.ref)) (g : (∑' q, profile 1 s.ref q) ≤ 5)
+    (res : ‖unweight s.residual‖ ≤ 10) :
+    ∃ D, HasDerivWithinAt (fun y => ‖unweight (U y - V y)‖^2) D (Ioi x) x ∧
+      D ≤ 10*‖unweight (U x - V x)‖^2 + 20*‖unweight (U x - V x)‖ := by
+  simpa only [show 2*(5:ℝ)=10 by norm_num,show 2*(10:ℝ)=20 by norm_num] using
+    strong_energy_at_bound s sum g res
 
 end
 end Toromi.PeriodicL2

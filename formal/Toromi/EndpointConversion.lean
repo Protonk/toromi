@@ -81,6 +81,23 @@ private theorem weighted_nonneg (v : Lattice → CVec) (k : Lattice) : 0 ≤ wei
   unfold weighted
   positivity
 
+/-- The exponential entry of the record itself supplies every finite Sobolev
+order demanded at receipt. Both sums count individual signed wavevectors. -/
+theorem all_orders (v : Lattice → CVec) (h : Summable (weighted v)) (s : ℕ) :
+    Summable (fun k => profile s v k ^ 2) := by
+  obtain ⟨C,bound⟩ := (tendsto_pow_const_div_const_pow_of_one_lt s (by norm_num : (1:ℝ) < 2)).bddAbove_range
+  have nn (k : Lattice) : 0 ≤ profile s v k := mul_nonneg (pow_nonneg (norm_nonneg _) _) (norm_nonneg _)
+  have weightedBound (k : Lattice) : profile s v k ≤ C * weighted v k := by
+    have ratio := bound (Set.mem_range_self (l1Length k))
+    have one := (div_le_iff₀ (by positivity : 0 < (2:ℝ) ^ l1Length k)).mp ratio
+    have len := (pow_le_pow_left₀ (norm_nonneg _) (euclidean_le_l1 k) s).trans one
+    simpa only [profile,length,weighted,mul_assoc] using mul_le_mul_of_nonneg_right len (norm_nonneg (v k))
+  have sum := Summable.of_nonneg_of_le nn weightedBound (h.mul_left C)
+  apply summable_of_sum_le (c := (∑' k, profile s v k)^2) (fun k => sq_nonneg _)
+  intro S
+  exact (sum_sq_le_sq_sum_of_nonneg (fun k (_ : k ∈ S) => nn k)).trans
+    (pow_le_pow_left₀ (sum_nonneg fun k _ => nn k) (sum.sum_le_tsum S (fun k _ => nn k)) 2)
+
 private theorem tail_nonneg (K : ℕ) : 0 ≤ tailFactor K := by
   have hn : 0 ≤ ratio (K+1) := by unfold ratio; positivity
   exact hn.trans (ratio_le_tailFactor (Nat.lt_succ_self K))

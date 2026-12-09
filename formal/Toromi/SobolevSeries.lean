@@ -58,6 +58,24 @@ private theorem patches (P Q : Finset Lattice) :
   · intro p hp q hq
     exact mem_image.mpr ⟨(p,q),mem_product.mpr ⟨hp,hq⟩,rfl⟩
 
+/-- The order-three scalar product majorant before a spatial derivative is taken.
+The two inputs carry their homogeneous Sobolev weights and the dual test is unweighted. -/
+theorem transfer_series (a b c : Lattice → ℝ)
+    (ha : ∀ k, 0 ≤ a k) (hb : ∀ k, 0 ≤ b k) (hc : ∀ k, 0 ≤ c k)
+    (a2 : Summable (fun k => a k^2)) (b2 : Summable (fun k => b k^2))
+    (c2 : Summable (fun k => c k^2)) :
+    let f := fun x : Lattice × Lattice => transfer x.1 x.2 * (a x.1 * b x.2 * c (x.1+x.2))
+    Summable f ∧ (∑' x, f x) ≤ 64*totalSize a*totalSize b*totalSize c := by
+  have t0 (p q : Lattice) : 0 ≤ transfer p q := by unfold transfer length; positivity
+  have z : length (0:Lattice) = 0 := by simp [length,vector,EuclideanSpace.norm_eq,Fin.sum_univ_three]
+  apply extend (fun p q => transfer p q * (a p*b q*c (p+q)))
+    (fun p q => mul_nonneg (t0 p q) (mul_nonneg (mul_nonneg (ha p) (hb q)) (hc _)))
+    (fun k => by simp [transfer,z])
+  intro P Q p0 q0
+  obtain ⟨n,K,hp,hq,covers⟩ := patches P Q
+  exact ((constants P Q K n hp hq p0 q0 covers a b c ha hb hc).1).trans
+    (three_patches 64 (by norm_num) P Q K _ _ _ a2 b2 c2)
+
 /-- Infinite absolute work sum; hypotheses are square summability of actual weighted
 Fourier coefficients. Every ordered pair is included. -/
 theorem product_series (u v z : Lattice → CVec) (u0 : u 0 = 0) (v0 : v 0 = 0)

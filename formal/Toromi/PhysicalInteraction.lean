@@ -8,13 +8,13 @@ open Set Filter Complex
 open scoped Topology InnerProductSpace
 noncomputable section
 
-private def receiver : Hilbert →L[ℝ] ℝ :=
+def receiver : Hilbert →L[ℝ] ℝ :=
   (Complex.reCLM.comp ((innerSL ℂ test).restrictScalars ℝ)).comp
     (lp.evalCLM ℝ (fun _ : Lattice => CVec) 2 key)
 
-private theorem receiver_apply (E : Hilbert) : receiver E = read (E key) := read_inner _
+theorem receiver_apply (E : Hilbert) : receiver E = read (E key) := read_inner _
 
-private theorem receiver_rate {u : ℝ → Coeffs} {U : ℝ → Hilbert} {t : ℝ} (s : ExactAt u U t) :
+theorem receiver_rate {u : ℝ → Coeffs} {U : ℝ → Hilbert} {t : ℝ} (s : ExactAt u U t) :
     receiver (unweight s.du) = -9*read (u t key) + read (bilinear (u t) (u t) key) := by
   rw [receiver_apply,unweight_nonzero (show key ≠ 0 by decide) (s.equation key)]
   have eigenvalue : length key ^ 2 = 9 := by
