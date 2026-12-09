@@ -1,5 +1,13 @@
 # Open questions
 
+## What would certify another genuinely three-dimensional interval?
+
+A paid change of approximation already covers arbitrary smooth data in an $H^3$ ball on paper. The two-harmonic heat family also has a directly checked updater. To close the general kernel bridge, start with a smooth periodic unforced solution and a reference in $C H^5\cap C^1 H^3$. Derive the upper right slope of their Fourier $H^3$ distance, including zero error, using $K_3=64,G_3=96$. Then implement the bounded-$H^3$ continuation alternative for the maximal strong IVP. An $L^2$ enclosure at the earlier three-shear endpoint still needs a justified conversion to the next certificate's $H^3$ input. [Norms and hypotheses](notes/continuation-estimate.md)
+
+## Can an incoming certificate propagate a stretching bound?
+
+A planar shear and a cyclic shear have identical total homogeneous Sobolev norms and zero initial integrated stretching. For the cyclic shear the stretching derivative is $3/4$; for the planar shear it stays zero. Which retained geometric information bounds the two ordered correlations at *later times*, uniformly over nonplanar compatible fields? The three-wave collision also leaves the full low velocity and modewise spectrum insufficient for exact updating. Neither obstruction excludes a sound enclosure. [Exact counterexamples and the next estimate](notes/continuation-obligations.md)
+
 ## Can the three-shear endpoint drive a second interaction?
 
 Take the unforced solution from $(\cos 2z,\cos x,\cos y)$ on the $2\pi$-periodic torus at viscosity one. At $\tau=1/32768$, the real part of its third Fourier component at $(1,1,2)$ is at least $\tau^2/16$. Every sum of three pure axial shears has zero coefficient there. This rules out using $u(\tau)$ as another exact three-axial-shear input. [Interval result](notes/a-mode-pressure-will-not-let-through.md)

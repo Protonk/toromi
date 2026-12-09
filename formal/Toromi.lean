@@ -5,3 +5,8 @@ import Toromi.Orthogonality
 import Toromi.Cyclic
 import Toromi.ShearStability
 import Toromi.ShearFamily
+import Toromi.CollisionBridge
+import Toromi.HeatHandoff
+import Toromi.Sobolev
+import Toromi.Scaling
+import Toromi.SobolevSeries

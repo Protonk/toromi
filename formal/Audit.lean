@@ -1,6 +1,7 @@
 import Toromi
 import Toromi.Client.Review
 import Toromi.Client.ShearReview
+import Toromi.Client.ContinueReview
 import Lean.Util.CollectAxioms
 
 #check Toromi.Records.attained_iff
@@ -203,6 +204,122 @@ import Lean.Util.CollectAxioms
 
 #check Toromi.ShearReview.receiver_margin
 #print axioms Toromi.ShearReview.receiver_margin
+
+#check Toromi.Continuation.descent
+#print axioms Toromi.Continuation.descent
+#check Toromi.Continuation.partial_descent
+#print axioms Toromi.Continuation.partial_descent
+#check Toromi.Continuation.two_steps
+#print axioms Toromi.Continuation.two_steps
+#check Toromi.Continuation.same_solution
+#print axioms Toromi.Continuation.same_solution
+#check Toromi.Collision.pressure_and_output
+#print axioms Toromi.Collision.pressure_and_output
+#check Toromi.Collision.full_rhs
+#print axioms Toromi.Collision.full_rhs
+#check Toromi.Collision.admissible
+#print axioms Toromi.Collision.admissible
+#check Toromi.Collision.records_equal
+#print axioms Toromi.Collision.records_equal
+#check Toromi.Collision.low_lap
+#print axioms Toromi.Collision.low_lap
+#check Toromi.Collision.low_nonlinear
+#print axioms Toromi.Collision.low_nonlinear
+#check Toromi.Collision.no_decoder
+#print axioms Toromi.Collision.no_decoder
+#check Toromi.Collision.collision_size
+#print axioms Toromi.Collision.collision_size
+#check Toromi.Collision.center_data
+#print axioms Toromi.Collision.center_data
+#check Toromi.Handoff.first_budget
+#print axioms Toromi.Handoff.first_budget
+#check Toromi.Handoff.second_budget
+#print axioms Toromi.Handoff.second_budget
+#check Toromi.Handoff.common_budget
+#print axioms Toromi.Handoff.common_budget
+#check Toromi.Handoff.switch_values
+#print axioms Toromi.Handoff.switch_values
+#check Toromi.Handoff.physical_clock
+#print axioms Toromi.Handoff.physical_clock
+#check Toromi.Handoff.comparison
+#print axioms Toromi.Handoff.comparison
+#check Toromi.Handoff.change_center
+#print axioms Toromi.Handoff.change_center
+#check Toromi.Handoff.clock_sum
+#print axioms Toromi.Handoff.clock_sum
+#check Toromi.Handoff.planar_stretching
+#print axioms Toromi.Handoff.planar_stretching
+#check Toromi.CollisionBridge.two_physical
+#print axioms Toromi.CollisionBridge.two_physical
+#check Toromi.CollisionBridge.three_physical
+#print axioms Toromi.CollisionBridge.three_physical
+#check Toromi.CollisionBridge.lap_cos
+#print axioms Toromi.CollisionBridge.lap_cos
+#check Toromi.CollisionBridge.energy_limit
+#print axioms Toromi.CollisionBridge.energy_limit
+#check Toromi.HeatHandoff.wave_heat
+#print axioms Toromi.HeatHandoff.wave_heat
+#check Toromi.HeatHandoff.heat_append
+#print axioms Toromi.HeatHandoff.heat_append
+#check Toromi.HeatHandoff.heat_handoff
+#print axioms Toromi.HeatHandoff.heat_handoff
+#check Toromi.HeatHandoff.advance_sound
+#print axioms Toromi.HeatHandoff.advance_sound
+#check Toromi.HeatHandoff.procedure
+#print axioms Toromi.HeatHandoff.procedure
+#check Toromi.Sobolev.lattice_bound
+#print axioms Toromi.Sobolev.lattice_bound
+#check Toromi.Sobolev.embed_l1
+#print axioms Toromi.Sobolev.embed_l1
+#check Toromi.Sobolev.young
+#print axioms Toromi.Sobolev.young
+#check Toromi.Sobolev.constants
+#print axioms Toromi.Sobolev.constants
+
+#check Toromi.Collision.low_rhs
+#print axioms Toromi.Collision.low_rhs
+#check Toromi.Collision.stretching_witness
+#print axioms Toromi.Collision.stretching_witness
+#check Toromi.CollisionBridge.physical_coefficient
+#print axioms Toromi.CollisionBridge.physical_coefficient
+#check Toromi.HeatHandoff.durationQ
+#print axioms Toromi.HeatHandoff.durationQ
+#check Toromi.HeatHandoff.advance
+#print axioms Toromi.HeatHandoff.advance
+#check Toromi.HeatHandoff.unpaid_fails
+#print axioms Toromi.HeatHandoff.unpaid_fails
+#check Toromi.Scaling.first
+#print axioms Toromi.Scaling.first
+#check Toromi.Scaling.second
+#print axioms Toromi.Scaling.second
+#check Toromi.Scaling.equation
+#print axioms Toromi.Scaling.equation
+#check Toromi.Scaling.divergence
+#print axioms Toromi.Scaling.divergence
+#check Toromi.Scaling.period
+#print axioms Toromi.Scaling.period
+#check Toromi.Scaling.feedback
+#print axioms Toromi.Scaling.feedback
+#check Toromi.Sobolev.transport_cancels
+#print axioms Toromi.Sobolev.transport_cancels
+#check Toromi.Sobolev.work_estimates
+#print axioms Toromi.Sobolev.work_estimates
+#check Toromi.Sobolev.pressure_pair
+#print axioms Toromi.Sobolev.pressure_pair
+#check Toromi.Sobolev.kato
+#print axioms Toromi.Sobolev.kato
+#check Toromi.Sobolev.product_series
+#print axioms Toromi.Sobolev.product_series
+#check Toromi.Sobolev.commutator_series
+#print axioms Toromi.Sobolev.commutator_series
+
+#check Toromi.HeatHandoff.schedule
+#print axioms Toromi.HeatHandoff.schedule
+-- Run the rational updater as a program as well as checking its schedule theorem.
+#eval Toromi.HeatHandoff.advance (Toromi.HeatHandoff.advance Toromi.HeatHandoff.opening) |>.radius
+
+#check Toromi.ContinueReview.switch_review
+#print axioms Toromi.ContinueReview.switch_review
 
 open Lean in
 run_cmd

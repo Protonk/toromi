@@ -15,6 +15,7 @@ FORMAL = ROOT / "formal"
 CLIENT = ROOT / "clients/phase-pair"
 EPISODE = ROOT / "experiments/phase-pair"
 SHEAR_CLIENT = ROOT / "clients/three-shear"
+CONTINUATION_CLIENT = ROOT / "clients/continuation"
 SHEAR = ROOT / "experiments/three-shear"
 BUILD = ROOT / ".build"
 
@@ -148,7 +149,7 @@ def main():
         shutil.copytree(FORMAL / ".lake/build/lib/lean/Toromi", lib)
         shutil.copy2(FORMAL / ".lake/build/lib/lean/Toromi.olean", stage)
         clients.mkdir()
-        for p in [*CLIENT.glob("*"), *SHEAR_CLIENT.glob("*")]:
+        for p in [*CLIENT.glob("*"), *SHEAR_CLIENT.glob("*"), *CONTINUATION_CLIENT.glob("*")]:
             if p.suffix in {".lean", ".v"}:
                 shutil.copy2(p, clients)
         for p in (ROOT / "rocq/Toromi").glob("*.v"):
@@ -186,12 +187,14 @@ def main():
         rocq("ShearData")
         lean("ShearReview")
         rocq("ShearReview")
+        lean("ContinueReview")
+        rocq("ContinueReview")
         assumptions = run(["lean", "-DwarningAsError=true", FORMAL / "Audit.lean"], cwd=FORMAL, env=en,
             report=report / "lean-assumptions.txt")
         audited = set(re.findall(r"^assumption audit (\S+) ", assumptions, re.M))
         required = {".".join(p.relative_to(FORMAL).with_suffix("").parts)
                     for p in (FORMAL / "Toromi").rglob("*.lean")}
-        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview"))
+        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview"))
         if not required <= audited:
             raise RuntimeError(f"missing Lean assumption audits for {required - audited}")
         shutil.copy2(ROOT / "rocq/Audit.v", stage)
@@ -201,14 +204,16 @@ def main():
             raise RuntimeError("Rocq assumption count mismatch")
         print("Replaying Toromi exports with leanchecker and rocq check.", flush=True)
         run(["leanchecker", "-v", "Toromi"], cwd=FORMAL, env=en, report=report / "lean-replay.txt")
-        for unit in ("Review", "ShearReview"):
+        for unit in ("Review", "ShearReview", "ContinueReview"):
             run(["leanchecker", "-v", "Toromi.Client." + unit], cwd=FORMAL, env=en,
                 report=report / f"{unit}-lean-replay.txt")
         context = run(["rocq", "check", "-silent", "-o", *proj, *["Toromi."+Path(p).stem for p in units],
-                       "Toromi.Client.Review", "Toromi.Client.ShearReview"], cwd=stage, report=report / "rocq-replay.txt")
+                       "Toromi.Client.Review", "Toromi.Client.ShearReview", "Toromi.Client.ContinueReview"], cwd=stage, report=report / "rocq-replay.txt")
         check_context(context)
         run([sys.executable, EPISODE / "reproduce.py"], report=report / "arithmetic.txt")
         run([sys.executable, SHEAR / "reproduce.py"], report=report / "three-shear-arithmetic.txt")
+        run([sys.executable, ROOT / "experiments/continuation/reproduce.py"],
+            report=report / "continuation-arithmetic.txt")
         for fixture in json.loads((EPISODE / "corruptions.json").read_text()):
             inputs(fixture)
             lean("Rejection", dest=report / f"{fixture}-lean-assumptions.txt")

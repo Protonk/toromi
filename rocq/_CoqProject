@@ -10,3 +10,6 @@ Toromi/ThreeShear.v
 Toromi/Cyclic.v
 Toromi/ShearFamily.v
 Toromi/Receiver.v
+Toromi/Continuation.v
+Toromi/Collision.v
+Toromi/Handoff.v

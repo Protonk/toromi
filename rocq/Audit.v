@@ -170,3 +170,53 @@ Check Toromi.Client.ShearReview.real_receiver_from_certificate.
 Print Assumptions Toromi.Client.ShearReview.real_receiver_from_certificate.
 Check Toromi.Client.ShearReview.receiver_margin.
 Print Assumptions Toromi.Client.ShearReview.receiver_margin.
+
+From Toromi Require Import Continuation Collision Handoff.
+Check Toromi.Continuation.descent.
+Print Assumptions Toromi.Continuation.descent.
+Check Toromi.Continuation.partial_descent.
+Print Assumptions Toromi.Continuation.partial_descent.
+Check Toromi.Continuation.two_steps.
+Print Assumptions Toromi.Continuation.two_steps.
+Check Toromi.Continuation.same_solution.
+Print Assumptions Toromi.Continuation.same_solution.
+Check Toromi.Continuation.descent_with_section.
+Print Assumptions Toromi.Continuation.descent_with_section.
+Check Toromi.Collision.pressure_and_output.
+Print Assumptions Toromi.Collision.pressure_and_output.
+Check Toromi.Collision.full_rhs.
+Print Assumptions Toromi.Collision.full_rhs.
+Check Toromi.Collision.admissible.
+Print Assumptions Toromi.Collision.admissible.
+Check Toromi.Collision.records_equal.
+Print Assumptions Toromi.Collision.records_equal.
+Check Toromi.Collision.low_lap.
+Print Assumptions Toromi.Collision.low_lap.
+Check Toromi.Collision.low_nonlinear.
+Print Assumptions Toromi.Collision.low_nonlinear.
+Check Toromi.Collision.no_decoder.
+Print Assumptions Toromi.Collision.no_decoder.
+Check Toromi.Collision.collision_size.
+Print Assumptions Toromi.Collision.collision_size.
+Check Toromi.Collision.center_data.
+Print Assumptions Toromi.Collision.center_data.
+Check Toromi.Handoff.first_budget.
+Print Assumptions Toromi.Handoff.first_budget.
+Check Toromi.Handoff.second_budget.
+Print Assumptions Toromi.Handoff.second_budget.
+Check Toromi.Handoff.common_budget.
+Print Assumptions Toromi.Handoff.common_budget.
+Check Toromi.Handoff.switch_values.
+Print Assumptions Toromi.Handoff.switch_values.
+Check Toromi.Handoff.physical_clock.
+Print Assumptions Toromi.Handoff.physical_clock.
+Check Toromi.Handoff.clock_prefix.
+Print Assumptions Toromi.Handoff.clock_prefix.
+Check Toromi.Collision.low_rhs.
+Print Assumptions Toromi.Collision.low_rhs.
+Check Toromi.Collision.stretching_witness.
+Print Assumptions Toromi.Collision.stretching_witness.
+
+From Toromi.Client Require Import ContinueReview.
+Check Toromi.Client.ContinueReview.switch_review.
+Print Assumptions Toromi.Client.ContinueReview.switch_review.

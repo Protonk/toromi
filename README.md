@@ -19,6 +19,10 @@ The full initial energy spectrum does not determine the initial energy transfer 
 
 Start instead with three cyclic shears. The equal-frequency velocity keeps every nonzero diagonal Fourier coefficient zero throughout its smooth lifespan. Doubling one frequency breaks that symmetry. For the unforced solution from (cos 2z, cos x, cos y), the initially absent real third-component reading at (1,1,2) is at least **t²/16 for 0 < t ≤ 1/32768**. Both kernels check the complete jets and quadratic residual. An explicit paper proof constructs the smooth solution and derives its energy inequality. Lean also checks the real scalar comparison from that inequality. [Opening example](notes/a-mode-pressure-will-not-let-through.md) · [Interval proof](notes/three-shear-interval.md) · [Actual endpoint](experiments/three-shear/README.md)
 
+## Who can authorize another interval?
+
+Two smooth unforced velocities agree on the entire energy spectrum and on all velocity frequencies of length at most one. Their low energies separate at positive times. A single $H^3$ certificate nevertheless gives both an existence interval. In a second experiment the verifier drops a harmonic from its approximation, pays its exact cost, and continues the same fluid through physical time $3/2048$. [Branch charter and calculations](AUTONOMOUS-CONTINUATION.md) · [Proof and constants](notes/continuation-estimate.md) · [Open questions](OPEN-QUESTIONS.md)
+
 ## Reproduce
 
 Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2. The first full run fetches the checked-in mathlib revision and its pinned dependencies into this checkout, then downloads the mathlib proof objects needed by the imports. A populated checkout can run offline.
@@ -26,6 +30,7 @@ Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 
 ```sh
 python3 experiments/phase-pair/reproduce.py
 python3 experiments/three-shear/reproduce.py
+python3 experiments/continuation/reproduce.py
 ./scripts/check.sh
 ```
 

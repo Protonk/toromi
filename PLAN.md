@@ -15,3 +15,5 @@ The next construction question is whether a successor with a permitted backgroun
 - Log every injection, reset, phase choice, cutoff, discarded interaction and time or scale change. A proof's adaptive choice of what to measure acts on the verifier. A change of the velocity equation is an intervention.
 - A family satisfying ∀n ∃u₀⁽ⁿ⁾ at depth n leaves ∃u₀ ∀n open. Name the topology for any limit of the data, prove uniform regularity up to the stated times, and prove persistence of the stage conditions under passage to the limit. Match successive intervals to the same initial-value problem.
 - Record any successor-existence hypothesis beside the theorem that uses it. To conclude finite-time loss of regularity, prove accumulation in physical time and a breakdown criterion for that same solution.
+
+The autonomous-continuation branch develops the obstruction and the paid two-stage change of approximation. [Branch charter](AUTONOMOUS-CONTINUATION.md) · [Unresolved estimates](OPEN-QUESTIONS.md)
