@@ -70,6 +70,16 @@ Theorem third_opposed : thirdB (candidate true) (candidate true)/d = q (-6442254
     thirdB (candidate false) (candidate false)/d = q 64422546447 536870912.
 Proof. calculate. Qed.
 
+Definition vertical v := (ofZ 2*im (vx v)+ofZ 4*im (vy v)-ofZ 5*im (vz v))/ofZ 9.
+Definition verticalB u v := vertical (leray outputKey (coeff (convolution advect u v) outputKey)).
+Theorem verticalB_spec u v : verticalB u v = vertical (coeff (B u v) outputKey).
+Proof. unfold verticalB. now rewrite at_B. Qed.
+
+Theorem vertical_rows : verticalB a a = 0 /\ verticalB a j = 0 /\ verticalB a h = q 5 24 /\
+    verticalB j a = 0 /\ verticalB j j = q (-1) 72 /\ verticalB j h = q (-25) 72 /\
+    verticalB h a = q 1 48 /\ verticalB h j = q 31 144 /\ verticalB h h = q (-91) 1152.
+Proof. calculate. Qed.
+
 Theorem witness_bounds b : realb (candidate b) = true /\ solenoidalb (candidate b) = true /\
     meanZerob (candidate b) = true /\ hsq 0 (pair b) <= epsilon*epsilon /\
     hsq 0 (candidate b) <= q 3 2 /\ majorant 1 (candidate b) <= ofZ 5 /\

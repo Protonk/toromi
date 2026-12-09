@@ -213,23 +213,24 @@ theorem motion (b : Bool) {T : ℝ} (ht : T ∈ Icc 0 duration) :
   dsimp only [L] at le
   linarith only [le,ht.2]
 
-theorem opposed {s : ℝ} (hs : s ∈ Icc 0 duration) :
-    rateAt (PeriodicIVP.flow.value (state true) s).val ≤ -41*duration ∧
-    41*duration ≤ rateAt (PeriodicIVP.flow.value (state false) s).val := by
-  have perp : inner ℂ direction (freq n) = 0 := by
-    norm_num [direction,n,freq,PiLp.inner_apply,Fin.sum_univ_three,RCLike.inner_apply,Matrix.cons_val_two]
-  have price : length n*‖direction‖ ≤ 5 := by
-    have l : length n ≤ 7/2 := by
+theorem direction_geometry : inner ℂ direction (freq n) = 0 ∧ length n*‖direction‖ ≤ 5 := by
+  constructor
+  · norm_num [direction,n,freq,PiLp.inner_apply,Fin.sum_univ_three,RCLike.inner_apply,Matrix.cons_val_two]
+  · have l : length n ≤ 7/2 := by
       simp [n,length,vector,EuclideanSpace.norm_eq,Fin.sum_univ_three]
       apply Real.sqrt_le_iff.mpr; norm_num
     have w : ‖direction‖ ≤ 10/7 := by
       simp [direction,EuclideanSpace.norm_eq,Fin.sum_univ_three]
       apply Real.sqrt_le_iff.mpr; norm_num
     nlinarith only [mul_le_mul l w (norm_nonneg _) (by norm_num : (0:ℝ) ≤ 7/2)]
+
+theorem opposed {s : ℝ} (hs : s ∈ Icc 0 duration) :
+    rateAt (PeriodicIVP.flow.value (state true) s).val ≤ -41*duration ∧
+    41*duration ≤ rateAt (PeriodicIVP.flow.value (state false) s).val := by
   have close (b : Bool) : |rateAt (PeriodicIVP.flow.value (state b) s).val-rateAt (state b).val| ≤ 78*duration := by
     let x := PeriodicIVP.flow.value (state b) s
     let E := l2 (x.val-(state b).val)
-    have h := discrepancy n direction perp price x.property.1 (legal b) x.property.2 (state b).property.2
+    have h := discrepancy n direction direction_geometry.1 direction_geometry.2 x.property.1 (legal b) x.property.2 (state b).property.2
     change |_ - _| ≤ 5*(2*l2 (state b).val+E)*E at h
     have e : E ≤ 6*duration := motion b hs
     have small : 6*duration ≤ 1/10 := by norm_num [duration,tau]

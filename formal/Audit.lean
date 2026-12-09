@@ -40,6 +40,16 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.ThirdInput.motion
 #print axioms Toromi.ThirdInput.opposed
 #print axioms Toromi.ThirdInput.incompatible_at_end
+#print axioms Toromi.ObservableRows.verticalB_spec
+#print axioms Toromi.ObservableRows.vertical_rows
+#print axioms Toromi.ProducedPolarization.vertical_read
+#print axioms Toromi.ProducedPolarization.reference_vertical
+#print axioms Toromi.ProducedPolarization.opening_vertical
+#print axioms Toromi.ProducedPolarization.original_packet
+#print axioms Toromi.ProducedPolarization.persists
+#print axioms Toromi.ProducedPolarization.partition
+#print axioms Toromi.ProducedPolarization.fresh_tagged
+#print axioms Toromi.ProducedPolarization.original_tagged
 
 #check Toromi.Records.attained_iff
 #print axioms Toromi.Records.attained_iff

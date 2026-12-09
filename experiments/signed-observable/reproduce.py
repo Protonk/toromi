@@ -33,7 +33,15 @@ def routes(field):
 def main():
     shears = published["shears"]
     jet, _ = shears["jets"](2)
-    table = [[published["read"](advection(a, b)) for b in jet] for a in jet]
+    products = [[advection(a, b) for b in jet] for a in jet]
+    table = [[published["read"](ab) for ab in row] for row in products]
+    vertical = [[-ab.get(ell, ZERO)[2].im for ab in row] for row in products]
+    assert vertical == [[0, 0, F(5, 24)], [0, -F(1, 72), -F(25, 72)],
+                        [F(1, 48), F(31, 144), -F(91, 1152)]]
+    assert vertical[0][2]+vertical[1][1]+vertical[2][0] == F(31, 144)
+    assert vertical[1][2]+vertical[2][1] == -F(19, 144)
+    assert F(31, 144)-F(19, 144)*tau-F(91, 1152)*tau**2 >= F(3, 16)
+    print("opening vertical rows", [[str(x) for x in row] for row in vertical])
     assert table == [[0, 0, F(1, 4)], [0, -F(1, 8), 0], [F(1, 16), F(9, 16), -F(147, 128)]]
     a, j, h = jet
     k = published["PRODUCED"]
@@ -54,6 +62,8 @@ def main():
     _, center, *_ = published["reconstruct"]()
     A = (1-tau/2)**2/2
     assert center[(1, 0, 0)] == (C(), C(A), C()) and (3, 4, 4) not in center
+    assert F(3, 16)-F(45, 4)/75 >= F(1, 32)
+    assert 4*A*d/384-20*(tau**2/75)**2 >= d/256
     assert rate(advection(center, center)) == 3*tau**4/16
     for sign in (1, -1):
         z = sign*60*d
@@ -78,6 +88,25 @@ def main():
         for p, q, x in orders:
             print(" ", p, q, x)
     assert 6*d < F(1, 5) and 5*(2*F(5, 4)+6*d) <= 13
+
+    # Hold the entire received coefficient at ell fixed. Change one competing pair.
+    fixed = real_pair(ell, (C(0, 2*gamma), C(), C(0, -gamma)))
+    competing_key = (2, 1, 2)
+    for sign in (1, -1):
+        x = sign*100*d
+        competitor = real_pair(competing_key, (C(0, x), C(0, -2*x), C()))
+        perturbation = combine(fixed, competitor)
+        witness = combine(center, perturbation)
+        assert published["read"](witness) == -witness[ell][2].im == gamma
+        assert all(wave_dot(k, v) == C() for k, v in witness.items())
+        assert squared(perturbation) <= (F(1264, 3)*d)**2
+        assert shears["norm"](witness, lambda k: 2**sum(map(abs, k))) <= 16
+        assert squared(witness) <= F(3, 2) and squared(rhs(witness)) <= 16
+        assert shears["norm"](witness, lambda k: sum(map(abs, k))) <= 5
+        complete = rate(advection(witness, witness))
+        assert sum(x for _, _, x in routes(witness)) == complete
+        assert -sign*complete > 99*d
+        print("fixed ell vector; competing x / d", x/d, "complete rate / d", complete/d)
 
 
 if __name__ == "__main__":

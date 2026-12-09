@@ -66,4 +66,15 @@ theorem witness_bounds (b : Bool) :
     Collision.hsq 0 (pair b) ≤ epsilon^2 ∧ Collision.hsq 0 w ≤ 3/2 ∧
     majorant 1 w ≤ 5 ∧ Collision.hsq 0 (constantResidual w) ≤ 16 := by cases b <;> decide +kernel
 
+/-- The negative vertical imaginary component, tested with a transverse polarization. -/
+def vertical (v : Vec) := (2*v.x.im+4*v.y.im-5*v.z.im)/9
+def verticalB (u v : Poly) := vertical (leray outputKey (coeff (convolution advect u v) outputKey))
+theorem verticalB_spec (u v : Poly) : verticalB u v = vertical (coeff (Sparse.B u v) outputKey) :=
+  congrArg vertical (Sparse.at_B u v outputKey).symm
+
+theorem vertical_rows :
+    verticalB a a = 0 ∧ verticalB a j = 0 ∧ verticalB a h = 5/24 ∧
+    verticalB j a = 0 ∧ verticalB j j = -1/72 ∧ verticalB j h = -25/72 ∧
+    verticalB h a = 1/48 ∧ verticalB h j = 31/144 ∧ verticalB h h = -91/1152 := by decide +kernel
+
 end Toromi.ObservableRows

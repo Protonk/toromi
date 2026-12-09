@@ -76,8 +76,10 @@ theorem reference_work_lower {t : ℝ} (ht : t ∈ Icc 0 tau) :
     linarith
   nlinarith only [mul_nonneg (pow_nonneg ht.1 3) c]
 
-theorem rate {t : ℝ} (ht : t ∈ Icc 0 tau) :
-    t^2/32 ≤ read (bilinear (u t).val (u t).val key) := by
+theorem opening_rate_of_signed_work (w : CVec) (perp : inner ℂ w (freq key) = 0)
+    (price : length key*‖w‖ ≤ 9/2) {t : ℝ} (ht : t ∈ Icc 0 tau)
+    (main : 3/16*t^2 ≤ quadrature w (bilinear (ref t) (ref t) key)) :
+    t^2/32 ≤ quadrature w (bilinear (u t).val (u t).val key) := by
   have time : t ≤ 3*tau := by linarith [ht.2,show 0 ≤ tau by norm_num [tau]]
   have budget := OpeningError.prefix_l2 PeriodicIVP.flow ht (fun m hm => time.trans_lt (interval.1 m hm))
   let E := l2 ((u t).val-ref t)
@@ -85,9 +87,8 @@ theorem rate {t : ℝ} (ht : t ∈ Icc 0 tau) :
   have E0 : 0 ≤ E := Real.sqrt_nonneg _
   have etiny : E ≤ 1/6 := budget.trans ((mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ ht.1 ht.2 3) (by norm_num : (0:ℝ) ≤ 1264/3)).trans (by norm_num [tau]))
-  have close := discrepancy key test fixed_geometry.2.1 fixed_geometry.2.2
+  have close := discrepancy key w perp price
     (u t).property.1 (reference_admissible t) (u t).property.2 (reference_regular 5 t)
-  simp only [fixed_read] at close
   change |_ - _| ≤ (9/2)*(2*l2 (ref t)+E)*E at close
   have cost : (9/2)*(2*l2 (ref t)+E) ≤ 12 := by linarith only [reference_size ht,etiny]
   have p := (abs_le.mp (close.trans (mul_le_mul_of_nonneg_right cost E0))).1
@@ -95,24 +96,27 @@ theorem rate {t : ℝ} (ht : t ∈ Icc 0 tau) :
     have bound := ht.2
     norm_num [tau] at bound
     linarith
-  nlinarith only [p,budget,reference_work_lower ht,mul_le_mul_of_nonneg_right room (sq_nonneg t)]
+  nlinarith only [p,budget,main,mul_le_mul_of_nonneg_right room (sq_nonneg t)]
 
-/-- A signed reading of the original field at every opening time, with no residual or IVP hypothesis. -/
-theorem opening {t : ℝ} (ht : t ∈ Icc 0 tau) : t^3/192 ≤ observed t := by
+theorem rate {t : ℝ} (ht : t ∈ Icc 0 tau) :
+    t^2/32 ≤ read (bilinear (u t).val (u t).val key) := by
+  simpa only [fixed_read] using opening_rate_of_signed_work test test_transverse fixed_price ht
+    (by simpa only [fixed_read] using reference_work_lower ht)
+
+theorem integrate_opening (w : CVec) {t : ℝ} (ht : t ∈ Icc 0 tau)
+    (lower_rate : ∀ r ∈ Icc 0 t, r^2/32 ≤ quadrature w (bilinear (u r).val (u r).val key)) :
+    t^3/192 ≤ quadrature w ((u t).val key) := by
   have life : before (PeriodicIVP.flow.limit SameSolution.original) (0+t) := by
     intro m hm
     have h := interval.1 m hm
     linarith [ht.2,show 0 ≤ tau by norm_num [tau]]
   let heat (r : ℝ) := Real.exp (-(t-r)*length key^2)
   have ci : Continuous (fun r : ℝ => heat r*(r^2/32)) := by dsimp [heat]; fun_prop
-  have res := duhamel_lower SameSolution.original key test (start := 0) (by norm_num) ht.1 life
+  have res := duhamel_lower SameSolution.original key w (start := 0) (by norm_num) ht.1 life
     (fun r => r^2/32) (ci.intervalIntegrable ..) (fun r hr => by
-      simpa only [zero_add,fixed_read,u] using rate (⟨hr.1,hr.2.trans ht.2⟩ : r ∈ Icc 0 tau))
-  have initial : read (SameSolution.original.val key) = 0 := by
-    change read (coefficients A key) = 0
-    rw [coefficients_zero _ _ ObservableRows.reference_data.1]
-    simp [FixedReceiver.read]
-  simp only [zero_add,PeriodicIVP.flow.initial,fixed_read,initial,mul_zero,sub_zero] at res
+      simpa only [zero_add,u] using lower_rate r hr)
+  have initial : SameSolution.original.val key = 0 := coefficients_zero _ _ ObservableRows.reference_data.1
+  simp only [zero_add,PeriodicIVP.flow.initial,initial,map_zero,mul_zero,sub_zero] at res
   have integral : (∫ r in (0:ℝ)..t, (1/64:ℝ)*r^2) = t^3/192 := by
     rw [intervalIntegral.integral_const_mul,integral_pow]; norm_num; ring
   have lower : (∫ r in (0:ℝ)..t, (1/64:ℝ)*r^2) ≤ ∫ r in (0:ℝ)..t, heat r*(r^2/32) := by
@@ -127,7 +131,12 @@ theorem opening {t : ℝ} (ht : t ∈ Icc 0 tau) : t^3/192 ≤ observed t := by
       linarith only [small,hr.1]
     nlinarith only [mul_le_mul_of_nonneg_right half (sq_nonneg r)]
   rw [integral] at lower
-  simpa only [observed,coefficient_eq,FixedReceiver.read,u] using lower.trans res
+  exact lower.trans res
+
+/-- A signed reading of the original field at every opening time, with no residual or IVP hypothesis. -/
+theorem opening {t : ℝ} (ht : t ∈ Icc 0 tau) : t^3/192 ≤ observed t := by
+  have h := integrate_opening test ht (fun _ hr => by simpa only [fixed_read] using rate ⟨hr.1,hr.2.trans ht.2⟩)
+  simpa only [observed,coefficient_eq,fixed_read,FixedReceiver.read] using h
 
 structure Refined (v : Field) : Prop extends Incoming tau v where
   baseline : tau^3/192 ≤ read (v key)
