@@ -12,5 +12,146 @@ Inspect all ordered routes independently
 The public gate uses ordinary Lean proof elaboration and leanchecker replay.
 It rechecks each Rocq library and reviewer with rocq check. The mathematical
 finite inputs are reconstructed by the two kernels from their own Fourier
-operators. The source has no new externally supplied coefficient tables.
+operators. Each prover evaluates those operators against the stated rational identities.
 The preceding episode's durable report is experiments/produced-mode/proof-report.txt.
+
+Clean public check on 2026-12-09, Darwin arm64
+Verified source revision 5cf210cee53f5f9c519d2eca13f3a51bc522160f
+Fresh local clone of the specification and proof commits. The checkout began without
+Toromi build products or a neighboring Landfall. The checkout had its own copy
+of the pinned third-party packages and their caches. The check validated their
+revisions and tracked contents before compiling the libraries.
+
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+The Rocq Prover, version 9.3.0
+compiled with OCaml 5.5.2
+Stdlib 9.2.0 (Homebrew stable resource)
+{
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+  "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+  "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+  "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+  "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+  "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+  "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+}
+
+Lean transitive assumption audit of 2768 declarations in 84 library and client modules.
+Selected declaration reports from formal/Audit.lean
+'Toromi.ObservableRows.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservableRows.quadratic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservableRows.reference_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservableRows.third_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservableRows.third_opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservableRows.witness_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.SignedObservable.projected_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.SignedObservable.duhamel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.SignedObservable.reference_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.eigenfunction_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.endpoint_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.original_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.original_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.same_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NativeObservable.test_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservablePairing.spatial_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservablePairing.sine_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservablePairing.weak_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.reference_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.reference_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.reference_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.original_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningObservable.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ThirdInput.tagged_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ThirdInput.receives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ThirdInput.receipt_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ThirdInput.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ThirdInput.opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ThirdInput.incompatible_at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservableRows.verticalB_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ObservableRows.vertical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.vertical_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.reference_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.opening_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.original_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.fresh_tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.ProducedPolarization.original_tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.PeriodicIVP.opposite_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.spatial_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.DoubledShear.receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rocq declarations closed under the global context: 144
+Rocq kernel replay
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+* Inductives relying on indices not mattering:
+    Corelib.Init.Datatypes.eq_true
+    Stdlib.btauto.Algebra.null
+    Stdlib.Logic.EqdepFacts.eq_dep
+    Corelib.Init.Logic.eq
+
+Positive Lean export replays
+leanchecker -v Toromi
+replaying Toromi.Client.Review
+replaying Toromi.Client.ShearReview
+replaying Toromi.Client.ContinueReview
+replaying Toromi.Client.SuccessorReview
+
+Both kernels rejected each corruption and replayed its refusal
+phase-sign
+reversed-advection
+missing-generated-pair
+wrong-energy-derivative
+omit-final-pressure
+drop-one-order
+double-the-taylor-term
+truncate-residual
+insufficient-sign-margin
+zero-initial-mismatch
+lost-conjugate-partner
+missing-generated-advector
+unpaid-recentering
+missing-successor-residual
+lifespan-as-interaction-time
+
+SHA-256 of preserved inputs, finite witness definitions, reproducer and exact output
+4d3ddcba01e2bdf05ad924d9c6b3dd5667c64b4774c9e3f6b43e799732615036  experiments/phase-pair/pair.json
+b4502503b7328a20881e95838bc8ed5b9a3ec91791c44b4a1ae611d274e9e883  experiments/three-shear/interval.json
+9739718bed9a06ca311ac5a00b108c0ad4d8c13eafb1f4d623bb9f22d9fa9742  experiments/produced-mode/successor.json
+89273a12d75cbcfb86feb34e2a167c65d6297dba6a09ed36f3f4aa077c9df5e5  experiments/phase-pair/corruptions.json
+0a78d7bd39640baf90c1652efb891d692a01d5ae0c689b70788157a5585f8175  experiments/three-shear/corruptions.json
+2a19d26ed9adac230a8057f750fc1361820cf8e47b6ab8a4a41d1c617846ffe7  experiments/produced-mode/corruptions.json
+4461c3a55485d5956fd4bbb979e9c33cf802e63c608ab3d9a630a4645f6a588e  formal/Toromi/ObservableRows.lean
+5fe7cb992f08bf84267189dfa8be3f944305740e6fbf4855d4466f90a667fa0c  rocq/Toromi/ObservableRows.v
+aeb254fa454548a82c9f7afcb0c9fa68877e71ddcf60a513e2029bfb5086c78a  experiments/signed-observable/reproduce.py
+ff4b621b687732bb0af74840dd305be7b8cd63f4f446c8f99d8e234e432ff223  signed-observable-arithmetic.txt (public check output)
+
+The same-solution estimates and the first two opposed full-rate trajectories are Lean results.
+The Rocq replay covers finite projected rows, polynomial arithmetic and the first witness data.
+The additional pair with a fixed entire coefficient at (1,2,2) has external rational checks
+and a paper comparison. All-orders mixed space-time regularity has its published paper proof.
+
+Both provers compiled, audited and replayed all listed targets.
