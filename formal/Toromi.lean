@@ -41,3 +41,9 @@ import Toromi.GlobalControlStrainHolder
 import Toromi.GlobalControlStretch
 import Toromi.StrainGeometry
 import Toromi.GlobalControlEnstrophy
+import Toromi.LifetimeGlobal
+import Toromi.LifetimeComparisonEnclosure
+import Toromi.LifetimeCertificateActual
+import Toromi.LifetimeCertificateCut
+import Toromi.LifetimeMeasurement
+import Toromi.LifetimeMinimum

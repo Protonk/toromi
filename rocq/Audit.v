@@ -283,3 +283,8 @@ Print Assumptions Toromi.Client.CubicReview.rates.
 Print Assumptions Toromi.Client.CubicReview.bounds.
 Print Assumptions Toromi.Client.CubicReview.reference_assembly.
 Print Assumptions Toromi.Client.CubicReview.cubic_rate_at_finish.
+From Toromi Require Import LifetimeCertificate.
+From Toromi.Client Require Import LifetimeReview.
+Print Assumptions Toromi.LifetimeCertificate.segment_join.
+Print Assumptions Toromi.Client.LifetimeReview.centre_review.
+Print Assumptions Toromi.Client.LifetimeReview.signed_review.

@@ -1,0 +1,6 @@
+three interacting shears: [64491/1000000, 196551/1000000]
+equal shears: [0, 1]
+heat shear true: [60653/100000, 606531/1000000]
+heat shear omitted jump (rejected): [687289/1000000, 68729/100000]
+heat shear charged jump: [0, 1]
+two-frequency signed rejoin: [96789/125000, 1]
