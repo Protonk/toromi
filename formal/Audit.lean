@@ -520,6 +520,21 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.CubicScale.new_amplitude
 #print axioms Toromi.CubicScale.doubled_gap
 
+#print axioms Toromi.CubicReview.next_original
+#print axioms Toromi.CubicReview.next_increment
+#print axioms Toromi.CubicReview.next_split
+#print axioms Toromi.NextWitness.no_sign_rule
+#print axioms Toromi.NextWitness.window_rates
+#print axioms Toromi.NextWitness.window_readings
+#print axioms Toromi.NextReceiver.Old.trends
+#print axioms Toromi.NextReceiver.Old.energy_right
+#print axioms Toromi.NextReceiver.directional_derivative
+#print axioms Toromi.NextReceiver.advance_comparison
+#print axioms Toromi.NextHandoff.on_lifespan
+#print axioms Toromi.NextHandoff.advance
+#print axioms Toromi.NextHandoff.original
+#print axioms Toromi.NextHandoff.restart_original
+
 open Lean in
 run_cmd
   let env ← getEnv

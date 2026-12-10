@@ -2,7 +2,7 @@
 
 Toromi studies the unforced three-dimensional incompressible Navier–Stokes equations. We start on the flat torus of side 2π, at viscosity one, with a smooth, real, divergence-free, mean-zero velocity. Can one such datum give a smooth solution that loses regularity in finite time? The whole-space construction question has its own hypotheses. [Open questions](OPEN-QUESTIONS.md) · [Conventions and equation](spec/conventions.md) · [Research plan](PLAN.md)
 
-Our working paper follows one signed Fourier component from the cubic calculation to the unforced solution. Two worked examples show what an endpoint measurement permits and which signed input a restart uses. [A signed Fourier observable for periodic Navier–Stokes (PDF)](paper/signed-fourier-observable.pdf) · [Editable source and typesetting command](paper/signed-fourier-observable.rst)
+The working paper follows two signed Fourier readings on the same unforced solution. At $(2,2,2)$, the cubic velocity coefficient vanishes while its nonlinear work certifies a positive velocity reading. At $(3,2,2)$, two fresh fields passing the first record give opposite rate signs. A scalar comparison selected by the new stress recovers its sign on the original flow. Two short worked examples connect the endpoint and restart claims. [Two signed Fourier observables in periodic Navier–Stokes (PDF)](paper/signed-fourier-observable.pdf) · [Editable source and typesetting command](paper/signed-fourier-observable.rst)
 
 > A finite machine may reveal an obstruction, certify an interaction, or supply part of a construction. It becomes a Navier–Stokes result only through a proved connection to the unforced equation.
 
@@ -39,6 +39,10 @@ The original history also certifies the vertical quadrature $-\operatorname{Im}\
 
 At $n=(2,2,2)$ read $P=\operatorname{Re}(\widehat u_y-\widehat u_z)$ and $S=P(B(u,u))$. On the original unforced solution, $S\ge t^3/32$ and $P\ge t^4/256$ through $T=\tau+\tau^3$. The reference velocity vanishes at $n$ throughout. The error enclosure leaves complete nonlinear work at least $r^3/32$ at every earlier time $r$. Integrating that work from the initial zero reading gives the velocity bound. A fresh receiver can reuse the same reference, error enclosure and signed band three times from $\tau/2$ through $T$. An attempted scale doubling loses the working partner at $(1,0,0)$ and costs more than $2/5$ in normalized $L^2$. [Analytical proof and independent review](notes/cubic-observable.md) · [Certificate and replay](experiments/cubic-continuation/README.md) · [What remains open](OPEN-QUESTIONS.md)
 
+## The next reading at $(3,2,2)$
+
+Write $Y=\operatorname{Im}(\hat u_z-\hat u_y)$ at $m=(3,2,2)$ and $F=Y(B(u,u))$. Through the same $T$, the original shear satisfies $F(u(t))\ge t^4/20$ and $Y(u(t))\ge t^5/200$. Flipping just $\pm(2,2,2)$ in each snapshot gives $F(Ju(t))\le-t^4/1024$. The fresh rate bound requires a tighter incoming tube and a one-sided linear comparison. A fresh absolute velocity bound also needs the incoming velocity reading. [Two witnesses, physical tests and reproduction](experiments/next-observable/README.md) · [Formal claims](CLAIMS.md#the-next-sine-reading)
+
 ## Reproduce
 
 Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2. The first full run fetches the checked-in mathlib revision and its pinned dependencies into this checkout, then downloads the mathlib proof objects needed by the imports. A populated checkout can run offline.
@@ -50,10 +54,11 @@ python3 experiments/continuation/reproduce.py
 python3 experiments/produced-mode/reproduce.py --routes
 python3 experiments/signed-observable/reproduce.py
 python3 experiments/cubic-continuation/reproduce.py --routes
+python3 experiments/next-observable/reproduce.py
 ulimit -Sn 16384
 LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```
 
-The public check builds the importable libraries, compiles each episode in both provers, inspects assumptions, replays the exports, and challenges both checkers with nineteen standard corrupted certificates. A separate external submission tests exact translation of a small signed rational and its rejection by both full-row clients. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Second-interaction audit](experiments/produced-mode/README.md#revisions-and-proof-reports) · [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
+The public check builds the importable libraries, compiles the Lean and Rocq clients listed in the claim ledger, inspects assumptions, replays the exports, and challenges both checkers with nineteen standard corrupted certificates. A separate external submission tests exact translation of a small signed rational and its rejection by both full-row clients. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Second-interaction audit](experiments/produced-mode/README.md#revisions-and-proof-reports) · [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
 
 The analytic bridge includes the local strong periodic IVP, Fourier synthesis and normalized extraction, and the pointwise momentum equation with recovered pressure. The first phase-pair control has a separate global heat and passive-scalar proof on paper. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)

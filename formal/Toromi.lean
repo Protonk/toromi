@@ -16,3 +16,7 @@ import Toromi.DoubledShear
 import Toromi.NativeObservable
 import Toromi.ProducedPolarization
 import Toromi.CubicHandoff
+import Toromi.NextHandoff
+import Toromi.NextWitnessWindow
+import Toromi.NextWitnessSpectrum
+import Toromi.NextReceiverOldFlow

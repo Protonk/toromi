@@ -42,11 +42,12 @@ private theorem energy_eq (v : State) (clock s : ℝ) :
   exact congrArg (fun x : ℝ => x^2) (unweight_norm (a := q.val-ref (clock+s))
     (SuccessorStrong.admissible_sub q.property.1 (reference_admissible _)).1 mode)
 
-private theorem energy_prefix (v : State) {t h : ℝ} (t0 : 0 ≤ t) (h0 : 0 ≤ h)
-    (window : t+h ≤ endTime) (life : before (PeriodicIVP.flow.limit v) h) :
+private theorem energy_prefix (v : State) {t h K : ℝ} (t0 : 0 ≤ t) (h0 : 0 ≤ h)
+    (window : t+h ≤ endTime) (life : before (PeriodicIVP.flow.limit v) h)
+    (defect : ∀ {r}, r ∈ Icc 0 endTime → ‖unweight (CubicReference.residual 3 r)‖ ≤ K*r^3) :
     ContinuousOn (energy v t) (Icc 0 h) ∧ ∀ s ∈ Ico 0 h, ∃ d,
       HasDerivWithinAt (energy v t) d (Ioi s) s ∧
-      d ≤ 2*5*energy v t s+2*(782*(t+s)^3)*Real.sqrt (energy v t s) := by
+      d ≤ 2*5*energy v t s+2*(K*(t+s)^3)*Real.sqrt (energy v t s) := by
   have contU := PeriodicIVP.flow.continuous3 v h h0 life
   have contV : Continuous (reference 3) := continuous_iff_continuousAt.mpr
     (fun r => (reference_derivative 3 r).continuousAt)
@@ -57,9 +58,34 @@ private theorem energy_prefix (v : State) {t h : ℝ} (t0 : 0 ≤ t) (h0 : 0 ≤
   let pair := strongPair t (PeriodicIVP.flow.equation v s hs.1 alive)
   have bounds : t+s ∈ Icc 0 endTime := ⟨add_nonneg t0 hs.1,(add_le_add le_rfl hs.2.le).trans window⟩
   obtain ⟨sums,gradientBound⟩ := gradient bounds
-  obtain ⟨d,der,est⟩ := strong_energy_at_bound pair sums gradientBound (residue_bound bounds)
+  obtain ⟨d,der,est⟩ := strong_energy_at_bound pair sums gradientBound (defect bounds)
   refine ⟨d,der,?_⟩
   simpa only [energy,Real.sqrt_sq (norm_nonneg _)] using est
+
+/-- Propagate an absolute-clock quartic barrier from an incoming field. The
+defect and supersolution budget determine which radius is available. -/
+theorem shifted_quartic (v : State) {t h K R : ℝ} (t0 : 0 ≤ t) (h0 : 0 ≤ h)
+    (window : t+h ≤ endTime) (life : before (PeriodicIVP.flow.limit v) h)
+    (radius : 0 ≤ R) (defect : ∀ {r}, r ∈ Icc 0 endTime →
+      ‖unweight (CubicReference.residual 3 r)‖ ≤ K*r^3)
+    (budget : 5*R*(t+h)+K ≤ 4*R) (init : l2 (v.val-ref t) ≤ R*t^4) :
+    l2 ((PeriodicIVP.flow.value v h).val-ref (t+h)) ≤ R*(t+h)^4 := by
+  obtain ⟨cont,law⟩ := energy_prefix v t0 h0 window life defect
+  have initial : energy v t 0 ≤ (R*(t+0)^4)^2 := by
+    rw [energy_eq,PeriodicIVP.flow.initial,add_zero]
+    exact pow_le_pow_left₀ (Real.sqrt_nonneg _) init _
+  have deriv (s : ℝ) : HasDerivAt (fun x : ℝ => R*(t+x)^4) (4*R*(t+s)^3) s := by
+    convert! ((((hasDerivAt_id s).const_add t).fun_pow 4).const_mul R) using 1
+    simp only [id_eq]
+    ring_nf
+  have super (s : ℝ) (hs : s ∈ Ico 0 h) :
+      5*(R*(t+s)^4)+K*(t+s)^3 ≤ 4*R*(t+s)^3 := by
+    have at_s : 5*R*(t+s)+K ≤ 4*R := by
+      nlinarith only [budget,mul_nonneg radius (sub_nonneg.mpr hs.2.le)]
+    nlinarith only [mul_le_mul_of_nonneg_right at_s (pow_nonneg (add_nonneg t0 hs.1) 3)]
+  have estimate := CubicComparison.squared h0 cont initial law (fun s _ => mul_nonneg radius (by positivity)) deriv super
+  rw [energy_eq] at estimate
+  exact le_of_sq_le_sq estimate (mul_nonneg radius (by positivity))
 
 /-- A received quartic error can be spent again on a later prefix, with its
 absolute reference clock and every coefficient of the incoming field preserved. -/
@@ -67,13 +93,8 @@ theorem shifted_l2 (v : State) {t h : ℝ} (t0 : 0 ≤ t) (h0 : 0 ≤ h)
     (window : t+h ≤ endTime) (life : before (PeriodicIVP.flow.limit v) h)
     (init : l2 (v.val-ref t) ≤ 391*t^4) :
     l2 ((PeriodicIVP.flow.value v h).val-ref (t+h)) ≤ 391*(t+h)^4 := by
-  obtain ⟨cont,law⟩ := energy_prefix v t0 h0 window life
-  have start : energy v t 0 ≤ (391*t^4)^2 := by
-    rw [energy_eq,PeriodicIVP.flow.initial,add_zero]
-    exact pow_le_pow_left₀ (Real.sqrt_nonneg _) init _
-  have estimate := CubicComparison.quartic t0 h0 (window.trans (end_small.trans (by norm_num))) cont start law
-  rw [energy_eq] at estimate
-  exact (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mp estimate
+  apply shifted_quartic v t0 h0 window life (by norm_num) (fun time => residue_bound time) _ init
+  linarith [window.trans end_small]
 
 theorem original_life {t : ℝ} (ht : t ≤ endTime) : before (PeriodicIVP.flow.limit SameSolution.original) t := by
   intro m hm
@@ -83,7 +104,7 @@ theorem original_life {t : ℝ} (ht : t ≤ endTime) : before (PeriodicIVP.flow.
 theorem original_l2_exp {t : ℝ} (ht : t ∈ Icc 0 endTime) :
     l2 ((DoubledShear.u t).val-ref t) ≤ Real.exp (5*t)*(782*t^4/4) := by
   have w : 0+t ≤ endTime := by simpa only [zero_add] using ht.2
-  obtain ⟨cont,law⟩ := energy_prefix SameSolution.original (le_refl 0) ht.1 w (original_life ht.2)
+  obtain ⟨cont,law⟩ := energy_prefix SameSolution.original (le_refl 0) ht.1 w (original_life ht.2) (fun time => residue_bound time)
   have same : SameSolution.original.val = ref 0 := ref_zero.symm
   have start : energy SameSolution.original 0 0 = 0 := by
     rw [energy_eq,PeriodicIVP.flow.initial,zero_add,same,sub_self]
