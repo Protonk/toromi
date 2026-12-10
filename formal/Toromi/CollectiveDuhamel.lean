@@ -164,6 +164,32 @@ private theorem heat_continuous {S : Finset Lattice} {h : ℝ} {F : ℝ → Coef
   intro k
   exact (Continuous.continuousOn (by fun_prop : Continuous (fun s : ℝ => Real.exp (-(h-s)*length k.val^2)))).smul (hc k.val k.property)
 
+theorem remaining_continuous (a : State) {K L b h : ℝ} (hb : 0 ≤ b) (hh : 0 ≤ h)
+    (live : before (PeriodicIVP.flow.limit a) (b+h)) (J : Finset Lattice)
+    (symm : ∀ i : Lattice, -i ∈ J ↔ i ∈ J) (cap : ∀ i ∈ J, length i ≤ L)
+    (gap : 2*L < K) {i : Lattice} (hi : i ∈ annulus K) :
+    let v := fun s => high J (PeriodicIVP.flow.value a (b+s)).val
+    ContinuousOn (fun s => bilinear (v s) (v s) i) (Icc 0 h) := by
+  intro v
+  have cf := OpeningWeight.shifted_continuous hb (OpeningWeight.force_continuous _ a i (add_nonneg hb hh) live)
+  have cm := mixed_continuous J (coefficient_continuous a hb hh live) i
+  apply (cf.sub cm).congr
+  intro s _
+  simp only [Pi.sub_apply]
+  rw [split_source J symm cap _ (gap.trans_le (mem_annulus.mp hi).1),add_sub_cancel_left]
+
+theorem read_increment {S : Finset Lattice} {h : ℝ} (hh : 0 ≤ h) (F : ℝ → Coeffs)
+    (hc : ∀ k ∈ S, ContinuousOn (fun s => F s k) (Icc 0 h)) (i : S) (test : CVec) :
+    quadrature test (increment S h F i) =
+      ∫ s in (0:ℝ)..h, Real.exp (-(h-s)*length i.val^2)*quadrature test (F s i.val) := by
+  let read := (quadrature test).comp (PiLp.proj (𝕜 := ℝ) 2 (fun _ : S => CVec) i)
+  have eq := read.intervalIntegral_comp_comm ((heat_continuous hc).intervalIntegrable_of_Icc (μ := volume) hh)
+  apply eq.symm.trans
+  apply intervalIntegral.integral_congr
+  intro s _
+  change quadrature test (Real.exp (-(h-s)*length i.val^2) • F s i.val) = _
+  rw [map_smul,smul_eq_mul]
+
 /-- Fourier Duhamel on the original path, with both mixed orders and the complete remaining convolution. -/
 theorem account (a : State) {K L b h : ℝ} (hb : 0 ≤ b) (hh : 0 ≤ h)
     (live : before (PeriodicIVP.flow.limit a) (b+h)) (J : Finset Lattice)
@@ -179,12 +205,7 @@ theorem account (a : State) {K L b h : ℝ} (hb : 0 ≤ b) (hh : 0 ≤ h)
   have piece (i : S) (s : ℝ) := split_source J symm cap (PeriodicIVP.flow.value a (b+s))
     (k := i.val) (gap.trans_le (mem_annulus.mp i.property).1)
   have cm (i : Lattice) := mixed_continuous J (coefficient_continuous a hb hh live) i
-  have ct (i : Lattice) := OpeningWeight.shifted_continuous hb (OpeningWeight.force_continuous _ a i (add_nonneg hb hh) live)
-  have cr (i : S) : ContinuousOn (fun s => bilinear (v s) (v s) i.val) (Icc 0 h) :=
-    ((ct i.val).sub (cm i.val)).congr (fun s _ => by
-      change bilinear (v s) (v s) i.val = bilinear (u (b+s)) (u (b+s)) i.val - mixed (w s) (v s) i.val
-      have eq : bilinear (u (b+s)) (u (b+s)) i.val = mixed (w s) (v s) i.val + bilinear (v s) (v s) i.val := piece i s
-      rw [eq,add_sub_cancel_left])
+  have cr (i : S) := remaining_continuous a hb hh live J symm cap gap i.property
   have mc := heat_continuous (S := S) (F := fun s => mixed (w s) (v s)) (fun i _ => cm i)
   have im := mc.intervalIntegrable_of_Icc (μ := volume) hh
   have rc := heat_continuous (S := S) (F := fun s => bilinear (v s) (v s)) (fun i hi => cr ⟨i,hi⟩)

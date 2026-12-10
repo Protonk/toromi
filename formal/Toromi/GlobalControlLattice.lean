@@ -138,6 +138,12 @@ private theorem rebate_cost (k : Lattice) : shiftedFourth k + (rebate k : ℝ) �
     apply one_div_le_one_div_of_le (by positivity)
     nlinarith
 
+theorem shifted_summable : Summable shiftedFourth := by
+  apply Summable.of_nonneg_of_le (fun k => by unfold shiftedFourth; positivity) _ fourth_summable
+  intro k
+  have pos : 0 ≤ (rebate k : ℝ) := by unfold rebate; split <;> norm_num
+  exact (le_add_of_nonneg_right pos).trans (rebate_cost k)
+
 theorem shifted_sum : (∑' k, shiftedFourth k) < 5 := by
   let s := box 2
   let d (k : Lattice) : ℝ := if k ∈ s then (rebate k : ℝ) else 0
@@ -147,21 +153,13 @@ theorem shifted_sum : (∑' k, shiftedFourth k) < 5 := by
     · have r : 0 ≤ (rebate k : ℝ) := by unfold rebate; split <;> norm_num
       simpa [d,hk] using ((le_add_of_nonneg_right r).trans (rebate_cost k))
   have ds : Summable d := summable_of_ne_finset_zero (s := s) (fun k hk => by simp [d,hk])
-  have d0 (k : Lattice) : 0 ≤ d k := by
-    by_cases hk : k ∈ s
-    · simp only [d,if_pos hk]
-      unfold rebate
-      split <;> norm_num
-    · simp [d,hk]
-  have shifted : Summable shiftedFourth := Summable.of_nonneg_of_le
-    (fun k => by unfold shiftedFourth; positivity) (fun k => (le_add_of_nonneg_right (d0 k)).trans (cost k)) fourth_summable
   have discount : ∑' k, d k = 16/5 + 2/3 + 3/16 := by
     rw [tsum_eq_sum (s := s) (fun k hk => by simp [d,hk])]
     simp only [d,Finset.sum_ite_mem,s,Finset.inter_self]
     have v : (∑ k ∈ box 2, rebate k) = 16/5+2/3+3/16 := by decide +kernel
     rw [←Rat.cast_sum,v]; norm_num
-  have h := (shifted.add ds).tsum_le_tsum cost fourth_summable
-  rw [shifted.tsum_add ds,discount] at h
+  have h := (shifted_summable.add ds).tsum_le_tsum cost fourth_summable
+  rw [shifted_summable.tsum_add ds,discount] at h
   linarith only [h,lattice_sum]
 
 end

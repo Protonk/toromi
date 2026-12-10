@@ -28,4 +28,8 @@ import Toromi.FlowEnergy
 import Toromi.GlobalControlLattice
 import Toromi.GlobalControlReceipt
 import Toromi.GlobalControlStrain
-import Toromi.CollectiveResult
+import Toromi.CollectiveUniform
+import Toromi.GlobalControlFlow
+import Toromi.GlobalControlHeatBootstrap
+import Toromi.GlobalControlSymbol
+import Toromi.GlobalControlContinuity

@@ -4,6 +4,7 @@ import Toromi.Client.ShearReview
 import Toromi.Client.ContinueReview
 import Toromi.Client.SuccessorReview
 import Toromi.Client.CubicReview
+import Toromi.Client.ControlRefusals
 import Lean.Util.CollectAxioms
 
 #print axioms Toromi.ObservableRows.rows
@@ -565,6 +566,25 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.CollectiveTrial.receiving_rows
 #print axioms Toromi.CollectiveTrial.motion
 #print axioms Toromi.CollectiveTrial.threshold_refused
+
+#print axioms Toromi.ControlRefusals.wrong_lattice
+#print axioms Toromi.ControlRefusals.low_low_reaches
+#print axioms Toromi.ControlRefusals.parity_refused
+#print axioms Toromi.ControlRefusals.no_receiving_clock
+
+#print axioms Toromi.GlobalControl.original_of_strain
+#print axioms Toromi.GlobalControl.global_of_wiener
+#print axioms Toromi.GlobalControl.integrated_wiener
+#print axioms Toromi.GlobalControl.path_masses
+#print axioms Toromi.GlobalControl.wiener_difference
+#print axioms Toromi.GlobalControl.HeatTest.residual_bound
+#print axioms Toromi.GlobalControl.HeatTest.heat_prefix
+#print axioms Toromi.GlobalControl.HeatTest.after_handoff
+#print axioms Toromi.CollectiveTrial.complete
+#print axioms Toromi.CollectiveTrial.opposite
+#print axioms Toromi.CollectiveTrial.direct_increment
+#print axioms Toromi.CollectiveTrial.rest_increment
+#print axioms Toromi.CollectiveTrial.uniform_refusal
 
 open Lean in
 run_cmd
