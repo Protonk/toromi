@@ -1,0 +1,16 @@
+$ python3 toromi_global_control.py
+Signed keys in box: 461040
+Ceiling numerator / denominator: 85034866276 / 10000000000
+With tail: 66432399707/7500000000 < 89/10 < 9
+Shifted lattice sum < 1163/240 < 5
+Integral of squared H2 seminorm < 540600/39601 < 15; integrated Wiener square < 90
+Initial X^-1 error < 2^-44; sup X^-1 error < 1/20; integral of X^1 error < 1
+All arithmetic checks passed. The PDE argument is not kernel-checked.
+
+$ python3 shell_route_probe.py
+K=8; receiving key (8,4,4); receiver -Im((1,-1,-1)·B_hat)
+Same complete input spectrum and same direct low-key reading.
+plus: direct=5/2, rest=4, total=13/2, ||f||_2^2=241/64, ||mixed shell rate||_2^2=4151/408
+minus: direct=5/2, rest=-4, total=-3/2, ||f||_2^2=241/64, ||mixed shell rate||_2^2=4151/408
+Exact decomposition and squared instantaneous upper bounds passed.
+Snapshot arithmetic only; no trajectory, time window or blowup claim.
