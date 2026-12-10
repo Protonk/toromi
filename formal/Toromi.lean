@@ -20,3 +20,6 @@ import Toromi.NextHandoff
 import Toromi.NextWitnessWindow
 import Toromi.NextWitnessSpectrum
 import Toromi.NextReceiverOldFlow
+import Toromi.CubicSpatial
+import Toromi.ShiftedWitness
+import Toromi.ShiftedWitnessSpatial

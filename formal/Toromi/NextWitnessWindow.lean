@@ -75,7 +75,7 @@ theorem window_rates {s : ℝ} (ht : s ∈ Icc 0 duration) :
     exact ⟨p,n⟩
   constructor <;> linarith only [p,n,first.1,first.2]
 
-private theorem integrate_sign (b : Bool) (w : CVec) {s : ℝ} (hs : s ∈ Icc 0 duration)
+theorem integrate_sign (b : Bool) (w : CVec) {s : ℝ} (hs : s ∈ Icc 0 duration)
     (h : ∀ r ∈ Icc 0 s, tau^4/16 ≤ quadrature w (bilinear
       (PeriodicIVP.flow.value (state b) r).val (PeriodicIVP.flow.value (state b) r).val NextReceiver.m)) :
     s*tau^4/32 ≤ quadrature w ((PeriodicIVP.flow.value (state b) s).val NextReceiver.m) := by

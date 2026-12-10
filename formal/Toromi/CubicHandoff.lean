@@ -104,6 +104,20 @@ theorem same_history {a s : ℝ} (a0 : 0 ≤ a) (s0 : 0 ≤ s) (time : a+s ≤ e
     PeriodicIVP.flow.value (DoubledShear.u a) s = DoubledShear.u (a+s) :=
   MaximalFourier.restart_agrees MildStrongTime.uniform_local SameSolution.original a0 s0 (original_life time) fresh
 
+/-- A single call from the first receipt reaches the same terminal clock,
+with just one doubling of the incoming mass ceiling. -/
+theorem one_call {v : State} (packet : Enclosure (tau/2) 16 v) :
+    let h := tau/2+duration
+    before (PeriodicIVP.flow.limit v) h ∧
+      Enclosure endTime 32 (PeriodicIVP.flow.value v h) := by
+  let h := tau/2+duration
+  have stop : tau/2+h = endTime := by unfold h endTime; ring
+  have h0 : 0 ≤ h := by norm_num [h,tau,duration]
+  have result := advance packet (h := h) (by norm_num [tau]) (by norm_num) h0 stop.le
+    (by norm_num [h,tau,duration])
+  exact ⟨result.1,by simpa only [stop,show 2*(16:ℝ)=32 by norm_num] using
+    (result.2 h ⟨h0,le_rfl⟩).1⟩
+
 /-- Three fresh uses of the same rule. Each receives the preceding output budget. -/
 theorem three_receipts {v : State} (packet : Enclosure CubicStep.first.time CubicStep.first.mass v) :
     let p := CubicStep.first

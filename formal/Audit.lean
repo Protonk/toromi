@@ -535,6 +535,19 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.NextHandoff.original
 #print axioms Toromi.NextHandoff.restart_original
 
+#print axioms Toromi.CubicSpatial.cosine_reading
+#print axioms Toromi.CubicSpatial.sine_reading
+#print axioms Toromi.CubicSpatial.cosine_stress
+#print axioms Toromi.CubicSpatial.sine_stress
+#print axioms Toromi.CubicSpatial.sine_linear
+#print axioms Toromi.CubicSpatial.pressure_pairing
+#print axioms Toromi.NextWitness.Shifted.residual_bound
+#print axioms Toromi.NextWitness.Shifted.spatial_motion
+#print axioms Toromi.NextWitness.Shifted.physical_gradient
+#print axioms Toromi.NextWitness.Shifted.window_rates
+#print axioms Toromi.NextWitness.Shifted.window_readings
+#print axioms Toromi.CubicHandoff.one_call
+
 open Lean in
 run_cmd
   let env ← getEnv

@@ -105,25 +105,25 @@ private theorem linear_synth (c : Fin 3 → ℝ) (a : Coeffs) (ha : Summable (pr
   · intro j
     simpa only [norm_mul] using (component a j ha).mul_left ‖(c j : ℂ)‖
 
-/-- The weak nonlinear work. The integrand is (ℓ·u)(u_z−u_y) cos(ℓ·x),
-the contraction of u ⊗ u against the gradient of the stated sine test. -/
-theorem weak_work (a : Coeffs) (legal : admissible a) (ha : Summable (profile 0 a))
-    (conv : Summable (advectTerm a a key)) :
-    mean (fun x => (velocity a 0 x+2*velocity a 1 x+2*velocity a 2 x)*
-      (velocity a 2 x-velocity a 1 x)*(Real.cos (angle key x):ℂ)) = read (bilinear a a key) := by
-  let c : Fin 3 → ℝ := ![1,2,2]
-  let e : Fin 3 → ℝ := ![0,-1,1]
+/-- The normalized integral of a product of two real linear readings and
+a trigonometric test, expanded on the complete receiving Fourier fibre. -/
+theorem stress_pair (k : Lattice) (z : ℂ) (c e : Fin 3 → ℝ) (a b : Coeffs)
+    (sa : ∀ p, a (-p) = conjVec (a p)) (sb : ∀ p, b (-p) = conjVec (b p))
+    (ha : Summable (profile 0 a)) (hb : Summable (profile 0 b)) :
+    mean (fun x => (∑ j, (c j : ℂ)*velocity a j x)*(∑ j, (e j : ℂ)*velocity b j x)*waveTest k z x) =
+      ∑' p, (star z*((∑ j, (c j : ℂ)*a p j)*(∑ j, (e j : ℂ)*b (k-p) j))).re := by
   let P := linear c a
-  let Z := linear e a
+  let Z := linear e b
   let f (k : Lattice) := ∑' p, P p * Z (k-p)
   have pabs := linear_abs c a ha
-  have zabs := linear_abs e a ha
+  have zabs := linear_abs e b hb
   have zsum : Summable (fun x : Lattice × Lattice => ‖P x.2 * Z (x.1-x.2)‖) :=
     routes.summable_iff.mpr (Summable.mul_norm pabs zabs)
   have fabs : Summable (fun k => ‖f k‖) := Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
     (fun k => norm_tsum_le_tsum_norm (zsum.prod_factor k)) zsum.prod
-  have sym (v : Fin 3 → ℝ) (p : Lattice) : linear v a (-p) = star (linear v a p) := by
-    simp [linear,legal.2.1,conjVec,star_sum]
+  have sym (v : Fin 3 → ℝ) {u : Coeffs} (hu : ∀ p, u (-p) = conjVec (u p)) (p : Lattice) :
+      linear v u (-p) = star (linear v u p) := by
+    simp [linear,hu,conjVec,star_sum]
   have fsym (k : Lattice) : f (-k) = star (f k) := by
     unfold f
     rw [tsum_star,←(Equiv.neg Lattice).tsum_eq (fun p => P p * Z (-k-p))]
@@ -131,26 +131,47 @@ theorem weak_work (a : Coeffs) (legal : admissible a) (ha : Summable (profile 0 
     intro p
     change P (-p)*Z (-k- -p) = _
     rw [show -k- -p = -(k-p) by abel]
-    change linear c a (-p)*linear e a (-(k-p)) = star (P p*Z (k-p))
-    rw [sym,sym,star_mul,mul_comm]
-  have synth (x : Point) : (velocity a 0 x+2*velocity a 1 x+2*velocity a 2 x)*
-      (velocity a 2 x-velocity a 1 x)*(Real.cos (angle key x):ℂ) = series f x*waveTest key 1 x := by
-    rw [show series f x = series P x * series Z x from (multiply _ _ pabs zabs x).symm]
-    rw [show series P x = _ from linear_synth c a ha x,show series Z x = _ from linear_synth e a ha x]
-    have cosine : (character key x).re = Real.cos (angle key x) := by
-      rw [character,mul_comm Complex.I]; exact Complex.exp_ofReal_mul_I_re _
-    simp [c,e,Fin.sum_univ_three,waveTest,cosine]
-    ring_nf
-    simp
-  have eq := scalar_pair key 1 f fsym fabs
-  simp_rw [synth]
-  rw [eq,JoinedInteraction.read_bilinear a a legal.2.2 conv]
-  simp only [star_one,one_mul,f,Complex.re_tsum (zsum.prod_factor key).of_norm,reading]
-  apply tsum_congr
-  intro p
-  simp [P,Z,c,e,linear,FixedReceiver.term,work,key,test,freq,PiLp.inner_apply,RCLike.inner_apply,
-    Fin.sum_univ_three,Complex.mul_re,Complex.mul_im]
-  ring
+    change linear c a (-p)*linear e b (-(k-p)) = star (P p*Z (k-p))
+    rw [sym c sa,sym e sb,star_mul,mul_comm]
+  have synth x : series f x =
+      (∑ j, (c j : ℂ)*velocity a j x)*(∑ j, (e j : ℂ)*velocity b j x) := by
+    rw [show series f x = series P x * series Z x from (multiply _ _ pabs zabs x).symm,
+      linear_synth c a ha,linear_synth e b hb]
+  simp_rw [←synth]
+  rw [scalar_pair k z f fsym fabs]
+  change (star z * ∑' p, P p * Z (k-p)).re = _
+  rw [←tsum_mul_left,Complex.re_tsum ((zsum.prod_factor k).of_norm.mul_left (star z))]
+  rfl
+
+theorem cosine_wave (k : Lattice) (x : Point) : waveTest k 1 x = (Real.cos (angle k x) : ℂ) := by
+  have cosine : (character k x).re = Real.cos (angle k x) := by
+    rw [character,mul_comm Complex.I]; exact Complex.exp_ofReal_mul_I_re _
+  simp [waveTest,cosine]
+
+theorem negative_sine_wave (k : Lattice) (x : Point) :
+    waveTest k Complex.I x = -(Real.sin (angle k x) : ℂ) := by
+  have sine : (character k x).im = Real.sin (angle k x) := by
+    rw [character,mul_comm Complex.I]; exact Complex.exp_ofReal_mul_I_im _
+  simp [waveTest,Complex.mul_re,sine]
+
+/-- The weak nonlinear work. The integrand is (ℓ·u)(u_z−u_y) cos(ℓ·x),
+the contraction of u ⊗ u against the gradient of the stated sine test. -/
+theorem weak_work (a : Coeffs) (legal : admissible a) (ha : Summable (profile 0 a))
+    (conv : Summable (advectTerm a a key)) :
+    mean (fun x => (velocity a 0 x+2*velocity a 1 x+2*velocity a 2 x)*
+      (velocity a 2 x-velocity a 1 x)*(Real.cos (angle key x):ℂ)) = read (bilinear a a key) := by
+  have eq := stress_pair key 1 ![1,2,2] ![0,-1,1] a a legal.2.1 legal.2.1 ha ha
+  norm_num [cosine_wave,Fin.sum_univ_three,Matrix.cons_val_two] at eq
+  rw [JoinedInteraction.read_bilinear a a legal.2.2 conv]
+  convert eq using 2
+  · funext x
+    push_cast
+    ring
+  · apply tsum_congr
+    intro p
+    simp [FixedReceiver.term,work,key,test,freq,PiLp.inner_apply,RCLike.inner_apply,
+      Fin.sum_univ_three,Complex.mul_re,Complex.mul_im]
+    ring
 
 end
 end Toromi.ObservablePairing
