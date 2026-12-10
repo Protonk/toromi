@@ -1,0 +1,13 @@
+name = "lifetime_release_client"
+version = "0.1.0"
+defaultTargets = ["MeasuredShear"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "toromi"
+git = "https://github.com/Protonk/toromi.git"
+rev = "c1258018e114ac07fa47d59177960b0be97b69b0"
+subDir = "formal"
+
+[[lean_lib]]
+name = "MeasuredShear"

@@ -68,19 +68,26 @@ def enclose_until(name, width):
     """Search a promised H5 state's W_-1 name. name(j) has error ≤ 2**(-j)."""
     if not isinstance(width, (int, Q)) or width <= 0:
         raise ValueError("width must be a positive rational")
+    target = Q(width)
+    sample_error = Q(1)
+    sample_index = 0
+    while 12*sample_error >= target:
+        sample_index += 1
+        sample_error /= 2
+    # Hold one finite table fixed while refining its Fourier norm. The name
+    # may use arbitrarily many rows for its later, more accurate samples.
+    field = name(sample_index)
+    validate(field)
     for stage in count():
         for code in range(stage+1):
             level = stage-code
             poly, duration = trial(code)
-            # Each fixed reference receives arbitrarily fine time and norm bounds.
             cells, bits = level+1, level+4
             segment = piece(poly, duration, cells, bits)
-            field = name(level)
-            validate(field)
             mismatch = norm(f.combine(field, f.scale(-1, poly[0])), -1, bits)[1]
-            lo, hi = enclosure(segment, mismatch + Q(1,2**level), bits)
-            if hi-lo < width:
-                return lo, hi
+            lo, hi = enclosure(segment, mismatch, bits)
+            if hi-lo < target/2:
+                return max(Q(0), lo-3*sample_error), min(Q(1), hi+3*sample_error)
 
 
 def ball_centres(radius, cutoff, mesh):
