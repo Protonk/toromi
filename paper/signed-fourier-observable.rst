@@ -1,6 +1,6 @@
-======================================================
-A signed Fourier observable for periodic Navier–Stokes
-======================================================
+========================================================
+Two signed Fourier observables in periodic Navier–Stokes
+========================================================
 
 .. Typeset from the repository root in a Python 3.12 environment.
    pip install rst2pdf==0.105 matplotlib==3.9.4 reportlab==4.5.1 docutils==0.23.1
@@ -9,19 +9,21 @@ A signed Fourier observable for periodic Navier–Stokes
 
 .. footer::
 
-   Toromi  ·  Signed Fourier observable     |     ###Page###
+   Toromi  ·  Two signed Fourier observables     |     ###Page###
 
 .. class:: byline
 
 Toromi  ·  Working paper  ·  December 2026
 
-For the unforced flow from (cos 2z, cos x, cos y) on the three-dimensional
-torus, the cubic velocity approximation vanishes at frequency (2, 2, 2) at every time.
-Its quadratic stress nevertheless determines the sign of a velocity
-component of the solution on an explicit interval. For fresh initial fields, an exponential Fourier mass bound gives the
-restart lifespan. The distance to the approximation and a signed incoming
-value then propagate the velocity bounds. One snapshot admits either sign. A fresh solution can retain a negative
-velocity reading through a whole step of positive work.
+On the unforced flow from (cos 2z, cos x, cos y), what does a signed
+measurement at one Fourier mode tell us about the next? At (2, 2, 2) a
+cubic reference has zero velocity coefficient, yet its stress and an
+error bound give a positive velocity reading on an explicit interval.
+That sign can be passed between observation times. At (3, 2, 2) two
+fields satisfying the same record give opposite signs of the complete
+rate. The differential of the new stress at the original datum identifies
+one further scalar comparison. Propagating it with the same cubic proves
+a positive rate and velocity reading on the original solution.
 
 1. The signed component
 =======================
@@ -184,12 +186,13 @@ For any real λ in it form the smooth transverse field
 
 At b = 0 the interval collapses to the single value zero. At positive b,
 λ = ±b⁴/32 gives opposite signed readings at identical cost.
-Both fields have complete work at least b³/32 by the stress comparison
-above. They are admissible snapshots. To select the sign of the velocity
-on the particular trajectory from *a*, Theorem 1 uses its initial reading
-and the work over the whole preceding interval. The endpoint error ball
-and the signed trajectory bound thus answer different questions using the
-same cubic reference.
+In fact S(wλ) = S(V(b)) exactly. For any smooth solenoidal v,
+adding λψ changes P by λ and preserves S. Transport by v pairs
+(v·∇)ψ with ψ to zero. Moving the derivative in (ψ·∇)v onto ψ also
+gives zero, since (ψ·∇)ψ = 0. This is a statement about the instantaneous
+work. Theorem 1 selects the velocity sign on the original path by using
+its initial reading and its work throughout the interval.
+
 
 .. raw:: pdf
 
@@ -259,12 +262,197 @@ Variation of constants retains the initial negative reading. The positive integr
 
    P(u_v(h))\leq-e^{-12h}\tau^4/32+3hT^3/8\leq-\tau^4/64+3\tau^6<0.
 
-The last inequality uses 3τ² < 1/64. Thus a positive rate throughout this entire interval coexists with a strictly negative final velocity reading. This example is a paper deduction from the separate lifespan, error and rate estimates. The original shear arrives at τ with a positive reading supplied by its earlier evolution.
+The same estimate holds at every 0 ≤ s ≤ h by bounding the integral
+length by h and the heat factor from below by 1/2. Thus P stays strictly
+negative while its derivative S − 12P is positive.
 
-A retained background coefficient
----------------------------------
+For comparison, start a second solution at V(τ) + (τ⁴/32)ψ. At receipt
+the two states have identical energy at every wavevector and exactly the
+same S. The positive state satisfies the full record. Its bounds at
+r = τ+s give 12P ≤ 36r·S < S. Both signed readings increase, yet their
+projected energies P²/2 have opposite derivatives, P(S − 12P). Their
+nonlinear transfers PS likewise have opposite signs.
 
-At k=(1,0,0), the real y component of the cubic reference is 1/2−b/2+b²/8+17b³/24. A single coefficient error costs at most the full L² error 391b⁴. On [0,T] this leaves the actual component strictly above 2/5 for every field in the tube. For each field satisfying the record, Lean checks an L² distance greater than 2/5 to every admissible profile whose full vector coefficient at (1,0,0) vanishes. For example, αw(2x + y) has support on the even lattice for every real amplitude α and translation y on this torus. Adding an undoubled background that restores the missing coefficient removes this witness. Whether such a background can supply the next interaction with a signed margin and a provable duration remains open.
+The cubic also retains a background velocity. At e₁ = (1,0,0) its real y
+component is 1/2 − b/2 + b²/8 + 17b³/24. Subtracting 391b⁴ still leaves
+more than 2/5 throughout the interval. This coefficient gives a specific
+next question. How much can the same flow produce at n + e₁?
+
+
+.. raw:: pdf
+
+   PageBreak
+
+5. The next frequency separates compatible fields
+==================================================
+
+The background has a large coefficient at e₁ = (1, 0, 0). Test the next
+frequency m = n + e₁ = (3, 2, 2) against χ(x) = c sin(m·x), with the same
+c = (0, 1, −1). Let N(v) = B(v,v). The new velocity and complete rate obey
+
+.. math::
+
+   Y(v)=\langle v,\chi\rangle=\mathrm{Im}(\widehat v_z(m)-\widehat v_y(m)),\qquad F(v)=Y(N(v)),\qquad \frac{dY}{dt}+17Y=F(u).
+
+Does passing the full record of Theorem 2 determine the sign of F? At
+b = τ let p = m + e₁ = (4, 2, 2) and ψₖ = c cos(k·x). Consider two initial fields
+
+.. math::
+
+   v_\pm=V(\tau)+\tau^4 D_\pm,\qquad D_\pm=\psi_n/32\ \pm\ \psi_p/8 .
+
+Both additions are transverse, and V is zero at n, m and p. Each field has
+P = τ⁴/32, Y = 0 and S = S(V(τ)). The p perturbation has no mixed contribution to S because V
+lacks the partners (2,0,0) and (6,4,4). Their entire vectors at n agree. They have
+the same energy at every wavevector, mass below 9, and distance √17 τ⁴/32
+from V(τ). Thus both satisfy the old record at (τ,16), including its lower
+signed bound. Even a radius of 27τ⁴ would contain both.
+
+Two routes reach the new test. The pairs (n,e₁) and (p,−e₁) have the same output
+m and use opposite keys of the same real background. Only the p route
+changes sign between the witnesses. In the complete
+convolution, with W±(t) = V(t) + τ⁴D±, their net effect is
+
+.. math::
+
+   F(W_\pm(t))=f(t)+\tau^4(1/32\pm1/8)\,g(t),\qquad g(t)=2\,\mathrm{Re}\,\widehat V_y(e_1)=1-t+t^2/4+17t^3/12 ,
+
+.. math::
+
+   f(t)=F(V(t))=\frac{73}{3456}t^4-\frac{191}{3456}t^5+\frac{469}{6912}t^6.
+
+The self-interaction of D± vanishes because c is perpendicular to both
+frequencies. At receipt the two ratios F(v±)/τ⁴ are approximately +0.177366
+and −0.072626. The signs persist for a positive interval.
+
+**Theorem 3.** Let u± be the unforced solutions starting from v±. For
+0 ≤ s ≤ d each solution satisfies
+
+.. math::
+
+   \pm F(u_\pm(s))\geq \tau^4/16,\qquad \pm Y(u_\pm(s))\geq s\tau^4/32 .
+
+The mass estimate gives both lifespans. The full residual of W± costs at
+most 107t³ on [τ,T], and its gradient costs at most 6 (Appendix B). From
+zero initial mismatch, relative energy gives ‖u±(s) − W±(τ+s)‖₂ ≤ 1728τ⁶.
+The resulting stress discrepancy is below τ⁴/1000. Substitution in the two
+polynomials gives the rate bounds. Integrating the scalar equation from
+Y = 0 gives the velocity bounds. Each trajectory starts from its own field.
+Only the two fresh initial data are seeded at ±p.
+
+.. raw:: pdf
+
+   PageBreak
+
+6. The comparison supplied by the background
+=============================================
+
+On the original trajectory, the cubic stress f is of order t⁴ at m. The
+available bound on the velocity error is O(t⁴). The linear part of the stress error
+can therefore affect the leading sign. To isolate precisely that part,
+write F(v) as a quadratic form in physical space. Incompressibility,
+transversality of χ and integration by parts give
+
+.. math::
+
+   F(v)=\langle A_\chi v,v\rangle,\qquad A_\chi=\frac{c\otimes m+m\otimes c}{2}\cos(m\cdot x).
+
+The two nonzero eigenvalues of the constant matrix in this expression are
+±√34/2. Hence ‖Aχ‖∞ < 3. The linearization of F at the original datum *a*
+selects a single scalar comparison,
+
+.. math::
+
+   w=\Pi(2A_\chi a),\qquad L(v)=\langle w,v\rangle=DF(a)[v] .
+
+The projection is taken at each frequency of the product. The six conjugate
+pairs of w are m ± e₁, m ± e₂, m ± 2e₃ and their negatives. All are absent
+from V. Thus L(V) = 0. The finite rows of w and their signed pairings with
+the residual can be computed before the unknown solution is supplied.
+
+The same cubic allows a narrower error estimate. Squaring and summing each
+full residual layer by Parseval gives the L² ceilings 105, 64, 95 and 100.
+Thus ‖ρ(t)‖₂ ≤ 106t³. The barrier 27t⁴ suffices since 108 ≥ 106 + 135t
+on [0,T]. It applies from zero on the original path and at any later b with
+the incoming bound E(b) ≤ 27b⁴. The squared jet bounds likewise give
+‖V(t) − a‖₂ ≤ 13t/4. A receipt specifying E(b) ≤ 391b⁴ alone allows larger
+initial errors.
+
+For any state with E = ‖v − V(t)‖₂ ≤ 27t⁴, expand F at V and retain its
+linearization at *a*. The remainder is a sum of a cross term with V − a
+and a term quadratic in the error.
+
+.. math::
+
+   |F(v)-f(t)-L(v)|\leq 3\left(2\Vert V(t)-a\Vert_2+E\right)E\leq 530t^5 .
+
+For a diagnostic, let J reverse only the two coefficients at ±n. This is
+an orthogonal, self-adjoint multiplier and JV = V. The same expansion
+applies to F(Jv) with L₋(v) = ⟨Jw,v⟩, since the error norm is preserved.
+Write L₊ = L and w₊ = w, w₋ = Jw. We use L₋ to certify the sign at the flipped snapshot. The equation below evolves v itself.
+
+.. raw:: pdf
+
+   PageBreak
+
+7. Recovering the new sign on the same flow
+===========================================
+
+Write e = u − V at the absolute reference time t. Since each Lσ(V) vanishes
+identically, the difference equation gives
+
+.. math::
+
+   \frac{d}{dt}L_\sigma(u)=-\langle w_\sigma,\rho\rangle+\langle\Delta w_\sigma,e\rangle+\langle w_\sigma,N(u)-N(V)\rangle.
+
+The six conjugate pairs have six distinct heat eigenvalues. The Laplacian term measures
+them individually. Its absolute value is at most 61E, since ‖Δwσ‖₂² = 3664.
+The Frobenius gradient satisfies ‖∇wσ‖₂² = 655/4. Each transverse row
+contributes at most half the product of its frequency length and coefficient
+norm to the operator norm of the symmetric gradient. Summing the twelve rows
+by Cauchy–Schwarz gives a bound √(12·655/4)/2 < 23. Thus the nonlinear
+term costs at most 23(2‖V‖₂ + E)E.
+
+The leading part of −⟨wσ,ρ⟩ is 4βσt³, with a tail costing at most t⁴.
+Appendix B gives each signed coefficient. With β₊ = 1151/16128 and
+β₋ = −2875/48384, the three prices give
+
+.. math::
+
+   \left|\frac{d}{dt}L_\sigma(u)-4\beta_\sigma t^3\right|\leq 3210t^4,\qquad |L_\sigma(u(t))-\beta_\sigma t^4|\leq 642t^5 .
+
+The integral starts with Lσ(a) = 0. At a fresh time b, the same argument
+propagates either supplied side of the band. The additional uncertainty
+through time r is 642(r⁵ − b⁵).
+
+**Theorem 4.** On the original unforced solution, throughout 0 ≤ t ≤ T,
+
+.. math::
+
+   F(u(t))\geq t^4/20,\qquad F(Ju(t))\leq -t^4/1024,\qquad Y(u(t))\geq t^5/200 .
+
+Indeed the two leading coefficients in f + Lσ are 4475/48384 and
+−1853/48384. The tail of f costs at most t⁵. Including the expansion and
+comparison errors gives at most 1180t⁵. Since T < 1/32000 these leave the
+stated margins. The last inequality integrates the unmodified work from
+Y(a) = 0 with heat multiplier at least 1/2.
+
+At a fresh receipt the 27b⁴ tube and lower L₊ bound give the rate at
+every r = b+s and the heat-relative gain
+
+.. math::
+
+   Y(u_v(s))-e^{-17s}Y(v)\geq (r^5-b^5)/200 .
+
+To propagate an absolute bound, put Q(r) = r⁵/200. On this interval
+Q′ + 17Q = (5 + 17r)r⁴/200 ≤ r⁴/20. Thus Y(v) ≥ Q(b) gives
+Y(uᵥ(s)) ≥ Q(r). The mass ceiling pays for the same lifespan as in Theorem 2.
+
+Every translated, amplitude-scaled profile αq(2x + y) on this torus
+has zero e₁ coefficient, so replacing a field in the old tube by such
+a profile costs more than 2/5 in normalized L². Here the retained e₁ acts again, at n + e₁.
+Whether one can carry the background into a change of spatial scale remains
+open.
 
 .. raw:: pdf
 
@@ -319,7 +507,70 @@ For C₀ through C₃ the corresponding sums are 3, 10, 29 and 4171/54. Weightin
 
    PageBreak
 
-Appendix B. Proof coverage and reproduction
+Appendix B. Pricing the second observable
+=========================================
+
+The projected differential
+--------------------------
+
+For an output key k = m ± j, where j is one of the three axial keys of
+the initial datum, first form
+[m(c·â(±j)) + c(m·â(±j))]/2. Subtract its component parallel to k.
+Include the conjugate coefficient at −k. This gives all twelve nonzero
+signed coefficients of w. Pairing these rows with each full residual
+layer ρⱼ gives the following exact values of −⟨wσ,ρⱼ⟩.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 42 43
+
+   * - Degree
+     - w
+     - Jw
+   * - 3
+     - 1151/4032
+     - −2875/12096
+   * - 4
+     - −283/672
+     - 1961/6048
+   * - 5
+     - −1043803/5189184
+     - 2101259/3459456
+   * - 6
+     - 1174406263/1805836032
+     - −1165917743/601945344
+
+The degree-three entries equal 4βσ. After factoring
+out t⁴, the absolute contributions of degrees four through six sum to
+less than one for t ≤ 1/32000. Summing ‖k‖⁴ times each squared coefficient
+norm gives 3664 for either test. With weight ‖k‖² the sum is 655/4.
+The L² jet ceilings for C₀ through C₃ are 123/100, 649/200, 8 and 15.
+In the 27t⁴ tube, E/t ≤ 1/100 at positive times. The quadratic expansion
+costs at most 3(13/2 + 1/100)·27t⁵. The derivative costs at most
+[61 + 23(251/100)]·27t⁴ + t⁴.
+
+The two fresh trajectories
+--------------------------
+
+For either perturbation ‖D‖₂² = 17/1024, ‖ΔD‖₂ < 4 and ‖∇D‖∞ ≤ 3.
+In the full residual of W = V + τ⁴D, the self-interaction of D vanishes.
+The Laplacian and two mixed products cost at most
+(4 + 5/6 + 3·5/4)τ⁴. Thus ‖ρᴡ‖₂ ≤ 107t³, ‖∇W‖∞ ≤ 6 and ‖W‖₂ ≤ 3/2
+for τ ≤ t ≤ T. Relative energy prices the new mismatch by
+exp(6d)·107(2τ)³d ≤ 1728τ⁶. With E′ equal to this ceiling, the weak
+stress comparison costs at most 3(2·3/2 + E′)E′ ≤ 12E′ < τ⁴/1000.
+
+On the same interval t⁴/50 ≤ f(t) ≤ t⁴/40, 0.99 < g(t) < 1.01 and
+T⁴ < 1.01τ⁴. After division by τ⁴ the positive rate is at least
+1/50 + (5/32)·0.99 − 0.001 > 1/16. The negative rate is at most
+1.01/40 − (3/32)·0.99 + 0.001 < −1/16. The initial Y vanishes for
+both fields, and exp(−17d) ≥ 1/2 gives the two signed velocity bounds.
+
+.. raw:: pdf
+
+   PageBreak
+
+Appendix C. Proof coverage and reproduction
 ===========================================
 
 .. list-table::
@@ -329,39 +580,39 @@ Appendix B. Proof coverage and reproduction
    * - Evidence
      - Statement and location
    * - Lean and Rocq
-     - Both CubicReview clients compare the submitted jets, full residuals, ordered cells, rate polynomial and cubic partition against rational convolution.
-   * - Lean
-     - CubicReference.reference_rate gives S(V) at real times. CubicFlow.original gives the lower bounds for the strong flow and the normalized velocity reading. CubicHandoff.production and realizes supply the upper bounds.
-   * - Lean
-     - CubicHandoff.advance and three_receipts propagate every compatible state. Uniqueness identifies the restarts. CubicScale.scale_separation gives the gap. The client tests the schedule at all legal clocks.
-   * - Rocq
-     - For 0 ≤ t ≤ T and arbitrary constructive-real X, Receiver.cubic_rate_real derives t³/32 ≤ X from 3t³/16 − 5083t⁴ ≤ X. The client calls it at T and separately checks the rational reference assembly.
+     - Both CubicReview clients check submitted jets, residuals, ordered cells, rate polynomial and cubic partition against rational convolution.
+   * - Lean at n
+     - CubicFlow.original and CubicHandoff.realizes give Theorem 1. CubicHandoff.advance and three_receipts give Theorem 2 and the example schedule. CubicScale.scale_separation gives the profile gap.
+   * - Rocq at n
+     - For 0 ≤ t ≤ T and constructive-real X, Receiver.cubic_rate_real derives t³/32 ≤ X from 3t³/16 − 5083t⁴ ≤ X. The client calls it at T.
+   * - Lean at m
+     - NextWitness.window_rates and window_readings use an affine comparison through each fresh datum. NextHandoff.original and advance check both original signs and the conditional restart conclusions.
    * - On paper
-     - The physical stress identity, the two worked examples and the one-call comparison are paper deductions.
+     - The physical integrations by parts, the shifted-cubic witness estimate and the one-call ceiling comparison appear here. The native reproducer independently contracts the weak stress.
 
 Analytical reference
 --------------------
 
 C. Morosi and L. Pizzocchero, *On approximate solutions of the incompressible
 Euler and Navier–Stokes equations*, `arXiv:1104.3832v1 <https://arxiv.org/pdf/1104.3832v1>`_.
-Proposition 3.3 gives the strong solution and continuation alternative at
-Sobolev index 3 for H⁵ data. Proposition 4.5 gives a Sobolev enclosure and
-lifespan from a scalar supersolution with residual, growth and initial-error
-bounds. Their ordinary-volume normalization multiplies our Fourier coefficients
-and norms by (2π) raised to 3/2. The L² constants in this paper come from
-the relative-energy estimate with a separately established lifespan.
+Proposition 3.3 gives the local strong solution and continuation alternative for
+H⁵ data at Sobolev index 3. Proposition 4.5 prices a Sobolev enclosure
+and lifespan by a scalar supersolution. Their normalization multiplies our
+coefficients and norms by (2π) raised to 3/2. Here relative energy gives
+the L² constants and Fourier mass supplies the lifespan.
 
 Source and data
 ---------------
 
-`Toromi source repository <https://github.com/Protonk/toromi>`_. Proof and client revision
-``899e0c79ef70c1fc2640e14fdfe3836d2ab813ee``.
-The historical review baseline ``6552a63`` archives the replay of ``7a544eb``.
+`Toromi source repository <https://github.com/Protonk/toromi>`_. The first observable and its clients are pinned at
+``899e0c79ef70c1fc2640e14fdfe3836d2ab813ee``. The extension proof revision is
+``613741e288c527b7acb3c457b523e92fad15e19a``.
 The SHA-256 of the cubic JSON certificate is
 ``919fe13744810457113462a20828ad187a5c88a9040e71eefd30b3a9af4057cd``.
 Run from the repository root with Python 3, Lean 4.33.1, Rocq core 9.3.0,
 Stdlib 9.2.0 and OCaml 5.5.2::
 
    python3 experiments/cubic-continuation/reproduce.py --routes
+   python3 experiments/next-observable/reproduce.py
    ulimit -Sn 16384
    LEAN_NUM_THREADS=2 ./scripts/check.sh
