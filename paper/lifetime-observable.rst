@@ -26,7 +26,9 @@ bounds for *G*, including when the exact solution might cease to exist
 before the path ends. The price depends on the initial discrepancy and
 the path's full residual in a weak Wiener norm. We prove the comparison
 on the maximal flow and exhibit a polynomial path giving a positive
-answer on an open set of three-dimensional data.
+answer on an open set of three-dimensional data. We also show how to enclose
+the observable to any positive accuracy and characterize finite breakdown
+by upper bounds from rational paths with a common initial norm budget.
 
 1. A quantity defined on attained times
 ---------------------------------------
@@ -100,6 +102,13 @@ Any attained interval [0,h] with hε² > 26‖a‖₂² contains a time with
 X < ε. Taking ε = 1 proves the assertion and bounds the finite endpoint.
 Uniqueness identifies the maximal flow after *b* with the flow starting at
 *u(b)*. Splitting the action there proves the restart formula.
+
+Integer periodic rescaling also preserves G. For a positive integer N set
+the rescaled field to x ↦ N a(Nx). Each occupied signed key k moves to Nk, its coefficient
+gains a factor N and its W₋₁ contribution stays fixed. A prefix of elapsed
+time H becomes a prefix of time H/N². The squared Wiener mass and time
+change by reciprocal factors. The formal comparison proves the equality
+for the maximal observable through these rescaled exact prefixes.
 
 .. raw:: pdf
 
@@ -258,7 +267,61 @@ of G even when the selected reference yields a wide interval.
 
    PageBreak
 
-6. What measurements on a bounded ball can decide
+6. Finite paths can attain arbitrary accuracy
+----------------------------------------------
+
+The regularity class matters for completeness. An exact prefix can have
+infinitely many Fourier rows and its endpoint value of G is generally
+unknown. Nevertheless, for each admissible input and each ε > 0 there
+is a positive rational horizon and a finite rational time-polynomial
+reference whose two-sided enclosure has width less than ε.
+
+On a compact attained interval first project the exact trajectory to a
+finite symmetric cube. The full W₀ and W₁ tails of the velocity and
+the W₋₁ tail of its Fourier derivative become uniformly small. One way to
+see the uniformity is to increase the cube: the partial row masses
+increase to a continuous total on a compact time interval. For the
+derivative, the Laplacian costs W₁, and the difference of the nonlinear
+terms is bounded by the paired symbol estimate of Section 2.
+
+On this finite set approximate the real and imaginary parts of the
+derivatives uniformly by rational polynomials. Integrate these in time
+and approximate each initial coefficient by a rational. At each key
+apply the rational transverse projection, average with the conjugate
+partner and set the origin to zero. This fixed linear correction preserves
+the approximation of the derivative as well as of the velocity. The
+resulting path approaches the true action, has arbitrarily small total
+price, and can start with H⁵ norm at most ε above that of the input.
+
+There are two ways for the interval to close. A global trajectory has an
+attained rational clock with W₋₁ as small as desired. The terminal penalty
+in the lower estimate then becomes small. At a finite maximal endpoint
+the attained prefix weights tend to zero, so the upper estimate alone
+becomes small. Both arguments work with the same finite trial class.
+Neither asks the verifier to decide in advance which case it faces.
+
+For the arithmetic, a finite trial exposes the entire defect on the input
+keys and their pairwise sums. A rational clock gives a signed table of
+Gaussian rational vectors. Outward bounds on square roots, the exponential
+and time integrals give rational endpoints. A client for an infinite input
+supplies rational tables approximating one promised admissible H⁵ state.
+At query n the W₋₁ error is at most 1/(n + 1). For a requested width ε,
+choose that error below ε/12, enclose the sample to width less than ε/2,
+then widen both ends by three times its error and intersect with [0,1].
+The resulting interval contains G(a) and has width less than ε.
+
+To enclose the sample, enumerate finite row lists, positive rational
+horizons and arithmetic precisions. Every polynomial trial has a code.
+The acceptance test compares two rationals. One of the two prefix
+arguments above supplies a trial with room to spare, so the search stops.
+This gives a precision algorithm for a named input. Recognizing G = 0
+from its successive intervals is a separate question.
+
+.. raw:: pdf
+
+   PageBreak
+
+7. What measurements on a bounded ball can decide
 --------------------------------------------------
 
 Fix an H⁵ norm radius R ≥ 0. A finite observation measures all signed
@@ -296,6 +359,74 @@ Conversely, a zero minimum is realized by a state which breaks down.
 The existence of a radius with zero minimum remains open.
 
 
+A finite net can be written down explicitly. Truncate each real and
+imaginary coordinate towards zero on a mesh of spacing 1/M. Project onto
+the transverse plane and average the conjugate partners. Each repaired
+row has norm bounded by the original row norm, so boundary points stay
+inside the H⁵ ball. A complete mesh word gives a rational table, and its
+squared H⁵ norm is exactly rational. Enumerating all accepted words covers
+the ball with inverse-Wiener error at most
+
+.. math::
+
+   (2N+1)^3(3/M)+2R\sqrt{26/(9N^9)}.
+
+For integer R and positive integer K, choose N = 1 + 8RK and
+M = 1 + 6K(2N + 1)³. The displayed error is at most 1/K.
+Enclose each accepted centre to width ε/2. Take the least lower endpoint
+and subtract 3/K, then take the least upper endpoint. The minimum lies
+between these rationals. Choosing 3/K ≤ ε/2 meets the requested width.
+The number of mesh words makes even small positive-radius computations
+expensive.
+
+.. raw:: pdf
+
+   PageBreak
+
+8. A question entirely in finite reference paths
+-------------------------------------------------
+
+For a finite rational polynomial path V, starting at its own initial
+field, define the upper cost
+
+.. math::
+
+   U(V,H)=p(H)+3\int_0^H p(t) W_{-1}(V'-\Delta V-B(V,V))\,dt.
+
+**Theorem 3.** Some smooth admissible periodic datum has a finite maximal
+strong lifetime if and only if there is a positive integer R with the
+following property. For every positive integer j, there are a finite
+rational polynomial path V and a rational horizon H such that
+
+.. math::
+
+   0<H<1+26R^2,\qquad \|V(0)\|_{\dot H^5}\leq R,\qquad U(V,H)<2^{-j}.
+
+In the forward direction choose R strictly above the initial H⁵ and L²
+norms, leaving room to approximate the initial field. The vanishing
+prefix weight gives an attained rational clock. Section 6 supplies a
+finite path at that clock with multiplier close to the prefix weight
+and arbitrarily small integrated defect. The finite endpoint bound gives
+the common physical-time ceiling.
+
+In the reverse direction each trial certifies an upper bound on G at its
+own starting state. The shared radius and the attained minimum from
+Section 7 yield an H⁵ datum with G = 0. One more step makes the datum
+smooth. On a short attained interval, apply the Fourier heat formula to
+row masses weighted by exp(t min(‖k‖, L)/2). The cap is finite, and the
+increase of the weight between two clocks is paid by half the heat
+dissipation. The ordered nonlinear sum then has an integrable
+inverse-square-root time bound. A short-time bound independent of L
+survives removal of the cap and gives every polynomial moment.
+Restarting before a chosen positive clock proves spatial smoothness of
+each synthesized component there. The exact restart identity carries
+G = 0 to that smooth time slice.
+
+This equivalence presents a mathematical target. Its right-hand side
+requires a common radius and trials for every integer j. The existence
+of such a family, and the positivity of the minimum for every fixed
+radius, are opposing open possibilities.
+
 .. raw:: pdf
 
    PageBreak
@@ -322,10 +453,19 @@ They give a route from each paper claim to its hypotheses and proof.
 * **Worked examples.** ``Certificate.cut_rejoin`` compares the free join
   with its priced version on the actual heat shear. The conclusions for
   the three-dimensional datum are ``Certificate.centre_actual`` and
-  ``Certificate.centre_ball_global``.
+  ``Certificate.centre_ball_global``. The equal-amplitude row count and
+  clipped interval are ``Certificate.equal_shear_rows`` and
+  ``Certificate.equal_shear_clipped``.
 * **Bounded data.** ``finite_tail`` and ``measured_distance`` price
   unseen frequencies. ``minimum_attained`` and ``minimum_zero_iff``
-  identify a minimizing state and its lifetime.
+  identify a minimizing state and its lifetime. ``Mesh.net_cover`` prices
+  the rational mesh on the closed ball. ``ballMinimumEvaluator``
+  encloses the minimum at any positive rational precision.
+* **Reduction.** ``finite_completeness`` supplies a rational polynomial
+  trial at arbitrary positive accuracy. ``Name.enclose_spec`` proves
+  termination and containment for an effective input. ``smooth_at`` supplies positive-time
+  smoothness. ``smooth_breakdown_iff_small_trials`` states Theorem 3.
+  ``Scaling.observable_state`` gives periodic rescaling invariance.
 * **Independent use.** A separate Lake package proves an exact value for
   a unit cosine shear in the third component at frequency (3,4,0).
   Its action through time t is (1 − exp(−50t))/50, hence

@@ -7,6 +7,7 @@ import Toromi.Client.CubicReview
 import Toromi.Client.ControlRefusals
 import Toromi.Client.LifetimeReview
 import Toromi.Client.LifetimeOblique
+import Toromi.Client.LifetimeMeasured
 import Lean.Util.CollectAxioms
 
 #print axioms Toromi.ObservableRows.rows
@@ -611,6 +612,11 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.GlobalControl.doubled_shear_decay
 #print axioms Toromi.GlobalControl.fresh_relative_control
 
+#print axioms MeasuredShear.global_from_readings
+#print axioms MeasuredShear.free_join_rejected
+#print axioms Toromi.Client.LifetimeReview.smooth_lifetime_reduction
+#print axioms Toromi.Client.LifetimeReview.named_input
+#print axioms Toromi.Client.LifetimeReview.minimum_interval
 #print axioms LifetimeClient.observable_exact
 #print axioms Toromi.Lifetime.observable_pos_iff_global
 #print axioms Toromi.Lifetime.observable_restart

@@ -6,15 +6,15 @@ Toromi is a paper and a proof library about the unforced three-dimensional Navie
 
 ## The paper
 
-*A two-sided certificate for a Navier–Stokes lifetime observable* assigns each admissible initial velocity a number G between zero and one. It is positive exactly when the strong solution exists for all time. A finite reference path gives lower and upper bounds on G, even if the exact solution ends before the reference does.
+*A two-sided certificate for a Navier–Stokes lifetime observable* assigns each admissible initial velocity a number G between zero and one. It is positive exactly when the strong solution exists for all time. A finite reference path gives lower and upper bounds on G, even if the exact solution ends before the reference does. The paper also identifies the family of bounded rational trials that would witness finite-time breakdown.
 
 Two calculations show how to use the estimate. For a heat shear, cutting the reference and replacing its remaining velocity by zero gives a wrong answer unless the join pays for the missing amplitude. For three interacting shears, a polynomial reference proves G > 3/50 and certifies global existence on an open set of nearby data. Whether any admissible datum has G = 0 remains open. [Paper](paper/lifetime-observable.pdf) · [Editable manuscript](paper/lifetime-observable.rst) · [Claims and hypotheses](CLAIMS.md)
 
 ## The library
 
-The Lean package exports the periodic strong flow, its Fourier equation, and the lifetime comparison. A downstream theorem can start with any real, divergence-free, mean-zero H⁵ velocity. A separate Lake project uses the library to compute G = exp(−1/50) for a shear at frequency (3, 4, 0).
+The Lean package exports the periodic strong flow, its Fourier equation, the lifetime comparison, and rational interval evaluators. A downstream theorem can start with any real, divergence-free, mean-zero H⁵ velocity. A separate Lake project uses the library to compute G = exp(−1/50) for a shear at frequency (3, 4, 0).
 
-To build that example, copy its directory outside this checkout and run `lake update` and `lake build` there. The package pins Toromi and the toolchain. Rocq clients check finite Fourier tables and rational certificate algebra. Python producers supply exact arithmetic examples. [Library guide](LIBRARY.md) · [Standalone Lean project](clients/lifetime/lean) · [Rocq client](clients/lifetime/LifetimeReview.v) · [Arithmetic examples](experiments/lifetime/README.md)
+To build that example, copy its directory outside this checkout and run `lake update` and `lake build` there. The package pins Toromi and the toolchain. A second client turns a finite measurement and a bound on unseen frequencies into a global-existence certificate. Rocq clients check finite Fourier tables and rational certificate algebra. Python producers supply exact arithmetic examples. [Library guide](LIBRARY.md) · [Standalone Lean project](clients/lifetime/lean) · [Measurement client](clients/lifetime/release) · [Rocq client](clients/lifetime/LifetimeReview.v) · [Arithmetic examples](experiments/lifetime/README.md)
 
 ## Earlier results
 

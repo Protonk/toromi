@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+from paper_lock import declaration_client
+
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
 CLIENT = ROOT / "clients/phase-pair"
@@ -152,6 +154,10 @@ def main():
     # Keep logs from failed and simultaneous runs separate.
     report = Path(tempfile.mkdtemp(prefix="reports-", dir=BUILD))
     print(f"Proof and assumption reports: {report}", flush=True)
+    source = run(["git", "rev-parse", "HEAD"]).strip()
+    changes = run(["git", "status", "--porcelain=v1", "--untracked-files=normal"])
+    (report / "source.txt").write_text(f"{source}\n{changes or 'clean worktree'}\n")
+    run([sys.executable, ROOT / "scripts/paper_lock.py"], report=report / "lifetime-paper-lock.txt")
     files = sources()
     (report / "versions.txt").write_text(versions())
     prepare_mathlib(files)
@@ -170,6 +176,7 @@ def main():
             if p.suffix in {".lean", ".v"}:
                 shutil.copy2(p, clients)
         shutil.copy2(LIFETIME_CLIENT / "lean/ObliqueShear.lean", clients / "LifetimeOblique.lean")
+        shutil.copy2(LIFETIME_CLIENT / "release/MeasuredShear.lean", clients / "LifetimeMeasured.lean")
         for p in (ROOT / "rocq/Toromi").glob("*.v"):
             shutil.copy2(p, lib)
         en = dict(os.environ, LEAN_PATH=str(stage) + os.pathsep + os.environ["LEAN_PATH"])
@@ -225,16 +232,21 @@ def main():
         for unit in ("CubicAccept", "CubicReview"):
             lean(unit)
             rocq(unit)
-        lean("LifetimeOblique")
+        for unit in ("LifetimeOblique", "LifetimeMeasured", "TrialCodeReview", "EvaluatorSmoke", "MeshReview", "SearchReview"):
+            lean(unit, dest=report / f"{unit}-build.txt")
         lean("LifetimeReview")
         rocq("LifetimeReview")
+        paper_names = stage / "LifetimePaperNames.lean"
+        paper_names.write_text(declaration_client())
+        run(["lean", "-DwarningAsError=true", paper_names], cwd=FORMAL, env=en,
+            report=report / "lifetime-paper-declarations.txt")
         lean("ControlRefusals", dest=report / "control-refusals.txt")
         assumptions = run(["lean", "-DwarningAsError=true", FORMAL / "Audit.lean"], cwd=FORMAL, env=en,
             report=report / "lean-assumptions.txt")
         audited = set(re.findall(r"^assumption audit (\S+) ", assumptions, re.M))
         required = {".".join(p.relative_to(FORMAL).with_suffix("").parts)
                     for p in (FORMAL / "Toromi").rglob("*.lean")}
-        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview", "SuccessorData", "SuccessorReview", "CubicLiterals", "CubicBudget", "CubicAccept", "CubicReview", "LifetimeReview", "LifetimeOblique", "ControlRefusals"))
+        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview", "SuccessorData", "SuccessorReview", "CubicLiterals", "CubicBudget", "CubicAccept", "CubicReview", "LifetimeReview", "LifetimeOblique", "LifetimeMeasured", "ControlRefusals"))
         if not required <= audited:
             raise RuntimeError(f"missing Lean assumption audits for {required - audited}")
         shutil.copy2(ROOT / "rocq/Audit.v", stage)
@@ -244,7 +256,7 @@ def main():
             raise RuntimeError("Rocq assumption count mismatch")
         print("Replaying Toromi exports with leanchecker and rocq check.", flush=True)
         run(["leanchecker", "-v", "Toromi"], cwd=FORMAL, env=en, report=report / "lean-replay.txt")
-        for unit in ("Review", "ShearReview", "ContinueReview", "SuccessorReview", "CubicReview", "LifetimeReview", "LifetimeOblique", "ControlRefusals"):
+        for unit in ("Review", "ShearReview", "ContinueReview", "SuccessorReview", "CubicReview", "LifetimeReview", "LifetimeOblique", "LifetimeMeasured", "ControlRefusals"):
             run(["leanchecker", "-v", "Toromi.Client." + unit], cwd=FORMAL, env=en,
                 report=report / f"{unit}-lean-replay.txt")
         context = run(["rocq", "check", "-silent", "-o", *proj, *["Toromi."+Path(p).stem for p in units],
