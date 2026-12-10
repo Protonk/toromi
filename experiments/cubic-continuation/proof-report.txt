@@ -1,0 +1,139 @@
+Cubic continuation — clean public proof replay
+
+Research base and prior public main  a3f1e79123d7b6c4f2a1713da32c9b886cccc829
+Specification and exact certificate   78b9c1086f77dea6f99133442007f37d942042eb
+Checked source revision               7a544eb329507eb44c2bbb97ad7606634c4e7a80
+Certificate SHA-256                   919fe13744810457113462a20828ad187a5c88a9040e71eefd30b3a9af4057cd
+
+From a checkout of the checked source, use the pinned toolchains and run
+
+    python3 experiments/cubic-continuation/reproduce.py --routes
+    ulimit -Sn 16384
+    LEAN_NUM_THREADS=2 ./scripts/check.sh
+
+The isolated checkout began with an empty Toromi build and no neighboring
+Landfall. Its only initial build cache was a copy of the pinned third-party
+packages. The cold invocation at 96337e28f10c017c03d2802e02446c2fdfa4fdc5
+resumed after machine sleep and completed the library and reviewer kernel
+replays. Its regression runner stopped when Lean reported that the first
+damaged cubic certificate's proposition was false, using different wording
+from the expected diagnostic. The checked revision above changes only the
+runner's match for that precise positive goal. For each cubic fixture the
+runner first proves valid = false in both languages and replays each proof.
+The intermediate replay at a598d668e2717a6b2a206e6380a0962b11cfb9c9
+was stopped when an isolated check exposed the second diagnostic form.
+A targeted run then checked all four cubic fixtures. The full invocation
+in the same clean checkout reused the library and repeated every audit,
+independent replay and rejection. The standalone full-project
+leanchecker replay on the passing invocation took 91.4 minutes.
+The public gate built both languages, checked the positive data row by row,
+audited assumptions, replayed the exports, and rejected all 19 damaged inputs.
+The finite certificate contains 1,476 signed, nonzero Fourier rows.
+
+Lean audited 3205 declarations in 100 project modules.
+Allowed foundational assumptions were propext, Quot.sound and Classical.choice.
+Rocq printed 161 independent 'Closed under the global context' reports.
+The constructive-real receiver lemma takes the one-sided scalar error premise.
+Lean connects that premise to the original full unforced periodic IVP.
+The new trigonometric stress identity and the independently priced complement
+have paper proofs. Joint all-orders mixed space-time regularity remains on paper.
+
+Toolchains and dependency revisions
+
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+The Rocq Prover, version 9.3.0
+compiled with OCaml 5.5.2
+Stdlib 9.2.0 (Homebrew stable resource)
+{
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+  "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+  "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+  "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+  "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+  "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+  "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+}
+
+Selected Lean declaration reports
+
+'Toromi.CubicData.rate_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicData.cubic_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicData.rate_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicData.residual_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicData.residual_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicReview.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicReview.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicReference.residue_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicReference.residue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicReference.reference_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicComparison.squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicFlow.original_l2_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicFlow.rate_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicFlow.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.OpeningWeight.restart_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicClock.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicStep.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.same_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.three_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.consecutive_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicHandoff.diffusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicScale.new_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicScale.doubled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rocq kernel report
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+* Inductives relying on indices not mattering:
+    Corelib.Init.Datatypes.eq_true
+    Stdlib.btauto.Algebra.null
+    Stdlib.Logic.EqdepFacts.eq_dep
+    Corelib.Init.Logic.eq
+
+Rejected by both clients
+    phase-sign
+    reversed-advection
+    missing-generated-pair
+    wrong-energy-derivative
+    omit-final-pressure
+    drop-one-order
+    double-the-taylor-term
+    truncate-residual
+    insufficient-sign-margin
+    zero-initial-mismatch
+    lost-conjugate-partner
+    missing-generated-advector
+    unpaid-recentering
+    missing-successor-residual
+    lifespan-as-interaction-time
+    drop-outer-residual-pair
+    reverse-outer-residual-value
+    omit-competing-rate
+    use-separate-lifespan
+
+SHA-256 of the detailed logs from this run
+    5a0f637343624d62e8e0b8ae48fa551e29514a4a6bd9d9fdaa4310586cf5d38b  lean-assumptions.txt
+    abd91a28a0b8b6c5150ef72310cb0d6012dc001ede9cf1a7f21fe5b05a1a93ba  rocq-assumptions.txt
+    4daae8f7b2c8adad4b7b5a00bbdde3c808817ac2408ebcc2d0ba1ad0470e4daf  lean-replay.txt
+    1624b7fad13aff6a1590afcfd784fca2e002062332d39bfe26ac08d4b03b23bf  CubicReview-lean-replay.txt
+    1de7fc1c54d5770ffa7bcdf6648613ce68aa1dac9a2a64871f5c62c808a75d2f  rocq-replay.txt
+    2a5553ed971a266ea4fa7d6a33c8fc437f9d64aa4a752690f7156c364e0b8728  cubic-arithmetic.txt
