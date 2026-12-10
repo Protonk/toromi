@@ -1,6 +1,4 @@
-import Toromi.LifetimeGlobal
-import Toromi.LifetimeComparisonEnclosure
-import Toromi.LifetimeCertificateCut
+import Toromi.Lifetime
 
 namespace Toromi.Client.LifetimeReview
 open Lifetime SuccessorProcedure PeriodicStability GlobalControl Set
@@ -41,5 +39,24 @@ namespace Toromi.Client.LifetimeReview
 open Lifetime Lifetime.Certificate
 
 example : observable (heatShear 0) = Real.exp (-(1:ℝ)/2) := heat_actual
+
+end Toromi.Client.LifetimeReview
+
+namespace Toromi.Client.LifetimeReview
+open Lifetime SuccessorProcedure Lifetime.Arithmetic
+
+theorem named_input (a : State) (name : Name a) (ε : ℚ) (he : 0 < ε) :
+    let box := name.enclose ε he
+    box.Holds (observable a) ∧ box.width < ε := name.enclose_spec ε he
+
+theorem minimum_interval (R : ℕ) (ε : ℚ) (he : 0 < ε) :
+    let box := (ballMinimumEvaluator R).get ε he
+    box.Holds (ballMinimum R) ∧ box.width ≤ ε := (ballMinimumEvaluator R).spec ε he
+
+theorem smooth_lifetime_reduction :
+    (∃ (a : State) (t : ℝ), SpatiallySmooth a ∧ PeriodicIVP.flow.limit a = some t) ↔
+    ∃ R : ℕ, 0 < R ∧ ∀ j : ℕ, 0 < j → ∃ (V : Approximation.Table) (h : ℚ), 0 < h ∧
+      (h:ℝ) < 1+26*(R:ℝ)^2 ∧ PeriodicStability.sizeAt 5 (V.read 0) ≤ R ∧
+      V.upper h < (1/2:ℝ)^j := smooth_breakdown_iff_small_trials
 
 end Toromi.Client.LifetimeReview
