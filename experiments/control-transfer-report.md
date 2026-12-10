@@ -75,6 +75,16 @@ ulimit -Sn 16384
 LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```
 
+## Public kernel replay
+
+The documented command passed on **4aef6612f65216f963214f853477b2830890386d** using the populated dependency cache. The version check ran at 19:45:12 UTC on 10 December 2026 and the final PASS was recorded at 21:31:59 UTC. Following a server restart during the library replay, the original checker continued in the same process and wrote the final PASS line and marker to its original report directory. The intervening narrative revision **e07149c15d4c60a540ff52086baee424341e9e04** changes four Markdown documents. [Checked source](https://github.com/Protonk/toromi/tree/4aef6612f65216f963214f853477b2830890386d) · [Narrative revision](https://github.com/Protonk/toromi/tree/e07149c15d4c60a540ff52086baee424341e9e04)
+
+Lean 4.33.1 audited **4,704 declarations in 187 project and client modules** and replayed the exported library and six review clients. The two quantitative all-time theorems depend on `propext`, `Classical.choice` and `Quot.sound`. Rocq 9.3.0 with Stdlib 9.2.0 and OCaml 5.5.2 replayed its exports and clients, and all **163** requested Rocq assumption reports were closed. Both provers rejected all **19** corrupted certificates. The external signed-rational submission and JSON array checks also passed. Four further Lean examples check the wrong lattice, low-low leakage, odd vertical modes at receipt, and failure of the receiving threshold.
+
+The archive contains all 147 report files produced by the command, its complete console log, the separately reproduced transcript of the two supplied programs, the checked source and invocation, and a SHA-256 manifest. Archive SHA-256 is `5b2aabae2640aeb249941ea466293e6afdf47ecd4fe9ff8b9584dc3143688295`. The two independent typesettings of the eleven-page paper produced identical PDF bytes, SHA-256 `def3ec9bedfa58f9f216504dae2b2370df84657d4b92fcc911b42da6c85c9895`. [Download complete replay evidence](control-transfer-replay.zip)
+
+## Decision
+
 The public ledger records A through D. The eleven-page signed-observable paper keeps its original scope and its two worked examples. Lean now covers each argument the previous version assigned to the text alone, including normalized stress and pressure pairing, the one-call schedule and both witnesses under the stated shifted cubic. The mathematical conclusions stand. Rocq checks the submitted cubic arrays and its constructive-real conditional margin. [Revised paper and theorem map](../paper/signed-fourier-observable.rst) · [Claims](../CLAIMS.md)
 
 Retire scale two to four with this energy, empty shell, threshold and duration. A future trial should first pass a full-shell energy and heat bound, then price the inherited, direct and complementary parts before attempting a restart. The global controls remain available for testing signed observables. Whether a different design returns a sufficiently large and reusable shell on one trajectory remains open. [Next decision](../PLAN.md) · [Open questions](../OPEN-QUESTIONS.md)
