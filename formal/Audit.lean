@@ -6,6 +6,7 @@ import Toromi.Client.SuccessorReview
 import Toromi.Client.CubicReview
 import Toromi.Client.ControlRefusals
 import Toromi.Client.LifetimeReview
+import Toromi.Client.LifetimeOblique
 import Lean.Util.CollectAxioms
 
 #print axioms Toromi.ObservableRows.rows
@@ -610,6 +611,7 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.GlobalControl.doubled_shear_decay
 #print axioms Toromi.GlobalControl.fresh_relative_control
 
+#print axioms LifetimeClient.observable_exact
 #print axioms Toromi.Lifetime.observable_pos_iff_global
 #print axioms Toromi.Lifetime.observable_restart
 #print axioms Toromi.Lifetime.observable_lipschitz

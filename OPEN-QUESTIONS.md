@@ -1,5 +1,10 @@
 # Open questions
 
+## Can the lifetime minimum vanish?
+
+The minimum of G on each closed H⁵ ball is attained. Is it positive for every radius, or can one fixed ball support finite polynomial trials with discounted upper cost tending to zero? The three-shear positive certificate supplies one open subset of global data. A single broad enclosure or a finite list of small upper bounds leaves the quantified question open. [Minimum criterion](formal/Toromi/LifetimeMinimum.lean) · [Trial definition and equivalence](formal/Toromi/LifetimeReduction.lean)
+
+
 ## Can the output fund a change of scale?
 
 The complete third rate on the original shear is positive for $0<t\le T=\tau+\tau^3$ and vanishes at $t=0$. The cubic reference accounts for the competing pair at $(2,1,2)$ as well as the produced pair at $(1,2,2)$. A separate paper estimate bounds the actual complement after the produced pair is omitted. The older counterexamples still admit opposed full rates for the information they receive. [Complete calculation and complement estimate](notes/cubic-observable.md) · [Older record witnesses](notes/signed-observable.md)

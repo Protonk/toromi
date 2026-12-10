@@ -50,3 +50,5 @@ import Toromi.LifetimeMinimum
 import Toromi.LifetimeComparisonCompleteness
 import Toromi.LifetimeScalingFlow
 import Toromi.LifetimeNetBounds
+import Toromi.LifetimeNetScale
+import Toromi.LifetimeReduction

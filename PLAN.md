@@ -2,6 +2,12 @@
 
 The construction target is one unforced periodic solution. At each proposed concentrating stage, identify what supplies the successor's phase, polarization, location, amplitude and physical time. An obstruction is a reason to revise the construction.
 
+## Lifetime observable and reusable library
+
+The lead paper treats the attained-time weight, its zero set, and the bound obtained from a finite approximate flow. Preserve the equation, the complete residual, and the distinction between a proven positive lower endpoint and an interval reaching zero. Publish the paper beside the importable Lean library, its standalone Lake client, and the precise finite scope of Rocq. [Manuscript](paper/lifetime-observable.rst) · [Build with Toromi](LIBRARY.md)
+
+The common research target is the minimum of the observable on closed H⁵ balls. A uniform positive lower bound on each fixed ball would exclude finite maximal lifetimes. A fixed ball with arbitrarily small certified upper bounds would supply one datum with a finite maximal lifetime. Respect the quantifier over *all* requested accuracies when reporting numerical trials. [Checked minimum](formal/Toromi/LifetimeMinimum.lean) · [Finite trials](formal/Toromi/LifetimeReduction.lean)
+
 ## Public paper on the doubled shear
 
 The working paper follows the same doubled-shear trajectory from $(2,2,2)$ to $(3,2,2)$ in one manuscript. Assume a reader familiar with Fourier series and the equation. Supply the definitions, normalization and estimates used in this episode directly in the paper, so it can be read independently of Landfall. Keep the connection from the finite calculation to the physical solution in the main argument. [Two signed Fourier observables in periodic Navier–Stokes (PDF)](paper/signed-fourier-observable.pdf)

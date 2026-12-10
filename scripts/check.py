@@ -169,6 +169,7 @@ def main():
                   *LIFETIME_CLIENT.glob("*")]:
             if p.suffix in {".lean", ".v"}:
                 shutil.copy2(p, clients)
+        shutil.copy2(LIFETIME_CLIENT / "lean/ObliqueShear.lean", clients / "LifetimeOblique.lean")
         for p in (ROOT / "rocq/Toromi").glob("*.v"):
             shutil.copy2(p, lib)
         en = dict(os.environ, LEAN_PATH=str(stage) + os.pathsep + os.environ["LEAN_PATH"])
@@ -224,6 +225,7 @@ def main():
         for unit in ("CubicAccept", "CubicReview"):
             lean(unit)
             rocq(unit)
+        lean("LifetimeOblique")
         lean("LifetimeReview")
         rocq("LifetimeReview")
         lean("ControlRefusals", dest=report / "control-refusals.txt")
@@ -232,7 +234,7 @@ def main():
         audited = set(re.findall(r"^assumption audit (\S+) ", assumptions, re.M))
         required = {".".join(p.relative_to(FORMAL).with_suffix("").parts)
                     for p in (FORMAL / "Toromi").rglob("*.lean")}
-        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview", "SuccessorData", "SuccessorReview", "CubicLiterals", "CubicBudget", "CubicAccept", "CubicReview", "LifetimeReview", "ControlRefusals"))
+        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview", "SuccessorData", "SuccessorReview", "CubicLiterals", "CubicBudget", "CubicAccept", "CubicReview", "LifetimeReview", "LifetimeOblique", "ControlRefusals"))
         if not required <= audited:
             raise RuntimeError(f"missing Lean assumption audits for {required - audited}")
         shutil.copy2(ROOT / "rocq/Audit.v", stage)
@@ -242,7 +244,7 @@ def main():
             raise RuntimeError("Rocq assumption count mismatch")
         print("Replaying Toromi exports with leanchecker and rocq check.", flush=True)
         run(["leanchecker", "-v", "Toromi"], cwd=FORMAL, env=en, report=report / "lean-replay.txt")
-        for unit in ("Review", "ShearReview", "ContinueReview", "SuccessorReview", "CubicReview", "LifetimeReview", "ControlRefusals"):
+        for unit in ("Review", "ShearReview", "ContinueReview", "SuccessorReview", "CubicReview", "LifetimeReview", "LifetimeOblique", "ControlRefusals"):
             run(["leanchecker", "-v", "Toromi.Client." + unit], cwd=FORMAL, env=en,
                 report=report / f"{unit}-lean-replay.txt")
         context = run(["rocq", "check", "-silent", "-o", *proj, *["Toromi."+Path(p).stem for p in units],
@@ -264,7 +266,7 @@ def main():
                 report=report / f"{experiment}-arithmetic.txt")
         run([sys.executable, ROOT / "experiments/global-control/independent.py"],
             report=report / "independent-lattice-arithmetic.txt")
-        for script in ("replay", "independent"):
+        for script in ("replay", "independent", "search_review"):
             run([sys.executable, "-B", LIFETIME_CLIENT / f"{script}.py"],
                 report=report / f"lifetime-{script}.txt")
         for fixture in json.loads((EPISODE / "corruptions.json").read_text()):
