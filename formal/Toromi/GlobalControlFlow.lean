@@ -47,7 +47,7 @@ private theorem poincare12 (v : State) : sizeAt 1 v.val^2 ≤ sizeAt 2 v.val^2 :
   exact pow_le_pow_left₀ (mul_nonneg (pow_nonneg (norm_nonneg _) _) (norm_nonneg _))
     (mul_le_mul_of_nonneg_right power (norm_nonneg _)) 2
 
-/-- The precise remaining differential premise for the strain argument,
+/-- The differential estimate used in the strain comparison,
 on the actual velocity at attained times of its own maximal lifespan. -/
 def StrainEstimate : Prop :=
   ∀ s, 0≤s → before (PeriodicIVP.flow.limit original) s → ∃ d,
@@ -55,9 +55,9 @@ def StrainEstimate : Prop :=
       d ≤ -2*(1-sqrt ((∑' k, inverseFourth k)/27)*sizeAt 1 (DoubledShear.u s).val)*
         sizeAt 2 (DoubledShear.u s).val^2
 
-/-- This conditional original-flow theorem consumes precisely the strain
-differential estimate. The full dissipation, symmetry, Wiener budget,
-continuation, clock, and exponential enstrophy conclusions are discharged. -/
+/-- From the native strain inequality, combine dissipation and symmetry to
+price the Wiener budget, continue the same strong IVP, and bound enstrophy.
+GlobalControlEnstrophy supplies the inequality on the actual trajectory. -/
 theorem original_of_strain (hyp : StrainEstimate) :
     PeriodicIVP.flow.limit original = none ∧
     ∀ t, 0 ≤ t → sizeAt 1 (DoubledShear.u t).val^2 ≤ 3*exp (-t/100) ∧

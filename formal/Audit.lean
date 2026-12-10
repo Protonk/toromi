@@ -602,6 +602,12 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.GlobalControl.enstrophy_stretch
 #print axioms Toromi.GlobalControl.fresh_relative_of_strain
 
+#print axioms Toromi.StrainField.mean_det_zero
+#print axioms Toromi.GlobalControl.half_period_stretch
+#print axioms Toromi.GlobalControl.original_strain
+#print axioms Toromi.GlobalControl.doubled_shear_decay
+#print axioms Toromi.GlobalControl.fresh_relative_control
+
 open Lean in
 run_cmd
   let env ← getEnv

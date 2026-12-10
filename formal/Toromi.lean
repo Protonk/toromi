@@ -40,3 +40,4 @@ import Toromi.GlobalControlMatrix
 import Toromi.GlobalControlStrainHolder
 import Toromi.GlobalControlStretch
 import Toromi.StrainGeometry
+import Toromi.GlobalControlEnstrophy
