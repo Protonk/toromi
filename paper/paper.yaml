@@ -1,0 +1,91 @@
+pageSetup:
+  size: A4
+  margin-left: 2.05cm
+  margin-right: 2.05cm
+  margin-top: 1.85cm
+  margin-bottom: 1.65cm
+  spacing-footer: 4mm
+embeddedFonts:
+  - [DejaVuSerif.ttf, DejaVuSerif-Bold.ttf, DejaVuSerif-Italic.ttf, DejaVuSerif-BoldItalic.ttf]
+  - [DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSans-Oblique.ttf, DejaVuSans-BoldOblique.ttf]
+fontsAlias:
+  fontSerif: DejaVuSerif
+  fontSans: DejaVuSans
+  fontSansBold: DejaVuSans-Bold
+  fontSansItalic: DejaVuSans-Oblique
+linkColor: "#224c68"
+styles:
+  base:
+    fontName: DejaVuSerif
+    fontSize: 10.5
+    leading: 15.4
+    textColor: "#192f40"
+  normal:
+    fontName: DejaVuSerif
+  bodytext:
+    alignment: TA_LEFT
+    hyphenation: false
+    spaceBefore: 5.2
+    spaceAfter: 4
+  title:
+    fontName: DejaVuSerif
+    alignment: TA_LEFT
+    fontSize: 23
+    leading: 29
+    spaceAfter: 6
+  heading1:
+    fontName: DejaVuSerif
+    fontSize: 18
+    leading: 23
+    spaceBefore: 12
+    spaceAfter: 6
+  heading2:
+    fontName: DejaVuSans-Bold
+    fontSize: 12
+    leading: 16
+    spaceBefore: 11
+    spaceAfter: 4
+  byline:
+    parent: bodytext
+    fontName: DejaVuSans
+    textColor: "#416b77"
+    fontSize: 9
+    spaceAfter: 10
+  math:
+    parent: bodytext
+    alignment: TA_CENTER
+    fontSize: 12
+    spaceBefore: 5
+    spaceAfter: 5
+  math-block:
+    parent: math
+  footer:
+    fontName: DejaVuSans
+    fontSize: 8
+    leading: 10
+    textColor: "#416b77"
+  table-body:
+    parent: bodytext
+    fontSize: 9.8
+    leading: 13
+    spaceBefore: 1
+    spaceAfter: 1
+  table-heading:
+    fontName: DejaVuSans-Bold
+    fontSize: 9
+    leading: 12
+  literal:
+    fontSize: 9
+    leading: 12
+
+  table:
+    commands:
+      - [VALIGN, [0, 0], [-1, -1], TOP]
+      - [BACKGROUND, [0, 0], [-1, 0], "#e3edef"]
+      - [LINEBELOW, [0, 0], [-1, 0], 0.7, "#627d85"]
+      - [LINEBELOW, [0, 1], [-1, -1], 0.35, "#b3c3c7"]
+      - [TOPPADDING, [0, 0], [-1, -1], 3]
+      - [BOTTOMPADDING, [0, 0], [-1, -1], 3]
+  code:
+    backColor: "#f3f6f6"
+    borderWidth: 0

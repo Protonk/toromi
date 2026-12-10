@@ -4,7 +4,7 @@ The construction target is one unforced periodic solution. At each proposed conc
 
 ## Public paper on the doubled shear
 
-Plan one self-contained paper in one PDF, provisionally titled *A signed Fourier observable for periodic Navier–Stokes*. Its subject is the doubled-shear episode at $(2,2,2)$. Assume a reader familiar with Fourier series and the equation. Supply the definitions, normalization and estimates used in this episode directly in the paper, so it can be read independently of Landfall. Keep the connection from the finite calculation to the physical solution in the main argument.
+The first draft is one self-contained paper on the doubled-shear episode at $(2,2,2)$. Assume a reader familiar with Fourier series and the equation. Supply the definitions, normalization and estimates used in this episode directly in the paper, so it can be read independently of Landfall. Keep the connection from the finite calculation to the physical solution in the main argument. [A signed Fourier observable for periodic Navier–Stokes (PDF)](paper/signed-fourier-observable.pdf)
 
 1. **Start with the claim.** Give the datum $u(0)=(\cos 2z,\cos x,\cos y)$, the unit real cosine test and its normalized Fourier reading $P$. State $P(u(t))\ge t^4/256$ through the explicit horizon and show that the cubic reference has $P(V(t))=0$.
 2. **Account for the sign.** Give the cubic recurrence, the complete signed work with leading coefficient $43/216$, and the full residual estimate. Identify the strong IVP and its lifespan. Put $\|u-V\|_2\le391t^4$, the $5083t^4$ work-discrepancy bound and $P'+12P=S(u)$ together. Integrate in physical time from the known initial reading.
