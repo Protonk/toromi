@@ -99,6 +99,17 @@ private theorem work_pair (a b e : Coeffs) (E B : Hilbert) (ea : admissible e)
   simp_rw [slice]
   exact abs.tsum_prod.symm.trans (indices.tsum_eq _)
 
+/-- Kinetic work of the entire pressure-projected self-advection vanishes. -/
+theorem self_advection {a : Coeffs} (legal : admissible a) (reg : regular 5 a)
+    {E B : Hilbert} (hm : ∀ k, E k = weighted 3 a k) (bm : ∀ k, B k = weighted 3 (bilinear a a) k) :
+    (inner ℂ (unweight E) (unweight B)).re = 0 := by
+  have a0 := lower_order legal.1 (by decide : 0 ≤ 5) reg
+  have a1 := lower_order legal.1 (by decide : 1 ≤ 5) reg
+  have a3 := lower_order legal.1 (by decide : 3 ≤ 5) reg
+  have a4 := lower_order legal.1 (by decide : 4 ≤ 5) reg
+  exact (work_pair a a a E B legal hm bm (convolution_converges a0 a1)
+    (entry_summable a a a legal.1 legal.1 legal.1 a3 a4 a0)).trans (transport_zero a a legal)
+
 /-- For each transported frequency q, translation of the advector index p preserves
 the entire squared error. The gradient majorant has exactly one factor |q|. -/
 theorem gradient_work (e v : Coeffs) (E : Hilbert) (mode : ∀ k, E k = e k)

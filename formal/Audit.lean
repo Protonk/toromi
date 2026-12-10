@@ -548,6 +548,24 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.NextWitness.Shifted.window_readings
 #print axioms Toromi.CubicHandoff.one_call
 
+#print axioms Toromi.HalfPeriod.original
+#print axioms Toromi.HalfPeriod.propagates
+#print axioms Toromi.FlowEnergy.balance
+#print axioms Toromi.FlowEnergy.original_dissipation
+#print axioms Toromi.GlobalControl.lattice_sum
+#print axioms Toromi.GlobalControl.shifted_sum
+#print axioms Toromi.GlobalControl.trace_cube_sq
+#print axioms Toromi.GlobalControl.betchov_polynomial
+#print axioms Toromi.GlobalControl.enstrophy_decay
+#print axioms Toromi.GlobalControl.receipt
+#print axioms Toromi.GlobalControl.witness_receipt
+#print axioms Toromi.CollectiveShell.source_bound
+#print axioms Toromi.CollectiveShell.direct_on_flow
+#print axioms Toromi.CollectiveShell.account
+#print axioms Toromi.CollectiveTrial.receiving_rows
+#print axioms Toromi.CollectiveTrial.motion
+#print axioms Toromi.CollectiveTrial.threshold_refused
+
 open Lean in
 run_cmd
   let env ← getEnv

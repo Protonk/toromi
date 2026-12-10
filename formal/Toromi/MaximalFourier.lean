@@ -151,6 +151,21 @@ def ivp (R : UniformLocal) : SameSolution.MaximalIVP where
       exact (not_lt_of_ge (upper (mem_image_of_mem _ ⟨hs.1,early.le⟩))) ((le_max_right C L).trans_lt high)
     exact ⟨s,⟨after,hs.2⟩,by rw [(value_at R (each s hs)).2]; exact (le_max_left C L).trans_lt high⟩
 
+/-- A symmetry of the strong equation which fixes the initial field fixes every
+attained state. The comparison takes place on a common open existence interval. -/
+theorem invariant (R : UniformLocal) (v : State) (F : Hilbert → Hilbert)
+    (preserves : ∀ U t, law U t → law (fun r => F (U r)) t)
+    (fixed : F (hilbert3 v) = hilbert3 v) {t : ℝ} (time : 0 ≤ t)
+    (live : before ((ivp R).limit v) t) :
+    F (hilbert3 ((ivp R).value v t)) = hilbert3 ((ivp R).value v t) := by
+  obtain ⟨b,hb,ht⟩ := (domain R v t).mp live
+  have old (r : ℝ) (hr : r ∈ Ico 0 b) : law (history R v) r :=
+    law_at R hr.1 ⟨b,hb,hr.2⟩
+  have eq := unique 0 b (fun r => F (history R v r)) (history R v)
+    (fun r hr => preserves _ r (old r hr)) old (by simpa only [at_zero] using fixed) ⟨time,ht⟩
+  change F (hilbert3 (value R v t)) = hilbert3 (value R v t)
+  simpa only [(value_at R (old t ⟨time,ht⟩)).2] using eq
+
 private theorem shifted {U : ℝ → Hilbert} {a t : ℝ} (h : law U (a+t)) :
     law (fun s => U (a+s)) t := by
   have cont : Continuous (fun s : ℝ => a+s) := continuous_const.add continuous_id

@@ -103,7 +103,7 @@ def pack (s : ℕ) (a : Coeffs) (h : regular s a) : Hilbert :=
 
 def laplacian (a : Coeffs) (k : Lattice) := (-(length k)^2 : ℝ) • a k
 
-private theorem laplacian_regular {a : Coeffs} (ha : regular 5 a) : regular 3 (laplacian a) := by
+theorem laplacian_regular {a : Coeffs} (ha : regular 5 a) : regular 3 (laplacian a) := by
   apply ha.congr
   intro k
   have hlen : 0 ≤ length k := norm_nonneg _
