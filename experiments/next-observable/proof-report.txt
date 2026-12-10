@@ -1,0 +1,64 @@
+Two signed Fourier observables — public replay
+
+Checked proof and client revision   613741e288c527b7acb3c457b523e92fad15e19a
+Manuscript revision                 f66c94fc4c0f230a81385132531a435086dfbb17
+SHA-256 of the eleven-page PDF       a41b7f2e813d499a7743e972fd820e6ddc4069967bb59510ce4dea0e7c0ff15f
+
+Run from the repository root
+
+    ulimit -Sn 16384
+    LEAN_NUM_THREADS=2 ./scripts/check.sh
+
+The public command passed, using the populated package and library cache.
+It built the project, audited 3770 Lean declarations in 138 project and client
+modules, and printed 163 Rocq reports closed under the global context.
+The gate replayed the Lean library and five reviewer clients with leanchecker
+and replayed the Rocq library and clients with rocq check. It rejected all
+19 listed certificate corruptions and exercised the external signed-rational
+submission and JSON array regression.
+
+Lean follows the two new witnesses over their own elapsed intervals. It
+checks the original-history sine bound and the incoming conditions needed
+for the heat-relative and absolute restart statements. The Rocq coverage
+at the prior frequency is the finite cubic certificate and conditional
+constructive-real margin. The paper gives the shifted-cubic proof of
+witness persistence. Lean uses an affine path through the same initial data.
+
+Selected assumption reports
+
+'Toromi.NextWitness.no_sign_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.CubicReview.next_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NextWitness.window_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NextWitness.window_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NextReceiver.Old.energy_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NextReceiver.advance_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NextHandoff.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NextHandoff.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toromi.NextHandoff.restart_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Native weak-stress and projected-convolution calculation
+
+reference sine rate, degrees 4, 5, 6: 73/3456 -191/3456 469/6912
+original signed residual: 1151/4032 -283/672 -1043803/5189184 1174406263/1805836032 leading rate: 4475/48384
+flipped signed residual: -2875/12096 1961/6048 2101259/3459456 -1165917743/601945344 leading rate: -1853/48384
+fresh sign 1 complete rate / tau^4 21567235197289213/121597189939003392
+fresh sign -1 complete rate / tau^4 -8831134581604811/121597189939003392
+both signed rate margins hold throughout the fresh window; Y gains s*tau^4/32
+
+Toolchains and dependency revisions
+
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+The Rocq Prover, version 9.3.0
+compiled with OCaml 5.5.2
+Stdlib 9.2.0 (Homebrew stable resource)
+{
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+  "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+  "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+  "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+  "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+  "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+  "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+  "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+}
