@@ -1,6 +1,6 @@
 # A fixed pair and a receiving shell
 
-A selected low-frequency pair can determine a velocity sign while supplying little of a higher shell's amplitude. The first result bounds its direct contribution on any existing strong unforced path. The second tests a new three-dimensional pair of data on a fixed interval. Both produce a signed velocity and both miss the proposed amplitude.
+Two fields retain the same low-frequency pair and develop opposite signed velocities at a higher key. Reversing one of the other input pairs selects the sign in this trial. We bound the fixed pair’s direct contribution on any attained strong interval, then account for the complete receiving shell on the two new trajectories. Both miss the amplitude fixed before the calculation.
 
 All norms use the probability measure on the original $2\pi$-periodic torus. Write $E_b=\|u(b)\|_2^2$, twice the kinetic energy. Viscosity is one.
 
