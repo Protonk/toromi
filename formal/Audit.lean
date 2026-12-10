@@ -592,6 +592,16 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.GlobalControl.both_witnesses_global
 #print axioms Toromi.GlobalControl.perturbation_prefix
 
+#print axioms Toromi.PeriodMean.triple_sum
+#print axioms Toromi.StrainField.row_norm_sq
+#print axioms Toromi.StrainField.row_l2
+#print axioms Toromi.StrainField.row_h1
+#print axioms Toromi.GlobalControl.matrix_l2
+#print axioms Toromi.GlobalControl.matrix_l4
+#print axioms Toromi.GlobalControl.mean_stretch
+#print axioms Toromi.GlobalControl.enstrophy_stretch
+#print axioms Toromi.GlobalControl.fresh_relative_of_strain
+
 open Lean in
 run_cmd
   let env ← getEnv

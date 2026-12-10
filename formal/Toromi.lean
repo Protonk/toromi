@@ -35,3 +35,8 @@ import Toromi.GlobalControlSymbol
 import Toromi.GlobalControlContinuity
 import Toromi.GlobalControlGlobal
 import Toromi.GlobalControlPerturbation
+import Toromi.GlobalControlRelative
+import Toromi.GlobalControlMatrix
+import Toromi.GlobalControlStrainHolder
+import Toromi.GlobalControlStretch
+import Toromi.StrainGeometry
