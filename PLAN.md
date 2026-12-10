@@ -2,6 +2,17 @@
 
 The construction target is one unforced periodic solution. At each proposed concentrating stage, identify what supplies the successor's phase, polarization, location, amplitude and physical time. An obstruction is a reason to revise the construction.
 
+## Public paper on the doubled shear
+
+Plan one self-contained paper in one PDF, provisionally titled *A signed Fourier observable for periodic Navier–Stokes*. Its subject is the doubled-shear episode at $(2,2,2)$. Assume a reader familiar with Fourier series and the equation. Supply the definitions, normalization and estimates used in this episode directly in the paper, so it can be read independently of Landfall. Keep the connection from the finite calculation to the physical solution in the main argument.
+
+1. **Start with the claim.** Give the datum $u(0)=(\cos 2z,\cos x,\cos y)$, the unit real cosine test and its normalized Fourier reading $P$. State $P(u(t))\ge t^4/256$ through the explicit horizon and show that the cubic reference has $P(V(t))=0$.
+2. **Account for the sign.** Give the cubic recurrence, the complete signed work with leading coefficient $43/216$, and the full residual estimate. Identify the strong IVP and its lifespan. Put $\|u-V\|_2\le391t^4$, the $5083t^4$ work-discrepancy bound and $P'+12P=S(u)$ together. Integrate in physical time from the known initial reading.
+3. **Work two short examples where the questions arise.** After the sign proof, let $w_\lambda=V(b)+\lambda\psi$ for the unit test $\psi$. Compute its distance and reading to exhibit every sign admitted by a single snapshot. At the handoff, take $v=V(\tau)-(\tau^4/32)\psi$. Show that mass, closeness and the upper velocity bound hold. Use the independent mass and error estimates on its own unforced trajectory. Compare the negative incoming heat term with the integrated positive work over $s=\tau^3$ to show why the lower signed input matters even at the outgoing endpoint.
+4. **State exactly what returns.** Define the record once and give the uniform implication for every compatible full field. Print the three clocks, durations and growing mass ceilings. Explain the restart identity from uniqueness and the absolute time used to evaluate $V$. Compare the three receipts with one long call from $(\tau/2,16)$, which reaches $T$ with ceiling 32. Close with the retained $(1,0,0)$ coefficient, the resulting obstruction to a whole-profile replacement and the open question about carrying a background.
+
+Use a technical appendix for the sixteen ordered products, residual supports and ceilings, detailed estimates, a Lean/Rocq/paper coverage table, the pinned source revision and the reproduction command. Keep the full-state trajectory $u(t)$, the computed reference $V(t)$, and each fresh initial field $v$ distinguishable at every comparison. [Analytical argument](notes/cubic-observable.md) · [Certificate and reproduction](experiments/cubic-continuation/README.md) · [Proof coverage](CLAIMS.md#full-third-work-and-fixed-scale-continuation)
+
 ## After the three-shear interval
 
 The rank-three input has now produced a signed off-axis coefficient over a specified interval. Pressure exactly cancels the corresponding reading in the cyclically symmetric control. At the endpoint the three-axial-shear input template is already incompatible with the actual field. [Interval result](notes/a-mode-pressure-will-not-let-through.md) · [Endpoint record and intervention ledger](experiments/three-shear/README.md)
