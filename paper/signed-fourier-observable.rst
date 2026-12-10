@@ -582,13 +582,13 @@ Appendix C. Proof coverage and reproduction
    * - Lean and Rocq
      - Both CubicReview clients check submitted jets, residuals, ordered cells, rate polynomial and cubic partition against rational convolution.
    * - Lean at n
-     - CubicFlow.original and CubicHandoff.realizes give Theorem 1. CubicHandoff.advance and three_receipts give Theorem 2 and the example schedule. CubicScale.scale_separation gives the profile gap.
+     - CubicFlow.original and CubicHandoff.realizes give Theorem 1. CubicHandoff.advance, three_receipts and one_call give Theorem 2, its example schedule and the ceiling 32 for a single call. CubicScale.scale_separation gives the profile gap.
    * - Rocq at n
      - For 0 ≤ t ≤ T and constructive-real X, Receiver.cubic_rate_real derives t³/32 ≤ X from 3t³/16 − 5083t⁴ ≤ X. The client calls it at T.
    * - Lean at m
-     - NextWitness.window_rates and window_readings use an affine comparison through each fresh datum. NextHandoff.original and advance check both original signs and the conditional restart conclusions.
-   * - On paper
-     - The physical integrations by parts, the shifted-cubic witness estimate and the one-call ceiling comparison appear here. The native reproducer independently contracts the weak stress.
+     - NextWitness.Shifted.window_rates and window_readings prove Theorem 3 with the shifted cubic. NextHandoff.original and advance give the two original signs and the restart conclusions.
+   * - Spatial identities in Lean
+     - CubicSpatial.cosine_stress, sine_stress and pressure_pairing give the normalized work integrals. NextWitness.Shifted.spatial_motion and physical_gradient give the spatial error and gradient bounds.
 
 Analytical reference
 --------------------
@@ -605,8 +605,8 @@ Source and data
 ---------------
 
 `Toromi source repository <https://github.com/Protonk/toromi>`_. The first observable and its clients are pinned at
-``899e0c79ef70c1fc2640e14fdfe3836d2ab813ee``. The extension proof revision is
-``613741e288c527b7acb3c457b523e92fad15e19a``.
+``899e0c79ef70c1fc2640e14fdfe3836d2ab813ee``. The Lean sources for both observables and the spatial identities are pinned at
+``e995d153371f52972567ecca00d1e2d5b5e57ba3``.
 The SHA-256 of the cubic JSON certificate is
 ``919fe13744810457113462a20828ad187a5c88a9040e71eefd30b3a9af4057cd``.
 Run from the repository root with Python 3, Lean 4.33.1, Rocq core 9.3.0,
