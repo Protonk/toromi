@@ -17,7 +17,7 @@ Use a technical appendix for the sixteen ordered products, residual supports and
 
 The rank-three input has now produced a signed off-axis coefficient over a specified interval. Pressure exactly cancels the corresponding reading in the cyclically symmetric control. At the endpoint the three-axial-shear input template is already incompatible with the actual field. [Interval result](notes/a-mode-pressure-will-not-let-through.md) · [Endpoint record and intervention ledger](experiments/three-shear/README.md)
 
-The mixed mode now participates in the signed nonlinear production at $(1,2,2)$ during $0<s\le\tau^3$ after the handoff. Its background, including unobserved modes, is paid for by the joint enclosure. The next construction question is whether the gain relative to inherited heat satisfies a specified third input condition. An absolute sign at the new key would require a sharper comparison with its incoming coefficient. [Second interaction](notes/produced-mode-successor.md) · [Open questions](OPEN-QUESTIONS.md)
+The mixed mode now participates in the signed nonlinear production at $(1,2,2)$ during $0<s\le\tau^3$ after the handoff. Its background, including unobserved modes, is paid for by the joint enclosure. The opening history supplies the incoming signed value. The cubic reference bounds the complete rate at $(2,2,2)$ and supports three fixed-scale steps. The next question is how to carry the retained background into a change of scale. [Second interaction](notes/produced-mode-successor.md) · [Open questions](OPEN-QUESTIONS.md)
 
 ## What counts as continuation
 

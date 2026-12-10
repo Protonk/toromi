@@ -1,6 +1,6 @@
 # Claims and evidence
 
-The quantifiers and inputs in the two columns below are part of each claim. `formal/Audit.lean` and `rocq/Audit.v` print the exact types and assumption reports. Each declaration below is relative to the namespace or logical root `Toromi`. The last table records the steps still on paper or open. [Lean audit](formal/Audit.lean) · [Rocq audit](rocq/Audit.v)
+The quantifiers and inputs in the two columns below are part of each claim. `formal/Audit.lean` and `rocq/Audit.v` print selected types and assumption reports. Each declaration below is relative to the namespace or logical root `Toromi`. The evidence columns identify the steps still on paper or open. [Lean audit](formal/Audit.lean) · [Rocq audit](rocq/Audit.v)
 
 ## Finite records and fields
 

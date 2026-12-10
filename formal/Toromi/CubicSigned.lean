@@ -14,7 +14,7 @@ theorem row_read (p : Poly) : quadrature direction (coefficients p n) =
   rw [direction_read]
   simp [coefficients,n,CubicData.key,CubicData.read,wave,Interpretation.component,Interpretation.embed]
 
-/-- Signed work uses all ordered rows, including both corrections above cubic order. -/
+/-- The signed nonlinear forcing of the cosine reading includes all ordered rows through degree six. -/
 theorem reference_rate (t : ℝ) : rateAt (ref t) =
     43/216*t^3 - 17/108*t^4 - 2995/3456*t^5 + 7/4*t^6 := by
   have price (i : ℕ) (hi : i < 7) : quadrature direction (level i n) = (CubicData.expectedDegree i : ℝ) :=

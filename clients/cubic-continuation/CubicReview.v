@@ -35,3 +35,30 @@ Theorem bounds : residual_ceilings = [ofZ 781;ofZ 631;ofZ 1064;ofZ 1306] /\
      rate_upper;velocity_lower;velocity_upper] =
     [ProducedMode.tau;horizon;q 5 4;ofZ 5;ofZ 782;ofZ 391;ofZ 5083;q 1 32;q 3 8;q 1 256;q 3 32].
 Proof. repeat split; apply (decision_true (list_eq_dec Qc_eq_dec _ _)); vm_compute; reflexivity. Qed.
+
+(* The named polynomial itself assembles the four submitted rows with their
+signed time powers, for every rational clock. *)
+Theorem reference_assembly (t : Qc) :
+  CubicData.reference t =
+  merge jet0 (merge (scale t jet1) (merge (scale (t*t) jet2) (scale (t*t*t) jet3))).
+Proof.
+  destruct jets as [j0 [j1 [j2 j3]]].
+  rewrite <-j0, <-j1, <-j2, <-j3. unfold CubicData.reference.
+  lazymatch goal with |- ?left = ?right => constr_eq left right end. reflexivity.
+Qed.
+
+From Stdlib Require Import ConstructiveCauchyReals ConstructiveCauchyRealsMult.
+From Toromi Require Import Receiver.
+Open Scope CReal_scope.
+
+(* T = (2^30+1)/2^45. Call the public lemma at T with an arbitrary reading. *)
+Theorem cubic_rate_at_finish (actual : CReal) :
+  let t := inject_Q (1073741825#35184372088832) in
+  inject_Q (3#16)*(t*t*t) - inject_Q 5083*(t*t*t*t) <= actual ->
+  inject_Q (1#32)*(t*t*t) <= actual.
+Proof.
+  cbv zeta. intro reading. apply cubic_rate_real.
+  - apply inject_Q_le. discriminate.
+  - apply inject_Q_le. discriminate.
+  - exact reading.
+Qed.

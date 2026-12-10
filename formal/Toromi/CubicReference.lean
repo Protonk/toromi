@@ -18,6 +18,7 @@ def ref (t : ℝ) : Coeffs := polynomial t (coefficients C0) (coefficients C1) (
 
 def reference (s : ℕ) (t : ℝ) : Hilbert := polynomial t (row s C0) (row s C1) (row s C2) (row s C3)
 
+/-- Time derivative of the reference in the weighted Hilbert coordinates of order s. -/
 def velocity (s : ℕ) (t : ℝ) : Hilbert := row s C1 + (2*t) • row s C2 + (3*t^2) • row s C3
 
 def residual (s : ℕ) (t : ℝ) : Hilbert :=

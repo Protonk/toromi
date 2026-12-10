@@ -205,8 +205,8 @@ def main():
         rocq("SuccessorData")
         lean("SuccessorReview")
         rocq("SuccessorReview")
-        def cubic_inputs(fault=None):
-            argv = [sys.executable, CUBIC_CLIENT / "translate.py", cubic_cert, clients]
+        def cubic_inputs(fault=None, certificate=cubic_cert):
+            argv = [sys.executable, CUBIC_CLIENT / "translate.py", certificate, clients]
             if fault:
                 argv.extend(["--corrupt", fault])
             run(argv)
@@ -303,6 +303,31 @@ def main():
             lean("CubicAccept", positive_goal, report / f"{fixture}-lean.txt")
             rocq("CubicAccept", r"false cubic certificate obligation", report / f"{fixture}-rocq.txt")
             print(f"Both clients rejected {fixture}", flush=True)
+
+        # Separate translator regression. Keep the nineteen standard corruptions above intact.
+        submitted = json.loads((CUBIC / "cubic.json").read_text())
+        external = stage / "summary-regression.json"
+        submitted["ordered_rate"][1] = submitted["rate"][1] = "-1/4194304"
+        external.write_text(json.dumps(submitted))
+        cubic_inputs(certificate=external)
+        for unit in ("CubicExactSummary", "CubicAccept"):
+            lean(unit, dest=report / f"summary-{unit}-lean.txt")
+            rocq(unit, dest=report / f"summary-{unit}-rocq.txt")
+        run(["leanchecker", "-v", "Toromi.Client.CubicExactSummary"], cwd=FORMAL, env=en,
+            report=report / "summary-exact-lean-replay.txt")
+        check_context(run(["rocq", "check", "-silent", "-o", *proj, "Toromi.Client.CubicExactSummary"],
+                          cwd=stage, report=report / "summary-exact-rocq-replay.txt"))
+        lean("CubicReview", r"error: Tactic `decide` [^\n]*proposition\s+∀ [^\n]*= ordered_rate\[",
+             report / "summary-full-review-lean.txt")
+        rocq("CubicReview", r"Unable to unify\s+[^\n]*-1 # 4194304[^\n]*\s+with [^\n]*this := 0;",
+             report / "summary-full-review-rocq.txt")
+        # Iterating this JSON object's keys used to reproduce the genuine list verbatim.
+        submitted["residual_ceilings"] = dict.fromkeys(submitted["residual_ceilings"])
+        external.write_text(json.dumps(submitted))
+        run([sys.executable, CUBIC_CLIENT / "translate.py", external, clients],
+            reject=r"ValueError: residual_ceilings must be an array of 4 values",
+            report=report / "summary-object.txt")
+        print("Exact external cubic summaries and JSON array validation checked.", flush=True)
     (report / "PASS").write_text("Both provers compiled, audited and replayed all listed targets.\n")
     print(f"PASS   {report}", flush=True)
 

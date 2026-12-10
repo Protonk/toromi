@@ -23,4 +23,4 @@ The Python calculation reads the published shear construction, recomputes all ni
 | Keep $Z\ge d/192$ with the refined packet | The original history supplies this bound. On the same flow it prices all four ordered routes touching $\pm\ell$, including the evolving partner at $(3,4,4)$. Their sum is at least $d/256$ through elapsed $d$. |
 | Change a competing pair in two test data | Both data keep the complete vector at $\ell$ fixed. An exact external calculation changes the $(2,1,2)$ pair and checks the opposite full rates. Each is a separate IVP for the paper comparison. |
 
-The missing input for the original third query is a signed margin for the sum of the other products at the chosen physical time. [Four-route theorem](../../formal/Toromi/ProducedPolarization.lean) · [Open questions](../../OPEN-QUESTIONS.md)
+This calculation left open the signed margin for the other products at the chosen physical time. The [cubic calculation](../cubic-continuation/README.md) subsequently bounded the complete rate on the original flow. [Four-route theorem](../../formal/Toromi/ProducedPolarization.lean) · [Open questions](../../OPEN-QUESTIONS.md)

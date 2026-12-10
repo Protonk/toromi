@@ -281,3 +281,5 @@ Print Assumptions Toromi.Client.CubicReview.six.
 Print Assumptions Toromi.Client.CubicReview.rows.
 Print Assumptions Toromi.Client.CubicReview.rates.
 Print Assumptions Toromi.Client.CubicReview.bounds.
+Print Assumptions Toromi.Client.CubicReview.reference_assembly.
+Print Assumptions Toromi.Client.CubicReview.cubic_rate_at_finish.

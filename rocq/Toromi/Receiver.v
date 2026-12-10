@@ -31,7 +31,7 @@ Proof. intros ht hy. eapply CReal_lt_le_trans; [| exact hy].
   apply CReal_mult_lt_0_compat; [apply inject_Q_lt; reflexivity | now apply CReal_mult_lt_0_compat].
 Qed.
 
-(* Price the error in the complete nonlinear rate at arbitrary real time. *)
+(* Deduce the rate lower bound from the supplied one-sided discrepancy estimate. *)
 Theorem cubic_rate_real (t actual : CReal) :
   0 <= t -> t <= inject_Q (let tau := (1#32768)%Q in (tau+tau*tau*tau)%Q) ->
   inject_Q (3#16)*(t*t*t) - inject_Q 5083*(t*t*t*t) <= actual ->

@@ -498,6 +498,7 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.CubicData.residual_bounds
 #print axioms Toromi.CubicReview.jets
 #print axioms Toromi.CubicReview.six
+#print axioms Toromi.CubicReview.legal_duration
 #print axioms Toromi.CubicReference.residue_equation
 #print axioms Toromi.CubicReference.residue_bound
 #print axioms Toromi.CubicReference.reference_rate

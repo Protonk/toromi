@@ -34,6 +34,36 @@ def routes(left, right):
             yield p, q, reading(advection({p: a}, {q: right[q]}))
 
 
+def check_cubic_routes(jets, rows, ordered):
+    # c=(0,1,-1) is transverse to N. Each ordered scalar contribution is
+    # Im[(q·u)(v_y-v_z)], independently of the projected advection routine.
+    expected = {}
+    for j, right in enumerate(jets):
+        i = 3 - j
+        for q, (_, y, z) in right.items():
+            p = tuple(n - k for n, k in zip(N, q))
+            if p in jets[i]:
+                u = jets[i][p]
+                real_dot = sum(k * a.re for k, a in zip(q, u))
+                imag_dot = sum(k * a.im for k, a in zip(q, u))
+                expected[i, p, j, q] = real_dot * (y.im - z.im) + imag_dot * (y.re - z.re)
+
+    totals = [F(0) for _ in jets]
+    for i, p, j, q, value in rows:
+        key = (i, p, j, q)
+        if key not in expected:
+            raise ValueError(f"unexpected or duplicate cubic route {key}")
+        direct = expected.pop(key)
+        if value != direct:
+            raise ValueError(f"cubic route {key} gives {value}, expected {direct}")
+        totals[i] += value
+    if expected:
+        raise ValueError(f"missing cubic routes: {list(expected)}")
+    for i, total in enumerate(totals):
+        if total != ordered[i][3-i]:
+            raise ValueError(f"cubic route sum for cell ({i},{3-i}) differs from ordered rate")
+
+
 def certificate():
     initial, _ = shear["jets"](2)
     a, j, h = initial
@@ -61,7 +91,8 @@ def certificate():
             assert not all(category)
             group = 0 if category[0] else 1 if category[1] else 2
             by_pair[group] += value
-            cubic_rows.append((i, p, q, value))
+            cubic_rows.append((i, p, 3-i, q, value))
+    check_cubic_routes(jets, cubic_rows, ordered)
     assert by_pair == [F(31, 216), F(1, 18), 0] and sum(by_pair) == polynomial[3]
     assert [len(v) for v in jets] == [6, 18, 38, 74]
     assert all(N not in v for v in jets)
@@ -99,5 +130,5 @@ if __name__ == "__main__":
     print("residual support", list(map(len, data["residual"])))
     print("complete rate", data["rate"], "cubic split", data["cubic_split"])
     if args.routes:
-        for i, p, q, value in terms:
-            print(f"C{i}({p}) with C{3-i}({q}): {value}")
+        for i, p, j, q, value in terms:
+            print(f"C{i}({p}) with C{j}({q}): {value}")

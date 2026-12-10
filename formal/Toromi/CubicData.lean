@@ -3,13 +3,13 @@ import Toromi.ProducedMode
 namespace Toromi.CubicData
 open Sparse
 
-/-- Coefficient of t^j, in physical time, of the reference based at the original datum. -/
 def C0 := ThreeShear.input 2
 def C1 := ThreeShear.first 1 C0
 def C2 := scale (1/2) (ThreeShear.second 1 C0 C1)
 def driver2 := merge (laplacian 1 C2) (merge (B C0 C2) (merge (B C1 C1) (B C2 C0)))
 def C3 := scale (1/3) driver2
 
+/-- The coefficient of t^j in the physical-time cubic, zero for j > 3. -/
 def jet : ℕ → Poly
   | 0 => C0 | 1 => C1 | 2 => C2 | 3 => C3 | _ => []
 

@@ -1,3 +1,4 @@
+import Toromi.CubicStep
 import Toromi.CubicResidualBounds
 import Toromi.Client.CubicAccept
 namespace Toromi.CubicReview
@@ -40,5 +41,12 @@ theorem bounds : residual_ceilings = [781,631,1064,1306] ∧
     [tau,end_time,reference_size,gradient,defect,error,rate_error,rate_lower,rate_upper,
       velocity_lower,velocity_upper] =
     [ProducedMode.tau,horizon,5/4,5,782,391,5083,1/32,3/8,1/256,3/32] := by decide +kernel
+
+/-- The client prices each legal clock from its time and mass, including the
+terminal clock and clocks outside the three worked receipts. -/
+theorem legal_duration (p : CubicStep.Clock) (_ok : CubicStep.legal p) :
+    CubicStep.duration p = min (ProducedMode.tau / 4)
+      (min (ProducedMode.tau + ProducedMode.tau^3 - p.time) (1 / (64 * p.mass^2))) := by
+  rfl
 
 end Toromi.CubicReview

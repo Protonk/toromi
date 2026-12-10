@@ -7,7 +7,7 @@ $$
  t^4/256\le P(u(t))\le 3t^4/32 .
 $$
 
-The heat term in the equation for $P$ is $-12P$. The estimates give $12P\le36tS$, so $P$ is strictly increasing for positive times in this interval. This is a signed velocity component. The energy of its projection onto the unit real test $\psi$ is $P^2/2$.
+The heat term in the equation for $P$ is $-12P$. The estimates give $12P\le36tS$, so $P$ is strictly increasing for positive times in this interval. This is a signed velocity component. The energy of its projection onto the unit real test $\psi$ is $P^2/2$, with $P^2/4$ at each signed key. The nonlinear term in its energy derivative is $PS$.
 
 ## The physical test
 

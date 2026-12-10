@@ -159,8 +159,8 @@ theorem original_reading {t : ℝ} (ht : t ∈ Icc 0 endTime) :
   rw [integral] at lower
   exact lower.trans res
 
-/-- A physical, volume-normalized Fourier coefficient of the same unforced
-periodic field, with its third-order projected forcing certified along that field. -/
+/-- The normalized real cosine reading of the y−z velocity on the original field,
+with its complete projected nonlinear forcing certified along the same flow. -/
 theorem original {t : ℝ} (ht : t ∈ Icc 0 endTime) :
     t^3/32 ≤ rateAt (DoubledShear.u t).val ∧
     t^4/256 ≤ (DoubledShear.coefficient t 1 n - DoubledShear.coefficient t 2 n).re := by

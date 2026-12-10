@@ -26,7 +26,7 @@ def emit(doc, directory):
         rocq.append(f"Definition {name} : {rt} := {rv}.")
 
     for label, count, prefix in [("jets", 4, "jet"), ("residual", 7, "rho")]:
-        if len(doc[label]) != count:
+        if not isinstance(doc[label], list) or len(doc[label]) != count:
             raise ValueError(f"{label} must have {count} time layers")
         for i, rows in enumerate(doc[label]):
             left, right = syntax["table"](rows)
@@ -40,8 +40,8 @@ def emit(doc, directory):
             define(f"{prefix}{i}", "Poly", "poly", joined, joined)
     for name, count in LISTS.items():
         data = doc[name]
-        if len(data) != count:
-            raise ValueError(f"{name} must have {count} values")
+        if not isinstance(data, list) or len(data) != count:
+            raise ValueError(f"{name} must be an array of {count} values")
         l, r = zip(*(syntax["rational"](x) for x in data))
         define(name, "List ℚ", "list Qc", "["+",".join(l)+"]", "["+";".join(r)+"]")
     for name in SCALARS:
