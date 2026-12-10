@@ -53,12 +53,10 @@ private theorem mode_bound (n : ℕ) (k : Lattice) (c : ℂ) (x : Point) :
   rw [mul_comm]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (angle_norm k) n) (norm_nonneg _)
 
-/-- Absolute exponential Fourier summability of the field at one physical time gives
-spatial smoothness of its actual periodic synthesis in fixed Cartesian coordinates. -/
-theorem velocity {a : Coeffs} (mean : a 0 = 0) (weighted : Summable (EndpointConversion.weighted a))
+/-- Absolute Fourier moments of all orders give spatially smooth synthesis. -/
+theorem velocity_of_moments {a : Coeffs} (moments : ∀ n : ℕ, Summable (profile n a))
     (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (TorusSeries.velocity a j) := by
   let f (k : Lattice) := tone (a k j) ∘ angleMap k
-  have moments (n : ℕ) := (OpeningWeight.sobolev_fourier n a mean (EndpointConversion.all_orders a weighted (n+2))).1
   have bound (n : ℕ) (k : Lattice) (x : Point) :
       ‖iteratedFDeriv ℝ n (f k) x‖ ≤ (3:ℝ)^n*profile n a k := by
     apply (mode_bound n k (a k j) x).trans
@@ -70,6 +68,13 @@ theorem velocity {a : Coeffs} (mean : a 0 = 0) (weighted : Summable (EndpointCon
     (fun n _ => (moments n).mul_left _) (fun n k x _ => bound n k x)
   change ContDiff ℝ (⊤ : ℕ∞) (fun x => ∑' k, character k x * a k j)
   simpa only [f,Function.comp_apply,tone,angle_apply,character] using h
+
+/-- Absolute exponential Fourier summability of the field at one physical time gives
+spatial smoothness of its actual periodic synthesis in fixed Cartesian coordinates. -/
+theorem velocity {a : Coeffs} (mean : a 0 = 0) (weighted : Summable (EndpointConversion.weighted a))
+    (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (TorusSeries.velocity a j) :=
+  velocity_of_moments (fun n =>
+    (OpeningWeight.sobolev_fourier n a mean (EndpointConversion.all_orders a weighted (n+2))).1) j
 
 end
 end Toromi.TorusSmooth
