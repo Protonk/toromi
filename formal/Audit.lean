@@ -586,6 +586,12 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.CollectiveTrial.rest_increment
 #print axioms Toromi.CollectiveTrial.uniform_refusal
 
+#print axioms Toromi.GlobalControl.heat_basin_global
+#print axioms Toromi.GlobalControl.original_global
+#print axioms Toromi.GlobalControl.fresh_global
+#print axioms Toromi.GlobalControl.both_witnesses_global
+#print axioms Toromi.GlobalControl.perturbation_prefix
+
 open Lean in
 run_cmd
   let env ← getEnv

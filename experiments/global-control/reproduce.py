@@ -47,11 +47,14 @@ def margins():
     exp_lower = sum(Q(11, 2)**i / factorial(i) for i in range(11))
     integrated = 3*(Q(11, 2)-theta)/theta**2
     assert exp_lower > 200 and integrated == Q(540600, 39601) < 15
+    log_price = sum(Q(19, 4)**i / factorial(i) for i in range(10))
+    assert log_price > Q(201, 2) and Q(600, 199)*Q(19, 4) < 15
     assert 5*(15 + 4*Q(3, 4)) == 90
     incoming = 41*Q(782, 32000**4)+Q(144, 2**65)
     assert 26*64 < 41**2 and incoming < Q(1, 2**44)
     amplification = Q(3**25, 2**44)
-    assert Q(5, 18)*90 == 25 and amplification < Q(1, 20)
+    assert Q(5, 18)*90 == 25 and Q(101, 100)*amplification < Q(1, 20)
+    assert Q(8, 7)**8 < 3
     assert 2*90+2*Q(1, 20) < 181
     print("Integrated H2² <", integrated, "; integrated reference W0² < 90")
     print("Incoming W−1 upper price:", incoming, "; perturbation cap <", amplification)

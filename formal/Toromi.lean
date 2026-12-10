@@ -33,3 +33,5 @@ import Toromi.GlobalControlFlow
 import Toromi.GlobalControlHeatBootstrap
 import Toromi.GlobalControlSymbol
 import Toromi.GlobalControlContinuity
+import Toromi.GlobalControlGlobal
+import Toromi.GlobalControlPerturbation
