@@ -2,7 +2,7 @@ import Toromi.LifetimeTable
 
 namespace Toromi.Lifetime.Approximation
 open Sobolev PeriodicStability Polynomial EndpointConversion
-noncomputable section
+section
 
 def Table.rawRat (P : Table) (time : ℚ) (k : Lattice) : Vec :=
   if h : k ∈ P.support then

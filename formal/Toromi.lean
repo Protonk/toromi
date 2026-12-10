@@ -52,3 +52,7 @@ import Toromi.LifetimeScalingFlow
 import Toromi.LifetimeNetBounds
 import Toromi.LifetimeNetScale
 import Toromi.LifetimeReduction
+import Toromi.LifetimeSmoothReduction
+import Toromi.LifetimeScalingAudit
+import Toromi.LifetimeEvaluateTrial
+import Toromi.LifetimeMinimumEvaluator
