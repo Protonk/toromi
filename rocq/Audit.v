@@ -1,6 +1,7 @@
 From Toromi Require Import Records Fourier Algebra Energy Admissible PhasePair.
 From Toromi.Client Require Import Review ShearReview.
 From Toromi Require Import Sparse ThreeShear Cyclic ShearFamily Receiver ObservableRows.
+Print Assumptions Toromi.Receiver.cubic_rate_real.
 Print Assumptions Toromi.ObservableRows.rows.
 Print Assumptions Toromi.ObservableRows.verticalB_spec.
 Print Assumptions Toromi.ObservableRows.vertical_rows.
@@ -261,3 +262,22 @@ Print Assumptions Toromi.Client.SuccessorReview.budgets.
 Print Assumptions Toromi.Client.SuccessorReview.residual_at.
 Print Assumptions Toromi.Client.SuccessorReview.rows.
 Print Assumptions Toromi.Client.SuccessorReview.clock_and_readings.
+
+From Toromi Require Import CubicData.
+From Toromi.Client Require Import CubicAccept CubicReview.
+Print Assumptions Toromi.CubicData.rate_rows.
+Print Assumptions Toromi.CubicData.rate_polynomial.
+Print Assumptions Toromi.CubicData.cubic_routes.
+Print Assumptions Toromi.CubicData.residual_counts.
+Print Assumptions Toromi.CubicData.residual_bounds.
+Print Assumptions Toromi.CubicData.axis_rows.
+Print Assumptions Toromi.Client.CubicAccept.accepted.
+Print Assumptions Toromi.Client.CubicReview.jets.
+Print Assumptions Toromi.Client.CubicReview.low.
+Print Assumptions Toromi.Client.CubicReview.three.
+Print Assumptions Toromi.Client.CubicReview.four.
+Print Assumptions Toromi.Client.CubicReview.five.
+Print Assumptions Toromi.Client.CubicReview.six.
+Print Assumptions Toromi.Client.CubicReview.rows.
+Print Assumptions Toromi.Client.CubicReview.rates.
+Print Assumptions Toromi.Client.CubicReview.bounds.

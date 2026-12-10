@@ -1,5 +1,7 @@
 # A lower bound for signed Fourier work
 
+The complete third rate on the original history is resolved by the later [cubic observable calculation](cubic-observable.md). The record comparisons below retain their original quantifiers.
+
 Take the unique strong unforced solution on the normalized $2\pi$-periodic torus, with viscosity one. For $\ell=(1,2,2)$ set $\phi=(0,-1,1)\sin(\ell\cdot x)$. What sign does $\langle u,\phi\rangle$ have at the first handoff? The quadratic opening approximation gives exactly zero there. Its nonlinear term answers the question.
 
 ## A signed estimate on an existing interval

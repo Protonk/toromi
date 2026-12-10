@@ -16,3 +16,4 @@ Toromi/Handoff.v
 Toromi/HandoffBudget.v
 Toromi/ProducedMode.v
 Toromi/ObservableRows.v
+Toromi/CubicData.v

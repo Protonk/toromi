@@ -3,6 +3,7 @@ import Toromi.Client.Review
 import Toromi.Client.ShearReview
 import Toromi.Client.ContinueReview
 import Toromi.Client.SuccessorReview
+import Toromi.Client.CubicReview
 import Lean.Util.CollectAxioms
 
 #print axioms Toromi.ObservableRows.rows
@@ -489,6 +490,34 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.DoubledShear.spatial_smooth
 #check Toromi.DoubledShear.receiver
 #print axioms Toromi.DoubledShear.receiver
+
+#print axioms Toromi.CubicData.rate_rows
+#print axioms Toromi.CubicData.cubic_routes
+#print axioms Toromi.CubicData.rate_polynomial
+#print axioms Toromi.CubicData.residual_counts
+#print axioms Toromi.CubicData.residual_bounds
+#print axioms Toromi.CubicReview.jets
+#print axioms Toromi.CubicReview.six
+#print axioms Toromi.CubicReference.residue_equation
+#print axioms Toromi.CubicReference.residue_bound
+#print axioms Toromi.CubicReference.reference_rate
+#print axioms Toromi.CubicComparison.squared
+#print axioms Toromi.CubicFlow.original_l2_exp
+#print axioms Toromi.CubicFlow.rate_error
+#print axioms Toromi.CubicFlow.original
+#print axioms Toromi.OpeningWeight.restart_budget
+#print axioms Toromi.CubicClock.propagate
+#print axioms Toromi.CubicStep.concrete
+#print axioms Toromi.CubicHandoff.advance
+#print axioms Toromi.CubicHandoff.step
+#print axioms Toromi.CubicHandoff.attained
+#print axioms Toromi.CubicHandoff.realizes
+#print axioms Toromi.CubicHandoff.same_history
+#print axioms Toromi.CubicHandoff.three_receipts
+#print axioms Toromi.CubicHandoff.consecutive_agree
+#print axioms Toromi.CubicHandoff.diffusion
+#print axioms Toromi.CubicScale.new_amplitude
+#print axioms Toromi.CubicScale.doubled_gap
 
 open Lean in
 run_cmd

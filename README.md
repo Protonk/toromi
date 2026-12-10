@@ -31,7 +31,11 @@ Follow the doubled three-shear solution to $\tau=1/32768$. Its new Fourier pair 
 
 For the same velocity and the same reading at $(1,2,2)$, the opening history already gives $Q(u(t))\ge t^3/192$ for $0\le t\le\tau$. Its reference has zero reading at every one of these times. Testing the **equation** against $(0,-1,1)\sin(x+2y+2z)$ lets the signed reference nonlinearity and the existing error enclosure certify the sign. A fresh receiver who receives this baseline obtains a positive absolute reading on the second interval. Two states satisfying that record still give opposite complete nonlinear rates at $(2,2,2)$, even at elapsed time $d$. [Spatial estimate, comparison and counterexample](notes/signed-observable.md) · [Formal claims](CLAIMS.md#signed-work-on-the-original-opening-history)
 
-The original history also certifies the vertical quadrature $-\operatorname{Im}\widehat u_z(1,2,2)$. Carrying this second signed value lets a receiver prove that all four ordered terms touching the produced pair contribute, in sum, at least $d/256$ to the third rate throughout the window. The sign of the complete rate on the original solution still depends on the other routes. [Actual third-product contribution](notes/signed-observable.md#what-enters-the-third-product-on-the-original-flow)
+The original history also certifies the vertical quadrature $-\operatorname{Im}\widehat u_z(1,2,2)$. Carrying this second signed value lets a receiver prove that all four ordered terms touching the produced pair contribute, in sum, at least $d/256$ to the third rate throughout the window. This packet leaves the competing input at $(2,1,2)$ uncertain. [Actual third-product contribution](notes/signed-observable.md#what-enters-the-third-product-on-the-original-flow)
+
+## The complete third rate and a reusable interval
+
+At $n=(2,2,2)$ read $P=\operatorname{Re}(\widehat u_y-\widehat u_z)$ and $S=P(B(u,u))$. On the original unforced solution, $S\ge t^3/32$ and $P\ge t^4/256$ through $T=\tau+\tau^3$. The reference velocity vanishes at $n$ throughout. Its signed nonlinear work includes two favorable cubic contributions, $31/216$ and $1/18$. A fresh receiver can reuse the same reference, error enclosure and signed band three times from $\tau/2$ through $T$. An attempted scale doubling loses the working partner at $(1,0,0)$ and costs more than $2/5$ in normalized $L^2$. [Analytical proof and independent review](notes/cubic-observable.md) · [Certificate and replay](experiments/cubic-continuation/README.md) · [What remains open](OPEN-QUESTIONS.md)
 
 ## Reproduce
 
@@ -43,6 +47,7 @@ python3 experiments/three-shear/reproduce.py
 python3 experiments/continuation/reproduce.py
 python3 experiments/produced-mode/reproduce.py --routes
 python3 experiments/signed-observable/reproduce.py
+python3 experiments/cubic-continuation/reproduce.py --routes
 ulimit -Sn 16384
 LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```
