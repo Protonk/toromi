@@ -296,7 +296,8 @@ def main():
                 report=report / f"{fixture}-lean-replay.txt")
             check_context(run(["rocq", "check", "-silent", "-o", *proj, "Toromi.Client.CubicReject"],
                               cwd=stage, report=report / f"{fixture}-rocq-replay.txt"))
-            lean("CubicAccept", r"Tactic `decide` failed for proposition", report / f"{fixture}-lean.txt")
+            lean("CubicAccept", r"Tactic `decide` proved that the proposition\s+CubicBudget\.valid = true\s+is false",
+                 report / f"{fixture}-lean.txt")
             rocq("CubicAccept", r"false cubic certificate obligation", report / f"{fixture}-rocq.txt")
             print(f"Both clients rejected {fixture}", flush=True)
     (report / "PASS").write_text("Both provers compiled, audited and replayed all listed targets.\n")
