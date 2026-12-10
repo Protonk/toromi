@@ -13,15 +13,15 @@ def H := Sparse.scale (1/2) (ThreeShear.second 1 A D)
 def defect := ThreeShear.residual A D H
 
 set_option maxRecDepth 32768 in
-private theorem legalA : admissible (coefficients A) := by
+theorem legalA : admissible (coefficients A) := by
   apply FiniteEvolution.admissible <;> decide +kernel
 
 set_option maxRecDepth 32768 in
-private theorem legalD : admissible (coefficients D) := by
+theorem legalD : admissible (coefficients D) := by
   apply FiniteEvolution.admissible <;> decide +kernel
 
 set_option maxRecDepth 32768 in
-private theorem legalH : admissible (coefficients H) := by
+theorem legalH : admissible (coefficients H) := by
   apply FiniteEvolution.admissible <;> decide +kernel
 
 set_option maxRecDepth 32768 in
@@ -33,7 +33,7 @@ set_option maxHeartbeats 8000000 in
 theorem residual_budget : ProducedMode.majorant 0 (defect 2) + ProducedMode.majorant 0 (defect 3) +
     ProducedMode.majorant 0 (defect 4) ≤ 632 := by decide +kernel
 
-private def row (s : ℕ) (a : Poly) := pack s (coefficients a) (finite_square_summable s a)
+def row (s : ℕ) (a : Poly) := pack s (coefficients a) (finite_square_summable s a)
 private def polynomial {X : Type*} [AddCommGroup X] [Module ℝ X] (t : ℝ) (a d h : X) :=
   a + t • d + t^2 • h
 
@@ -44,13 +44,13 @@ def residual (s : ℕ) (t : ℝ) : Hilbert :=
   t^2 • row s (defect 2) + t^3 • row s (defect 3) + t^4 • row s (defect 4)
 
 /-- Rational arithmetic and evaluation at physical real time share the same coefficients. -/
-private theorem coeff_merge (a b : Poly) : coefficients (Sparse.merge a b) = coefficients a + coefficients b := by
+theorem coeff_merge (a b : Poly) : coefficients (Sparse.merge a b) = coefficients a + coefficients b := by
   funext k
   change packed (coeff (Sparse.merge a b) _) = _
   rw [Sparse.at_merge,packed_add]
   rfl
 
-private theorem coeff_scale (t : ℚ) (a : Poly) : coefficients (Sparse.scale t a) = (t:ℝ) • coefficients a := by
+theorem coeff_scale (t : ℚ) (a : Poly) : coefficients (Sparse.scale t a) = (t:ℝ) • coefficients a := by
   funext k
   change packed (coeff (Sparse.scale t a) _) = (t:ℝ) • packed (coeff a _)
   rw [Sparse.at_scale]
@@ -58,7 +58,7 @@ private theorem coeff_scale (t : ℚ) (a : Poly) : coefficients (Sparse.scale t 
   fin_cases j <;> apply Complex.ext <;> simp [EndpointConversion.packed, Interpretation.component, Interpretation.embed,
     Vec.scale, Gaussian.scale,Complex.mul_re,Complex.mul_im]
 
-private theorem coeff_lap (a : Poly) :
+theorem coeff_lap (a : Poly) :
     coefficients (Toromi.laplacian 1 a) = PeriodicStability.laplacian (coefficients a) := by
   funext k
   have eq := FiniteEvolution.rhs 1 a k
@@ -66,7 +66,7 @@ private theorem coeff_lap (a : Poly) :
     vectorField,Rat.cast_one,one_smul,add_left_inj] at eq
   exact eq
 
-private theorem coeff_B (a b : Poly) :
+theorem coeff_B (a b : Poly) :
     coefficients (Sparse.B a b) = PeriodicStability.bilinear (coefficients a) (coefficients b) :=
   funext (FiniteEvolution.bilinear a b)
 
@@ -87,23 +87,23 @@ private def dS := MildState.packed _ (finite_square_summable 3 D) legalD
 private def hS := MildState.packed _ (finite_square_summable 3 H) legalH
 private def vS (t : ℝ) := polynomial t aS dS hS
 
-private theorem raw_table (a : Poly) (ok : admissible (coefficients a)) :
+theorem raw_table (a : Poly) (ok : admissible (coefficients a)) :
     raw (MildState.packed _ (finite_square_summable 3 a) ok) = coefficients a := by
   funext k
   apply PeriodicL2.unweight_modes ok.1 (E := row 3 a) (fun _ => rfl)
 
-private theorem raw_sum (x y : State) : raw (x+y) = raw x+raw y := funext (fun _ => smul_add ..)
-private theorem raw_scale (t : ℝ) (x : State) : raw (t • x) = t • raw x := funext (fun k => smul_comm ((length k^3)⁻¹) t ((x:Hilbert) k))
+theorem raw_sum (x y : State) : raw (x+y) = raw x+raw y := funext (fun _ => smul_add ..)
+theorem raw_scale (t : ℝ) (x : State) : raw (t • x) = t • raw x := funext (fun k => smul_comm ((length k^3)⁻¹) t ((x:Hilbert) k))
 
 private theorem ref_raw (t : ℝ) : raw (vS t) = ref t := by
   simp [vS,polynomial,raw_sum,raw_scale,aS,dS,hS,raw_table,ref]
 
 theorem reference_admissible (t : ℝ) : admissible (ref t) := ref_raw t ▸ raw_admissible (vS t)
 
-private def decode (k : Lattice) : State →L[ℝ] CVec :=
+def decode (k : Lattice) : State →L[ℝ] CVec :=
   (length k^2)⁻¹ • ((lp.evalCLM ℝ (fun _ : Lattice => CVec) 2 k).comp MildState.space.subtypeL)
 
-private theorem decode_product (k : Lattice) (x y : State) :
+theorem decode_product (k : Lattice) (x y : State) :
     decode k (product x y) = PeriodicStability.bilinear (raw x) (raw y) k := by
   change (length k^2)⁻¹ • (length k^2 • PeriodicStability.bilinear (raw x) (raw y) k) = _
   by_cases zero : k=0
@@ -192,7 +192,7 @@ theorem gradient {t : ℝ} (t0 : 0 ≤ t) (t1 : t ≤ 1) :
     exact_mod_cast gradient_budget
   exact (add_le_add (add_le_add hA.2 hD.2) hH.2).trans q
 
-private theorem unweight_row (a : Poly) :
+theorem unweight_row (a : Poly) :
     ‖PeriodicL2.unweight (row 3 a)‖ ≤ (ProducedMode.majorant 0 a:ℝ) := by
   have h : ‖PeriodicL2.unweight (row 3 a)‖ ≤ ‖row 0 a‖ := by
     apply lp.norm_mono (by norm_num : (2:ENNReal) ≠ 0)

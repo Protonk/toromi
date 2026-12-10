@@ -236,14 +236,15 @@ theorem original_interval (M : MaximalIVP) : before (M.limit original) (2*tau) �
   simpa only [zero_add] using close_window M original (start := 0) (H := 2*tau) (B := 16) le_rfl
     (M.positive original) (fun t ht life => by simpa using on_prefix M ht.1 ht.2 (by simpa using life))
 
-/-- At any existing physical time of a maximal strong path, an incoming analytic norm ≤16
-guarantees the norm ≤32 for the next 2τ of that same path. -/
-theorem restart_from (M : MaximalIVP) (v : State) {a : ℝ} (ha : 0 ≤ a) (life : before (M.limit v) a)
-    (w : Summable (EndpointConversion.weighted (M.value v a).val))
-    (start : (∑' k, EndpointConversion.weighted (M.value v a).val k) ≤ 16) :
-    before (M.limit v) (a+2*tau) ∧ ∀ s ∈ Icc 0 (2*tau),
+/-- Price an analytic-mass restart for every compatible state. The capped
+first-contact estimate and the strong continuation alternative pay for existence. -/
+theorem restart_budget (M : MaximalIVP) (v : State) {a H A B : ℝ} (ha : 0 ≤ a)
+    (life : before (M.limit v) a) (w : Summable (EndpointConversion.weighted (M.value v a).val))
+    (start : (∑' k, EndpointConversion.weighted (M.value v a).val k) ≤ A)
+    (room : A < B) (cost : A+B^2*sqrt H < B) :
+    before (M.limit v) (a+H) ∧ ∀ s ∈ Icc 0 H,
       Summable (EndpointConversion.weighted (M.value v (a+s)).val) ∧
-      (∑' k, EndpointConversion.weighted (M.value v (a+s)).val k) ≤ 32 := by
+      (∑' k, EndpointConversion.weighted (M.value v (a+s)).val k) ≤ B := by
   apply close_window M v ha life
   intro s hs onPath
   apply uncap
@@ -251,7 +252,18 @@ theorem restart_from (M : MaximalIVP) (v : State) {a : ℝ} (ha : 0 ≤ a) (life
   have c (k : Sobolev.Lattice) : weightedRow N (M.value v a).val k ≤ EndpointConversion.weighted (M.value v a).val k :=
     mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (min_le_left (l1Length k) N)) (norm_nonneg _)
   have anchor := ((actual_summable N (M.value v a)).tsum_le_tsum c w).trans start
-  exact first_contact M v N ha hs.1 onPath anchor (by norm_num : (16:ℝ)<32) (by linarith [time_budget hs.2])
+  apply first_contact M v N ha hs.1 onPath anchor room
+  exact (add_le_add le_rfl (mul_le_mul_of_nonneg_left (sqrt_le_sqrt hs.2) (sq_nonneg B))).trans_lt cost
+
+/-- At any existing physical time of a maximal strong path, an incoming analytic norm ≤16
+guarantees the norm ≤32 for the next 2τ of that same path. -/
+theorem restart_from (M : MaximalIVP) (v : State) {a : ℝ} (ha : 0 ≤ a) (life : before (M.limit v) a)
+    (w : Summable (EndpointConversion.weighted (M.value v a).val))
+    (start : (∑' k, EndpointConversion.weighted (M.value v a).val k) ≤ 16) :
+    before (M.limit v) (a+2*tau) ∧ ∀ s ∈ Icc 0 (2*tau),
+      Summable (EndpointConversion.weighted (M.value v (a+s)).val) ∧
+      (∑' k, EndpointConversion.weighted (M.value v (a+s)).val k) ≤ 32 :=
+  restart_budget M v ha life w start (by norm_num) (by linarith [time_budget (s := 2*tau) le_rfl])
 
 /-- A fresh representative of the joint record receives the outgoing exponential enclosure. -/
 theorem incoming_interval (M : MaximalIVP) (v : State) (packet : JoinedInteraction.Incoming tau v.val) :
