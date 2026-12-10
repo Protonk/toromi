@@ -23,7 +23,7 @@ $$
 $$
 For a viscosity $\nu>0$ the integral factor is $(1-e^{-\nu K^2h})/(\nu K^2)$. The verified theorem uses viscosity one. The vector identity allows cancellation. It supplies no additive energy partition and puts no bound on an indirect effect of a background on the subsequent high-high interaction. The $r/K$ estimate presumes control of the number of retained keys and of $E_b$.
 
-At the boundary $K=2L$, a low-low route reaching the shell has two parallel inputs of length $L$. Their advective product vanishes by transversality. The formal split uses the sufficient strict inequality. With $L=K=1$, take $w=e_y\cos x+e_z\cos y$. At $(1,1,0)$ its low-low coefficient is $-ie_z/4$. That output lies in the proposed shell.
+At the boundary $K=2L$, a low-low route reaching the shell has two parallel inputs of length $L$. Their advective product vanishes by transversality. Lean checks this borderline cancellation in `CollectiveShell.no_two_low_closed`. The full split is stated with the sufficient strict inequality. With $L=K=1$, take $w=e_y\cos x+e_z\cos y$. At $(1,1,0)$ its low-low coefficient is $-ie_z/4$. That output lies in the proposed shell.
 
 ## A matched three-dimensional trial
 
@@ -35,6 +35,12 @@ $$
 These are two new IVPs. Each retains the axial background, and its three independent wavevectors span three dimensions. The incoming states have identical spectra, squared $L^2$ size $3/2$, dissipation $17/2$, and analytic mass at most 34. In the existing analytic-mass restart estimate, $34+68^2\sqrt h=34+68^2/512<68$ pays for both strong paths and the outgoing mass ceiling. There is no incoming mismatch and the initial receiving shell is empty.
 
 Let $j=\Delta a_\sigma+B(a_\sigma,a_\sigma)$. Contraction at $k_*=q+r$ gives the two unprojected ordered products $-i\sigma e_y/2$ and $-i\sigma e_z/2$. Their projected sum is $i\sigma d/3$, as can also be seen by pairing against $d\perp k_*$. The sole receiving modes of $j$ are this mode and its conjugate, entirely from $B(v_0,v_0)$. Hence $\|Qj\|_2=\sqrt{2/3}$ and $\langle\phi,Qj\rangle=-\sigma\sqrt{2/3}$. The squared shell energy has zero instantaneous derivative at receipt.
+
+At the axial background alone, $v=0$ and the differential of the quadratic remaining work vanishes. Retaining the $q$ cosine changes the comparison. Its differential applied to an arbitrary real solenoidal complement perturbation $e$ is
+$$
+ \sqrt{2/3}\,(-1,-2,-2)\cdot\operatorname{Re}(\widehat e(k_*-q)+\widehat e(k_*+q)).
+$$
+Both ordered slots contribute. In these two data $k_*-q=r$, the $k_*+q=(6,4,2)$ coefficient vanishes, and the $r$ cosine has zero self-work on this output. This explains why its one reversed pair selects the sign here. For a fresh complement, the second coefficient and the quadratic remainder have to be priced.
 
 The stationary comparison $a_\sigma$ has complete defect $-j$. The moving comparison $V(s)=a_\sigma+s j$ has zero constant defect and nonzero layers $R_1=-(\Delta j+B(a_\sigma,j)+B(j,a_\sigma))$, $R_2=-B(j,j)$. Using every ordered row and all outputs gives
 

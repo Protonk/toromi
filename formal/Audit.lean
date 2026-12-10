@@ -580,6 +580,7 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.GlobalControl.HeatTest.residual_bound
 #print axioms Toromi.GlobalControl.HeatTest.heat_prefix
 #print axioms Toromi.GlobalControl.HeatTest.after_handoff
+#print axioms Toromi.CollectiveShell.no_two_low_closed
 #print axioms Toromi.CollectiveTrial.complete
 #print axioms Toromi.CollectiveTrial.opposite
 #print axioms Toromi.CollectiveTrial.direct_increment

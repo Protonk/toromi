@@ -41,6 +41,22 @@ def lattice():
     print("Ordinary lattice, first shell alone:", ordinary)
 
 
+def constant_density():
+    # Fourier rows of the diagonal tensor diag(cos x, sin x, 0).
+    # Its Frobenius density has only the zero output, though the input mean is zero.
+    coeff = {1: ((Q(1, 2), 0), (0, Q(-1, 2))),
+             -1: ((Q(1, 2), 0), (0, Q(1, 2)))}
+    density = {}
+    for p, a in coeff.items():
+        for q, b in coeff.items():
+            re, im = density.get(p+q, (0, 0))
+            for (ar, ai), (br, bi) in zip(a, b):
+                re, im = re+ar*br-ai*bi, im+ar*bi+ai*br
+            density[p+q] = re, im
+    assert {k: v for k, v in density.items() if v != (0, 0)} == {0: (1, 0)}
+    print("Two-entry matrix: its entire squared density is at the zero output")
+
+
 def margins():
     theta = Q(199, 200)
     assert Q(89, 90) < theta**2
@@ -78,5 +94,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
     initial_shear()
+    constant_density()
     lattice()
     margins()

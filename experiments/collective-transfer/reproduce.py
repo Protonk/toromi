@@ -69,7 +69,16 @@ def check_supplied_snapshot():
 def trial(sign):
     q, r = (2, 2, 0), (2, 0, 2)
     w = cosine(AXIS, (0, 1, 0))
-    v = combine(cosine(q, (0, 0, 1)), cosine(r, (0, sign, 0)))
+    qpair = cosine(q, (0, 0, 1))
+    rpair = cosine(r, (0, sign, 0))
+    v = combine(qpair, rpair)
+    # Differential of the complete weak remainder around its q cosine.
+    linear = weak_sine(qpair, rpair, TARGET, DIRECTION) + weak_sine(rpair, qpair, TARGET, DIRECTION)
+    assert linear == -sign
+    assert weak_sine(rpair, rpair, TARGET, DIRECTION) == 0
+    upper_key = tuple(i + j for i, j in zip(TARGET, q))
+    upper = cosine(upper_key, (2, -3, 0))
+    assert weak_sine(qpair, upper, TARGET, DIRECTION) + weak_sine(upper, qpair, TARGET, DIRECTION) == 2
     a = combine(w, v)
     assert not shell(a, H)
     mixed, rest, total = partition(w, v, H, TARGET, DIRECTION)

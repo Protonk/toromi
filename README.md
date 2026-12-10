@@ -43,6 +43,14 @@ At $n=(2,2,2)$ read $P=\operatorname{Re}(\widehat u_y-\widehat u_z)$ and $S=P(B(
 
 Write $Y=\operatorname{Im}(\hat u_z-\hat u_y)$ at $m=(3,2,2)$ and $F=Y(B(u,u))$. Through the same $T$, the original shear satisfies $F(u(t))\ge t^4/20$ and $Y(u(t))\ge t^5/200$. Flipping just $\pm(2,2,2)$ in each snapshot gives $F(Ju(t))\le-t^4/1024$. The fresh rate bound requires a tighter incoming tube and a one-sided linear comparison. A fresh absolute velocity bound also needs the incoming velocity reading. [Two witnesses, physical tests and reproduction](experiments/next-observable/README.md) · [Formal claims](CLAIMS.md#the-next-sine-reading)
 
+## The doubled shear is a global control
+
+For the same datum $a=(\cos 2z,\cos x,\cos y)$, the strong solution exists for all positive time. Its half-period in $z$ reduces the lattice sum in a strain estimate enough to give $\|u(t)\|_{\dot H^1}^2\le 3e^{-t/100}$. Every admissible fresh $H^5$ state with summable exponential mass at most 128 and $L^2$ distance at most $391b^4$ from the cubic at a clock $0\le b\le T$ also generates a global solution. This includes the two states with opposite next-rate signs. The signed estimates above retain their stated time windows. [Global control and its two proofs](experiments/global-control/README.md) · [Independent checks](experiments/control-transfer-review.md)
+
+## A sign and a shell amplitude answer different questions
+
+Two new three-dimensional data start with identical energy spectra and an empty receiving shell $4\le |k|<8$. Reversing one input cosine reverses the signed output at $(4,2,2)$ by time $h=2^{-18}$. Both miss the preassigned target $2\|Q_4u(h)\|_2\ge 1/64$. In fact, every strong path starting with that shell empty and squared $L^2$ norm at most $3/2$ satisfies $2\|Q_4u(t)\|_2\le708h<1/64$ throughout the window. A separate estimate bounds how much any fixed finite set of low modes contributes directly to a distant shell. [Frozen design](experiments/collective-transfer/design.md) · [Full shell and signed work](experiments/collective-transfer/README.md) · [Control and transfer report](experiments/control-transfer-report.md)
+
 ## Reproduce
 
 Use Python 3, Git, Lean 4.33.1 through Elan/Lake, Rocq core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2. The first full run fetches the checked-in mathlib revision and its pinned dependencies into this checkout, then downloads the mathlib proof objects needed by the imports. A populated checkout can run offline.
@@ -55,10 +63,13 @@ python3 experiments/produced-mode/reproduce.py --routes
 python3 experiments/signed-observable/reproduce.py
 python3 experiments/cubic-continuation/reproduce.py --routes
 python3 experiments/next-observable/reproduce.py
+python3 experiments/global-control/reproduce.py
+python3 experiments/global-control/independent.py
+python3 experiments/collective-transfer/reproduce.py
 ulimit -Sn 16384
 LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```
 
-The public check builds the importable libraries, compiles the Lean and Rocq clients listed in the claim ledger, inspects assumptions, replays the exports, and challenges both checkers with nineteen standard corrupted certificates. A separate external submission tests exact translation of a small signed rational and its rejection by both full-row clients. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Second-interaction audit](experiments/produced-mode/README.md#revisions-and-proof-reports) · [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
+The public check builds the importable libraries, compiles the Lean and Rocq clients listed in the claim ledger, inspects assumptions, replays the exports, and challenges both checkers with nineteen standard corrupted certificates. A Lean client also checks the full-lattice, parity, low-mode and shell-threshold boundary examples. A separate external submission tests exact translation of a small signed rational and its rejection by both full-row clients. It prints the report directory under `.build/`. Any failed step returns a nonzero status. [Second-interaction audit](experiments/produced-mode/README.md#revisions-and-proof-reports) · [Continuation audit](notes/continuation-audit.md) · [Three-shear audit](notes/interval-audit.md) · [Founding verification](notes/verification.md) · [Public claims and hypotheses](CLAIMS.md)
 
 The analytic bridge includes the local strong periodic IVP, Fourier synthesis and normalized extraction, and the pointwise momentum equation with recovered pressure. The first phase-pair control has a separate global heat and passive-scalar proof on paper. [Analytic bridge](notes/analytic-bridge.md) · [Frozen sources](sources/README.md)

@@ -30,6 +30,32 @@ theorem no_two_low {J : Finset Lattice} {L : ℝ} (cap : ∀ p ∈ J, length p �
     · simp [advectTerm,low,hp]
   simp [bilinear,each,projection]
 
+/-- At the borderline output, two low inputs must have the same frequency.
+Transversality then kills each ordered advective route before projection. -/
+theorem no_two_low_closed {J : Finset Lattice} {L : ℝ} (cap : ∀ p ∈ J, length p ≤ L)
+    (f : Coeffs) (trans : ∀ p, inner ℂ (freq p) (f p) = 0)
+    {k : Lattice} (gap : 2*L ≤ length k) : bilinear (low J f) (low J f) k = 0 := by
+  have same {p q : Lattice} (hp : length p ≤ L) (hq : length q ≤ L) (reach : 2*L ≤ length (p+q)) : p = q := by
+    have plus : vector (p+q) = vector p+vector q := by ext i; fin_cases i <;> simp [vector]
+    have minus : vector (p-q) = vector p-vector q := by ext i; fin_cases i <;> simp [vector]
+    have identity : length (p+q)^2 + length (p-q)^2 = 2*(length p^2 + length q^2) := by
+      simpa only [length,plus,minus] using parallelogram_law_with_norm ℝ (vector p) (vector q)
+    by_contra ne
+    have L0 := (norm_nonneg (vector p)).trans hp
+    have spaced := pow_le_pow_left₀ zero_le_one (frequency_gap (sub_ne_zero.mpr ne)) 2
+    have p2 : length p^2 ≤ L^2 := pow_le_pow_left₀ (norm_nonneg _) hp 2
+    have q2 : length q^2 ≤ L^2 := pow_le_pow_left₀ (norm_nonneg _) hq 2
+    have k2 : (2*L)^2 ≤ length (p+q)^2 := pow_le_pow_left₀ (mul_nonneg (by norm_num) L0) reach 2
+    nlinarith only [identity,spaced,p2,q2,k2]
+  have each (p : Lattice) : advectTerm (low J f) (low J f) k p = 0 := by
+    by_cases hp : p ∈ J
+    · by_cases hq : k-p ∈ J
+      · have eq := same (cap _ hq) (cap _ hp) (by simpa only [sub_add_cancel] using gap)
+        simp [advectTerm,eq,low,hp,trans]
+      · simp [advectTerm,low,hq]
+    · simp [advectTerm,low,hp]
+  simp [bilinear,each,projection]
+
 theorem split_source (J : Finset Lattice) (symm : ∀ k : Lattice, -k ∈ J ↔ k ∈ J)
     {L : ℝ} (cap : ∀ p ∈ J, length p ≤ L) (f : State) {k : Lattice} (gap : 2*L < length k) :
     bilinear f.val f.val k = mixed (low J f.val) (high J f.val) k +
