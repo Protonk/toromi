@@ -1,5 +1,14 @@
 # Claims and evidence
 
+## Lifetime observable
+
+The original equation, normalization, signed lattice and admissible H⁵ data are those of the periodic IVP. The action integrates the squared sum of coefficient norms on an attained prefix. Every datum has a number in [0,1]. Its positivity is equivalent to an infinite maximal lifespan, and a finite maximal endpoint is at most 26 times the squared normalized L² norm. At an attained clock, the incoming weight multiplies the observable of the actual restarted field. [Native globality](formal/Toromi/LifetimeGlobal.lean) · [Restart](formal/Toromi/LifetimeRestart.lean)
+
+For a reference with H³ time continuity, a right derivative on every signed row and a continuous nonnegative upper price for every finite part of the full defect, the terminal scalar error is bounded by three times the initial W₋₁ distance plus three times the discounted residual integral. The reference sets the terminal clock. The theorem quantifies over every actual initial state. Exact flows give the global W₋₁ Lipschitz constant three. The piece composition theorem charges a terminal discrepancy before applying the incoming multiplier. [Comparison](formal/Toromi/LifetimeComparisonLaw.lean) · [Finite enclosure](formal/Toromi/LifetimeComparisonEnclosure.lean) · [Composition](formal/Toromi/LifetimeCertificate.lean)
+
+For the three-shear centre with amplitudes (2,1/100,1/100), a degree-256 taper gives G > 3/50. The open W₋₁ ball of radius 1/50 around it consists of global data. The equal-shear numerical trial returns [0,1]. Lean checks the actual-flow centre and ball. Rocq checks finite rational tables and the scalar handoff algebra. [Actual-flow client](formal/Toromi/LifetimeCertificateActual.lean) · [Rocq client](clients/lifetime/LifetimeReview.v)
+
+
 The quantifiers and inputs in the two columns below are part of each claim. `formal/Audit.lean` and `rocq/Audit.v` print selected types and assumption reports. Each declaration below is relative to the namespace or logical root `Toromi`. The evidence columns identify the steps still on paper or open. [Lean audit](formal/Audit.lean) · [Rocq audit](rocq/Audit.v)
 
 ## Finite records and fields

@@ -1,0 +1,13 @@
+name = "lifetime_client"
+version = "0.1.0"
+defaultTargets = ["ObliqueShear"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "toromi"
+git = "https://github.com/Protonk/toromi.git"
+rev = "2dcc61e69c692baa6534aa0bf616aac50f04ec4c"
+subDir = "formal"
+
+[[lean_lib]]
+name = "ObliqueShear"
