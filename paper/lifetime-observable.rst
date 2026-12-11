@@ -205,44 +205,42 @@ enclosure, while discarding it gives a precise false equality.
 5. A three-dimensional calibration
 -----------------------------------
 
-Take :math:`a=(\gamma\cos z,\alpha\cos x,\beta\cos y)` with
-:math:`\alpha=2` and :math:`\beta=\gamma=1/100`. Set N = 256, :math:`\phi(t)=(1-t/N)^N`, and :math:`V(t)=\phi(t)a` on [0,N]. The six
-signed input modes have unit length, hence :math:`\Delta a=-a` and
+For the two values of *d* below, take :math:`a_d=(d\cos z,2\cos x,d\cos y)`.
+The shear :math:`b=(0,2\cos x,0)` has :math:`G(b)=e^{-2}`. Four unit-frequency
+rows of magnitude :math:`d/2` give :math:`W_{-1}(a_d-b)=2d`, so the
+Lipschitz law gives :math:`\lvert G(a_d)-e^{-2}\rvert\leq 6d`.
+
+Now set :math:`N=256` and :math:`V=\phi a_d` with :math:`\phi(t)=(1-t/N)^N`
+on [0,N]. Since :math:`\Delta a_d=-a_d`, the full residual is
+:math:`\rho=(\phi'+\phi)a_d-\phi^2 B(a_d,a_d)`.
+Put :math:`s=2+2d` and :math:`c=4d+d^2`. Transport contributes
+:math:`2d\cos x\sin y` in the third component. Its four signed keys have zero
+third coordinate, so projection retains that component. The other products
+occupy the other two coordinate planes. The twelve rows of :math:`B(a_d,a_d)`
+have length :math:`\sqrt{2}` and total inverse-length mass :math:`c/\sqrt{2}`.
+
+The taper has :math:`W_0(V)=s\phi` and ends at zero. Integrating :math:`\phi^2`
+and :math:`\lvert\phi'+\phi\rvert` gives :math:`J=N/(2N+1)` and 1/(N+1).
+Dropping the discount in the price gives the second enclosure,
 
 .. math::
 
-   \rho=(\phi'+\phi)a-\phi^2 B(a,a).
+   \left\lvert G(a_d)-e^{-s^2J}\right\rvert\leq 3\left(\frac{s}{N+1}+\frac{Jc}{\sqrt{2}}\right).
 
-Put s = 101/50 and c = 401/10000, the sums of the absolute amplitudes
-and of their pair products respectively. The ordered convolution produces
-twelve diagonal output rows of length :math:`\sqrt{2}`. The second component
-transports the third, contributing :math:`\alpha\beta\cos x\sin y`
-in the third component of B(a,a). Its four signed keys have zero
-third coordinate and retain that component after projection. The other
-two products occupy the other two coordinate planes. The inverse-length
-mass of the nonlinear table is exactly :math:`c/\sqrt{2}`.
+The endpoints below are rounded outwards.
 
-Write :math:`J_N=N/(2N+1)`. The integrals of :math:`\phi^2` and
-:math:`\lvert\phi'+\phi\rvert` are :math:`J_N` and 1/(N+1).
-The terminal field is zero. Dropping the discount in the residual
-integral gives the two inputs for a lower certificate,
+=====  ======================  ======================
+*d*    Exact shear comparison  Interacting taper
+=====  ======================  ======================
+1/100  [0.075335, 0.195336]    [0.064491, 0.196551]
+1/44   [0, 0.271699]           [0.003292, 0.244611]
+=====  ======================  ======================
 
-.. math::
-
-   p(N)\geq e^{-s^2 J_N},\qquad C_{\rm seg}\leq 3\left(\frac{s}{N+1}+\frac{J_N c}{\sqrt{2}}\right).
-
-For the exponential lower bound the kernel uses
-:math:`(1-s^2 J_N/128)^{128}\ge 127/1000`. Combining it with :math:`\sqrt{2}\ge 7/5` gives
-**G(a) > 3/50**. A second application of the exact-flow comparison proves
-globality for every admissible field within the open :math:`W_{-1}` ball of radius
-1/50 about this centre. The centre has inverse-length mass 101/50. Every field in the open ball
-therefore starts with :math:`W_{-1}>101/50-1/50=2`. The entry test alone
-gives no answer at the initial clock anywhere in this ball. The residual
-calculation uses the arrangement of the six rows and the decay of the reference.
-
-The rational arithmetic replay also takes the three amplitudes equal to
-one. The same taper and coarse price give [0,1]. This calculation leaves the
-sign of G for the equal-shear datum undecided.
+At 1/100 the shear comparison is tighter. Either lower bound exceeds 3/50,
+so every admissible datum at :math:`W_{-1}` distance strictly below 1/50 from
+:math:`a_{1/100}` is global. Its initial mass exceeds :math:`101/50-1/50=2`.
+At 1/44, :math:`e^{-2}<6/44` makes the shear lower bound zero after clipping.
+The taper still certifies globality. For three unit amplitudes it gives [0,1].
 
 6. Finite paths can attain arbitrary accuracy
 ----------------------------------------------
@@ -321,12 +319,14 @@ finite-dimensional ball. The product compactness theorem now gives
 compactness of K(R) in coefficientwise convergence. The uniform tail
 estimate upgrades that convergence to continuity of G on the ball.
 
-Consequently, the minimum of G is attained. Write it as m(R). If a sequence
-of independent trials has a common initial :math:`H^5` bound R and establishes
-upper bounds on G tending to zero, one datum in that same ball has
-finite maximal lifetime. The sequence need not supply a single coherent
-velocity history. The minimizer and the common bound supply the link.
-Conversely, a zero minimum is realized by a state which breaks down.
+Write :math:`m(R)=\min_{K(R)}G`. A global shear
+:math:`b_A=(0,A\cos x,0)` has amplitude :math:`Ae^{-t}`, hence
+:math:`G(b_A)=e^{-A^2/2}` and :math:`\lVert b_A\rVert_{\dot H^5}=\lvert A\rvert/\sqrt{2}`.
+Taking :math:`A=\sqrt{2}\,R` gives :math:`0\le m(R)\le e^{-R^2}` for every
+:math:`R\ge0`. Thus :math:`m(R)\to0` as :math:`R\to\infty` already follows from
+global solutions. At any fixed finite radius, :math:`m(R)=0` is equivalent to
+breakdown for a datum in that ball. Compactness supplies the minimizer. Independent
+trials with upper bounds tending to zero suffice when they share that radius.
 If the smooth mean-zero blow-up claimed by
 `Alpöge and Buckmaster (2026) <https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf>`_
 for the unforced viscosity-one equation on the unit torus holds, their
@@ -411,14 +411,17 @@ declarations are in Toromi.Lifetime unless qualified otherwise.
   `observable_enclosure`_. The client LifetimeReview spells out the
   derivative, partial-row and horizon premises and returns both bounds.
 * **Worked examples.** `Certificate.cut_rejoin`_ compares the free join
-  with its priced version on the actual heat shear. The conclusions for
-  the three-dimensional datum are `Certificate.centre_masses`_,
+  with its priced version. `Certificate.centre_comparison`_ and
+  `Certificate.second_comparison`_ give the two rows of §5. The centre uses
+  `Certificate.centre_masses`_,
   `Certificate.centre_actual`_, `Certificate.centre_ball_global`_ and
   `Certificate.centre_ball_above_two`_. The equal-amplitude checks are `Certificate.equal_shear_rows`_ and
   `Certificate.equal_shear_clipped`_.
 * **Bounded data.** `finite_tail`_ and `measured_distance`_ price
   unseen frequencies. `minimum_attained`_ and `minimum_zero_iff`_
-  identify a minimizing state and its lifetime. `Mesh.net_cover`_ prices
+  identify a minimizing state and its lifetime. `Certificate.shear_observable`_,
+  `Certificate.shear_size`_, `ballMinimum_shear_bound`_ and `ballMinimum_tendsto_zero`_
+  give the large-radius limit. `Mesh.net_cover`_ prices
   the rational mesh on the closed ball. `ballMinimumEvaluator`_
   encloses the minimum at any positive rational precision.
 * **Reduction.** `finite_completeness`_ supplies a rational polynomial
@@ -457,30 +460,36 @@ flow ends before the reference.
 The `Toromi repository <https://github.com/Protonk/toromi>`_ supplies the source, external
 clients and replay instructions. The paper is licensed under CC BY 4.0 and the proofs and code under MIT.
 
-.. _observable_pos_iff_global: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeGlobal.lean#L9
-.. _strict_entry_tail: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeThreshold.lean#L53
-.. _global_of_strict_entry: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeThreshold.lean#L86
-.. _finite_endpoint_lattice: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeEndpoint.lean#L31
-.. _observable_restart: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeRestart.lean#L46
-.. _observable_residual: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonLaw.lean#L65
-.. _observable_lipschitz: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonLaw.lean#L50
-.. _observable_enclosure: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonEnclosure.lean#L26
-.. _Certificate.cut_rejoin: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateCut.lean#L64
-.. _Certificate.centre_masses: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateCalibration.lean#L35
-.. _Certificate.centre_actual: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateActual.lean#L25
-.. _Certificate.centre_ball_global: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateActual.lean#L35
-.. _Certificate.centre_ball_above_two: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateCalibration.lean#L52
-.. _Certificate.equal_shear_rows: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateEqual.lean#L7
-.. _Certificate.equal_shear_clipped: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateEqual.lean#L57
-.. _finite_tail: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeMeasurement.lean#L46
-.. _measured_distance: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeMeasurement.lean#L70
-.. _minimum_attained: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCompact.lean#L92
-.. _minimum_zero_iff: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeMinimum.lean#L19
-.. _Mesh.net_cover: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeNet.lean#L61
-.. _ballMinimumEvaluator: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeBallSearch.lean#L9
-.. _finite_completeness: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonCompleteness.lean#L100
-.. _Name.enclose_spec: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeSearchComplete.lean#L101
-.. _smooth_at: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeSmoothing.lean#L73
-.. _smooth_breakdown_iff_bounded_trials: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeSmoothReduction.lean#L16
-.. _Scaling.observable_state: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeScalingFlow.lean#L91
-.. _LifetimeClient.observable_exact: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/clients/lifetime/lean/ObliqueShear.lean#L177
+.. _observable_pos_iff_global: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeGlobal.lean#L9
+.. _strict_entry_tail: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeThreshold.lean#L53
+.. _global_of_strict_entry: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeThreshold.lean#L86
+.. _finite_endpoint_lattice: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeEndpoint.lean#L31
+.. _observable_restart: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeRestart.lean#L46
+.. _observable_residual: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeComparisonLaw.lean#L65
+.. _observable_lipschitz: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeComparisonLaw.lean#L50
+.. _observable_enclosure: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeComparisonEnclosure.lean#L26
+.. _Certificate.cut_rejoin: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateCut.lean#L81
+.. _Certificate.centre_comparison: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeTaperComparison.lean#L122
+.. _Certificate.second_comparison: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeTaperComparison.lean#L143
+.. _Certificate.centre_masses: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateCalibration.lean#L35
+.. _Certificate.centre_actual: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateActual.lean#L33
+.. _Certificate.centre_ball_global: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateActual.lean#L43
+.. _Certificate.centre_ball_above_two: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateCalibration.lean#L52
+.. _Certificate.equal_shear_rows: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateEqual.lean#L7
+.. _Certificate.equal_shear_clipped: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateEqual.lean#L57
+.. _finite_tail: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeMeasurement.lean#L46
+.. _measured_distance: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeMeasurement.lean#L70
+.. _minimum_attained: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCompact.lean#L92
+.. _minimum_zero_iff: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeMinimum.lean#L19
+.. _Certificate.shear_observable: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeCertificateCut.lean#L47
+.. _Certificate.shear_size: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeShearMinimum.lean#L9
+.. _ballMinimum_shear_bound: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeShearMinimum.lean#L34
+.. _ballMinimum_tendsto_zero: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeShearMinimum.lean#L44
+.. _Mesh.net_cover: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeNet.lean#L61
+.. _ballMinimumEvaluator: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeBallSearch.lean#L9
+.. _finite_completeness: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeComparisonCompleteness.lean#L100
+.. _Name.enclose_spec: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeSearchComplete.lean#L101
+.. _smooth_at: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeSmoothing.lean#L73
+.. _smooth_breakdown_iff_bounded_trials: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeSmoothReduction.lean#L16
+.. _Scaling.observable_state: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/formal/Toromi/LifetimeScalingFlow.lean#L91
+.. _LifetimeClient.observable_exact: https://github.com/Protonk/toromi/blob/80ff3595386c07f5843c90a889949fb300b58d67/clients/lifetime/lean/ObliqueShear.lean#L177

@@ -21,7 +21,7 @@ To use the general residual theorem in your own project, put the same Lean versi
 [[require]]
 name = "toromi"
 git = "https://github.com/Protonk/toromi.git"
-rev = "3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974"
+rev = "80ff3595386c07f5843c90a889949fb300b58d67"
 subDir = "formal"
 ```
 
@@ -38,6 +38,8 @@ example (a b : State) :
 An external proof may import individual modules to limit its build. The umbrella import `Toromi` supplies the repository's full public library.
 
 For an attained clock with inverse-frequency mass below two, `global_of_strict_entry` proves global existence. `strict_entry_tail` also bounds the action on any later attained prefix. The finite endpoint estimate accepts a different lattice embedding constant through `finite_endpoint_of_negative_h1`. [Entry and action](formal/Toromi/LifetimeThreshold.lean) · [Euclidean lattice estimate](formal/Toromi/LifetimeEndpoint.lean)
+
+The two worked comparisons are exported as `Certificate.centre_comparison` and `Certificate.second_comparison`. A client can also use `ballMinimum_shear_bound` at any nonnegative real radius. It returns both endpoints of the bound 0 ≤ m(R) ≤ exp(−R²). [Calibrations](formal/Toromi/LifetimeTaperComparison.lean) · [Shear and minimum](formal/Toromi/LifetimeShearMinimum.lean)
 
 ## Supply a reference
 

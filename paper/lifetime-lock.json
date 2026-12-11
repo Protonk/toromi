@@ -192,6 +192,6 @@
   "formal/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
   "paper/build-lifetime.sh": "d72a36a734f045c116968efd372f609f1d6b849cb311bd8971c8d41cd3c92da6",
   "paper/lean-links.lua": "da375224ba7e342942bc8fb7db2d32d79383997f968936aa68996dd333f835f1",
-  "paper/lifetime-observable.pdf": "e214974ed3defdd9f0e552727da289176d005b51334fb21e5014c695b504f776",
-  "paper/lifetime-observable.rst": "3b3f228ec506b5e3fe135fd90db08d0a422b300d572ca2f05038d9c13910f400"
+  "paper/lifetime-observable.pdf": "3df46773ef89f2b8acd6f2238b33db03393d173e84440a90ccc7fc3ceff87c22",
+  "paper/lifetime-observable.rst": "4d7cb9bfb245f679f76384964a490471ed854f7eb420ff8b1f731b04dab61db0"
 }
