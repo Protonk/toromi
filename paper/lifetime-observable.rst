@@ -327,7 +327,11 @@ upper bounds on G tending to zero, one datum in that same ball has
 finite maximal lifetime. The sequence need not supply a single coherent
 velocity history. The minimizer and the common bound supply the link.
 Conversely, a zero minimum is realized by a state which breaks down.
-The existence of a radius with zero minimum remains open.
+If the smooth mean-zero blow-up claimed by
+`Alpöge and Buckmaster (2026) <https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf>`_
+for the unforced viscosity-one equation on the unit torus holds, their
+rescaled datum :math:`a(x)=(2\pi)^{-1}u_0(x/(2\pi))` has :math:`G(a)=0`
+and hence :math:`m(R)=0` for every :math:`R\ge\lVert a\rVert_{\dot H^5}`.
 
 
 For a finite net, truncate each real and
@@ -388,8 +392,8 @@ Restarting before a chosen positive clock proves spatial smoothness of
 each synthesized component there. The exact restart identity carries
 G = 0 to that smooth time slice.
 
-Whether such a family exists, or the minimum is positive at every radius,
-remains open.
+Constructing such trials or proving positivity at every radius would
+decide the alternative within this framework.
 
 Checking the statements
 -----------------------

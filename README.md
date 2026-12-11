@@ -8,7 +8,7 @@ Toromi is a paper and a proof library about the unforced three-dimensional Navie
 
 *A two-sided certificate for a Navier–Stokes lifetime observable* assigns each admissible initial velocity a number G between zero and one. It is positive exactly when the strong solution exists for all time. A finite reference path gives lower and upper bounds on G, even if the exact solution ends before the reference does. The paper also identifies the family of bounded rational trials that would witness finite-time breakdown.
 
-Two calculations show how to use the estimate. For a heat shear, cutting the reference and replacing its remaining velocity by zero gives a wrong answer unless the join pays for the missing amplitude. For three interacting shears, a polynomial reference proves G > 3/50 and certifies global existence on an open ball. Every state in that ball starts above the paper’s small-data threshold. Whether any admissible datum has G = 0 remains open. [Paper](paper/lifetime-observable.pdf) · [Editable manuscript](paper/lifetime-observable.rst) · [Claims and hypotheses](CLAIMS.md)
+Two calculations show how to use the estimate. For a heat shear, cutting the reference and replacing its remaining velocity by zero gives a wrong answer unless the join pays for the missing amplitude. For three interacting shears, a polynomial reference proves G > 3/50 and certifies global existence on an open ball. Every state in that ball starts above the paper’s small-data threshold. Section 7 explains what the periodic blow-up claimed by Alpöge and Buckmaster would imply for the minimum of G. [Paper](paper/lifetime-observable.pdf) · [Editable manuscript](paper/lifetime-observable.rst) · [Claims and hypotheses](CLAIMS.md)
 
 ## The library
 
