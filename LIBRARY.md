@@ -21,7 +21,7 @@ To use the general residual theorem in your own project, put the same Lean versi
 [[require]]
 name = "toromi"
 git = "https://github.com/Protonk/toromi.git"
-rev = "fd99bddd5e1a81dc908b8a88af5376901c3d702f"
+rev = "3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974"
 subDir = "formal"
 ```
 
@@ -36,6 +36,8 @@ example (a b : State) :
 ```
 
 An external proof may import individual modules to limit its build. The umbrella import `Toromi` supplies the repository's full public library.
+
+For an attained clock with inverse-frequency mass below two, `global_of_strict_entry` proves global existence. `strict_entry_tail` also bounds the action on any later attained prefix. The finite endpoint estimate accepts a different lattice embedding constant through `finite_endpoint_of_negative_h1`. [Entry and action](formal/Toromi/LifetimeThreshold.lean) · [Euclidean lattice estimate](formal/Toromi/LifetimeEndpoint.lean)
 
 ## Supply a reference
 
@@ -55,6 +57,6 @@ For an infinite input, supply a `Name a`. Its sample at n must approximate the s
 - **Rocq.** In the `rocq` directory, run `rocq makefile -f _CoqProject -o Makefile` and `make`, or use the public gate from the repository root. The lifetime library checks finite Fourier row tables and rational segment algebra. Its reviewer imports the library under the logical root `Toromi`. [Rocq modules](rocq/_CoqProject) · [External-facing finite client](clients/lifetime/LifetimeReview.v)
 - **Exact arithmetic.** From the repository root, run `python3 -B clients/lifetime/replay.py` and `python3 -B clients/lifetime/independent.py`. The general Python evaluator encloses finite reference paths using rational arithmetic. For a new path, its mathematical certificate lives in Lean once the reference and prices have been supplied to the residual theorem. [Representations and examples](experiments/lifetime/README.md)
 - **Full replay.** Install the pinned Lean, Rocq, Stdlib and OCaml versions listed in the [reproduction instructions](README.md#reproduce). Run `ulimit -Sn 16384` and then `LEAN_NUM_THREADS=2 ./scripts/check.sh`. The runner prints its evidence directory on startup.
-- **Paper.** Install Pandoc, XeLaTeX, DejaVu Sans Mono and Poppler (for `pdffonts`). Run `paper/build-lifetime.sh` from the repository root to rebuild the US Letter reading copy. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to their directory. Run `python3 scripts/paper_lock.py` to compare the manuscript, PDF, checked clients and their transitive Lean sources with the publication manifest. The public gate verifies the manifest, checks the clients and asks Lean to print the type of every declaration named in the appendix. Typesetting the manuscript is a separate reproducible step. [Paper source](paper/lifetime-observable.rst)
+- **Paper.** Install Pandoc, XeLaTeX, DejaVu Sans Mono and Poppler (for `pdffonts`). Run `paper/build-lifetime.sh` from the repository root to rebuild the US Letter reading copy. If TeX cannot find the four DejaVu Sans Mono faces, set `DEJAVU_FONT_DIR` to their directory. Run `python3 scripts/paper_lock.py` to compare the manuscript, PDF, checked clients and their transitive Lean sources with the publication manifest. The public gate verifies the manifest, checks the clients and asks Lean to print the type of every declaration named in the appendix. The published PDF was rebuilt byte for byte with Pandoc 3.12.1, XeTeX 0.999998 (TeX Live 2026) and Poppler 26.10.0. The script accepts other versions. [Paper source](paper/lifetime-observable.rst)
 
 Original software and formal proofs are available under the [MIT License](LICENSE). Original paper text and figures are available under [CC BY 4.0](paper/LICENSE.md).

@@ -43,27 +43,25 @@ Define the action of an attained prefix and its terminal observable by
 
    I_a(t)=\int_0^t W_0(u(s))^2\,ds,\qquad G(a)=\inf_{0\leq t<T_a}\exp[-I_a(t)].
 
-Each term in the infimum comes from a finite interval on which the solution
-exists. The weight starts at one and decreases. A small upper bound on *G*
-records a large accumulated action. A positive lower bound certifies
-globality. These readings have different mathematical uses.
+The weight starts at one and decreases on attained intervals. A small upper
+bound on *G* records a large accumulated action. A positive lower bound
+certifies globality.
 
 2. When the terminal weight is positive
 ---------------------------------------
 
 **Theorem 1.** The strong solution from *a* is global exactly when *G(a)*
 is positive. If its maximal endpoint is finite, that endpoint is at most
-:math:`26\lVert a\rVert_2^2`. At every attained time *b* the full-state restart satisfies
+:math:`(2519/1200)\lVert a\rVert_2^2`. At every attained time *b* the full-state restart satisfies
 
 .. math::
 
    G(a)=\exp[-I_a(b)]\,G(u(b)).
 
-For the forward continuation estimate, the :math:`H^3` energy inequality bounds
-the growth of its square by 64 times the instantaneous Wiener mass
-squared times the :math:`H^3` energy. A uniform bound on the action over attained
-prefixes therefore excludes finite-time :math:`H^3` breakdown. In particular the
-weight tends to zero at a finite maximal endpoint.
+On an attained prefix the squared :math:`H^3` norm satisfies
+:math:`E(t)\le E(0)\exp(64I_a(t))`. Bounded action keeps
+this norm bounded and excludes finite breakdown. The weight therefore
+tends to zero at a finite maximal endpoint.
 
 To obtain the converse, retain the heat dissipation in the coefficient
 norm inequality. Let :math:`X=W_{-1}(u)`, :math:`Y=W_0(u)`, :math:`Z=W_1(u)`. Cauchy–Schwarz
@@ -84,21 +82,28 @@ the two inputs equal gives the factor one half in the self estimate
 
    X(t)+\int_b^t Z\leq X(b)+\frac{1}{2}\int_b^t Y^2.
 
-After an entry X(b) < 1, the estimate and first contact keep X below one
-and bound the remaining action by 2X(b). Such an entry exists on every
-global solution. Indeed, :math:`X\le\sqrt{52}\,\lVert u\rVert_{\dot H^1}` by the full-lattice inverse-fourth
-sum, and the energy law bounds the time integral of :math:`\lVert u\rVert_{\dot H^1}^2` by :math:`\lVert a\rVert_2^2/2`.
-Any attained interval [0,h] with :math:`h\varepsilon^2>26\lVert a\rVert_2^2` contains a time with
-:math:`X<\varepsilon`. Taking :math:`\varepsilon=1` proves the assertion and bounds the finite endpoint.
+Suppose an attained clock *b* has :math:`x=X(b)<2`. Until first contact
+with 2, the two inequalities give :math:`X(t)\le x`, which excludes contact.
+Then :math:`Y^2\le xZ` and absorption bounds the remaining action on every
+attained prefix by :math:`2x^2/(2-x)`. The resulting positive lower
+bound on *G* gives global existence. At :math:`x<1` the simpler bound
+:math:`2x` suffices.
+
+Put :math:`L=2519/150`. Rounding up :math:`|k|^{-4}` on the signed cube
+of max-radius 60 and summing the outer shell bound :math:`26/j^2` gives
+:math:`\sum_{k\ne0}|k|^{-4}\le L`. Cauchy–Schwarz and the energy law
+then give :math:`\int_0^h X^2\le (L/2)\lVert a\rVert_2^2` on every
+attained interval. A global solution therefore reaches :math:`X<1`.
+If the endpoint is finite, :math:`X\ge 2` at every attained time,
+so :math:`4h\le(L/2)\lVert a\rVert_2^2`. Taking the supremum gives Theorem 1.
 Uniqueness identifies the maximal flow after *b* with the flow starting at
 *u(b)*. Splitting the action there proves the restart formula.
 
-Integer periodic rescaling also preserves G. For a positive integer N set
-the rescaled field to :math:`x\mapsto N a(Nx)`. Each occupied signed key k moves to Nk, its coefficient
-gains a factor N and its :math:`W_{-1}` contribution stays fixed. A prefix of elapsed
-time H becomes a prefix of time :math:`H/N^2`. The squared Wiener mass and time
-change by reciprocal factors. The formal comparison proves the equality
-for the maximal observable through these rescaled exact prefixes.
+Integer rescaling preserves G. For :math:`a_N(x)=Na(Nx)`, a positive
+integer N moves key k to Nk and multiplies its coefficient by N, preserving
+:math:`W_{-1}`. On the rescaled exact prefix, elapsed time is divided by
+:math:`N^2` and squared Wiener mass is multiplied by :math:`N^2`. Thus both
+the action and its terminal weight agree.
 
 3. Compare one finite reference with an unknown lifetime
 ---------------------------------------------------------
@@ -130,10 +135,8 @@ subinterval [s,t] reads
 
    x(t)+\int_s^t z\leq x(s)+\int_s^t(Ay+y^2/2+r),\quad y^2\leq xz,\quad |U-A|\leq y.
 
-The full convolution enters the price even at keys absent from *V*.
-Finite sums of the row inequalities pass to the limit against the
-integrable dissipation. This also handles a coefficient passing through
-zero. For :math:`D=\lvert p-q\rvert`, the right derivative satisfies
+The price includes outputs absent from *V*. Integrable dissipation lets
+finite row inequalities pass to the limit, including at zeros of a coefficient. For :math:`D=\lvert p-q\rvert`, the right derivative satisfies
 
 .. math::
 
@@ -161,7 +164,7 @@ covers the whole unit interval. Otherwise compare until x first reaches
 current weights. Monotonicity then bounds their eventual difference.
 No information about subsequent field error is needed.
 
-For two exact flows with no contact, suppose their eventual weights
+For two exact flows from initial data *a* and *v* with no contact, suppose their eventual weights
 differ. The larger is positive, so its solution exists at every time
 at which the smaller weight approaches its infimum. Passing along those
 times closes the estimate. This argument gives the exact-flow comparison
@@ -169,7 +172,7 @@ and its zero-data value,
 
 .. math::
 
-   |G(a)-G(b)|\leq 3 W_{-1}(a-b),\qquad G(0)=1.
+   |G(a)-G(v)|\leq 3 W_{-1}(a-v),\qquad G(0)=1.
 
 For a finite reference with an attained endpoint H, apply this Lipschitz
 bound to u(H) and V(H) and use the exact restart. If H is unattained,
@@ -202,8 +205,8 @@ enclosure, while discarding it gives a precise false equality.
 5. A three-dimensional calibration
 -----------------------------------
 
-Consider a = (C cos z, A cos x, B cos y), with A = 2 and B = C = 1/100.
-Take N = 256, :math:`\phi(t)=(1-t/N)^N`, and :math:`V(t)=\phi(t)a` on [0,N]. The six
+Take :math:`a=(\gamma\cos z,\alpha\cos x,\beta\cos y)` with
+:math:`\alpha=2` and :math:`\beta=\gamma=1/100`. Set N = 256, :math:`\phi(t)=(1-t/N)^N`, and :math:`V(t)=\phi(t)a` on [0,N]. The six
 signed input modes have unit length, hence :math:`\Delta a=-a` and
 
 .. math::
@@ -212,33 +215,34 @@ signed input modes have unit length, hence :math:`\Delta a=-a` and
 
 Put s = 101/50 and c = 401/10000, the sums of the absolute amplitudes
 and of their pair products respectively. The ordered convolution produces
-twelve diagonal output rows of length :math:`\sqrt{2}`. For example, A cos x in the
-second component transports B cos y in the third, contributing AB cos x
-sin y in the third component of B(a,a). Its four signed keys have zero
+twelve diagonal output rows of length :math:`\sqrt{2}`. The second component
+transports the third, contributing :math:`\alpha\beta\cos x\sin y`
+in the third component of B(a,a). Its four signed keys have zero
 third coordinate and retain that component after projection. The other
 two products occupy the other two coordinate planes. The inverse-length
-mass of the nonlinear table is at most :math:`c/\sqrt{2}`.
+mass of the nonlinear table is exactly :math:`c/\sqrt{2}`.
 
-With b = N/(2N+1), the integrals of :math:`\phi^2` and :math:`\lvert\phi'+\phi\rvert` are b and 1/(N+1).
+Write :math:`J_N=N/(2N+1)`. The integrals of :math:`\phi^2` and
+:math:`\lvert\phi'+\phi\rvert` are :math:`J_N` and 1/(N+1).
 The terminal field is zero. Dropping the discount in the residual
 integral gives the two inputs for a lower certificate,
 
 .. math::
 
-   p(N)\geq e^{-s^2 b},\qquad C_{\rm seg}\leq 3\left(\frac{s}{N+1}+\frac{bc}{\sqrt{2}}\right).
+   p(N)\geq e^{-s^2 J_N},\qquad C_{\rm seg}\leq 3\left(\frac{s}{N+1}+\frac{J_N c}{\sqrt{2}}\right).
 
 For the exponential lower bound the kernel uses
-:math:`(1-s^2 b/128)^{128}\ge 127/1000`. Combining it with :math:`\sqrt{2}\ge 7/5` gives
+:math:`(1-s^2 J_N/128)^{128}\ge 127/1000`. Combining it with :math:`\sqrt{2}\ge 7/5` gives
 **G(a) > 3/50**. A second application of the exact-flow comparison proves
 globality for every admissible field within the open :math:`W_{-1}` ball of radius
-1/50 about this centre. The six input rows have inverse-length mass
-2.02. The residual calculation obtains its positive answer using their
-arrangement and the decay of the chosen reference.
+1/50 about this centre. The centre has inverse-length mass 101/50. Every field in the open ball
+therefore starts with :math:`W_{-1}>101/50-1/50=2`. The entry test alone
+gives no answer at the initial clock anywhere in this ball. The residual
+calculation uses the arrangement of the six rows and the decay of the reference.
 
 The rational arithmetic replay also takes the three amplitudes equal to
-one. The same coarse pricing returns [0,1], leaving the lifetime open
-for this particular test. Every input state has a well-defined value
-of G even when the selected reference yields a wide interval.
+one. The same taper and coarse price give [0,1]. This calculation leaves the
+sign of G for the equal-shear datum undecided.
 
 6. Finite paths can attain arbitrary accuracy
 ----------------------------------------------
@@ -266,12 +270,10 @@ the approximation of the derivative as well as of the velocity. The
 resulting path approaches the true action, has arbitrarily small total
 price, and can start with :math:`H^5` norm at most :math:`\varepsilon` above that of the input.
 
-There are two ways for the interval to close. A global trajectory has an
-attained rational clock with :math:`W_{-1}` as small as desired. The terminal penalty
+A global trajectory has an attained rational clock with :math:`W_{-1}` as small as desired. The terminal penalty
 in the lower estimate then becomes small. At a finite maximal endpoint
 the attained prefix weights tend to zero, so the upper estimate alone
-becomes small. Both arguments work with the same finite trial class.
-Neither asks the verifier to decide in advance which case it faces.
+becomes small. The search uses the same trial class in both cases.
 
 For the arithmetic, a finite trial exposes the entire defect on the input
 keys and their pairwise sums. A rational clock gives a signed table of
@@ -281,7 +283,7 @@ supplies rational tables approximating one promised admissible :math:`H^5` state
 At query n the :math:`W_{-1}` error is at most 1/(n + 1). For a requested width :math:`\varepsilon`,
 choose that error below :math:`\varepsilon/12`, enclose the sample to width less than :math:`\varepsilon/2`,
 then widen both ends by three times its error and intersect with [0,1].
-The resulting interval contains G(a) and has width less than :math:`\varepsilon`.
+This encloses G(a) to width less than :math:`\varepsilon`.
 
 To enclose the sample, enumerate finite row lists, positive rational
 horizons and arithmetic precisions. Every polynomial trial has a code.
@@ -328,7 +330,7 @@ Conversely, a zero minimum is realized by a state which breaks down.
 The existence of a radius with zero minimum remains open.
 
 
-A finite net can be written down explicitly. Truncate each real and
+For a finite net, truncate each real and
 imaginary coordinate towards zero on a mesh of spacing 1/M. Project onto
 the transverse plane and average the conjugate partners. Each repaired
 row has norm bounded by the original row norm, so boundary points stay
@@ -345,8 +347,7 @@ For integer R and positive integer K, choose N = 1 + 8RK and
 Enclose each accepted centre to width :math:`\varepsilon/2`. Take the least lower endpoint
 and subtract 3/K, then take the least upper endpoint. The minimum lies
 between these rationals. Choosing :math:`3/K\le\varepsilon/2` meets the requested width.
-The number of mesh words makes even small positive-radius computations
-expensive.
+Even small positive radii can require large grids.
 
 8. A question entirely in finite reference paths
 -------------------------------------------------
@@ -365,14 +366,14 @@ rational polynomial path V and a rational horizon H such that
 
 .. math::
 
-   0<H<1+26R^2,\qquad \|V(0)\|_{\dot H^5}\leq R,\qquad U(V,H)<2^{-j}.
+   0<H<1+(2519/1200)R^2,\qquad \|V(0)\|_{\dot H^5}\leq R,\qquad U(V,H)<2^{-j}.
 
 In the forward direction choose R strictly above the initial :math:`H^5` and :math:`L^2`
 norms, leaving room to approximate the initial field. The vanishing
 prefix weight gives an attained rational clock. Section 6 supplies a
 finite path at that clock with multiplier close to the prefix weight
-and arbitrarily small integrated defect. The finite endpoint bound gives
-the common physical-time ceiling.
+and arbitrarily small integrated defect. The finite endpoint bound implies the stated common ceiling
+for the trial horizons.
 
 In the reverse direction each trial certifies an upper bound on G at its
 own starting state. The shared radius and the attained minimum from
@@ -387,25 +388,19 @@ Restarting before a chosen positive clock proves spatial smoothness of
 each synthesized component there. The exact restart identity carries
 G = 0 to that smooth time slice.
 
-This equivalence presents a mathematical target. Its right-hand side
-requires a common radius and trials for every integer j. The existence
-of such a family, and the positivity of the minimum for every fixed
-radius, are opposing open possibilities.
+Whether such a family exists, or the minimum is positive at every radius,
+remains open.
 
 Checking the statements
 -----------------------
 
-The Lean package is named **toromi** and lives in the repository's
-**formal** directory. The conventions throughout are those of its periodic
-strong IVP. Its law supplies the right :math:`H^3` derivative and the Fourier
-equation on attained prefixes.
+In the **formal** package, the periodic strong flow supplies the right
+:math:`H^3` derivative and Fourier equation on attained prefixes. The following
+declarations are in Toromi.Lifetime unless qualified otherwise.
 
-The following identifiers are relative to the namespace Toromi.Lifetime.
-They give a route from each paper claim to its hypotheses and proof.
-
-* **Lifetime and entry.** In LifetimeGlobal, `observable_pos_iff_global`_
-  and `finite_endpoint_bound`_ give Theorem 1. The physical-time restart
-  in LifetimeRestart is `observable_restart`_.
+* **Lifetime and entry.** `observable_pos_iff_global`_, `strict_entry_tail`_,
+  `global_of_strict_entry`_ and `finite_endpoint_lattice`_ give Theorem 1
+  and its entry test. The physical-time restart is `observable_restart`_.
 * **Reference and endpoint.** In LifetimeComparisonLaw,
   `observable_residual`_ and `observable_lipschitz`_ are the two native
   comparison theorems. LifetimeComparisonEnclosure gives
@@ -413,9 +408,9 @@ They give a route from each paper claim to its hypotheses and proof.
   derivative, partial-row and horizon premises and returns both bounds.
 * **Worked examples.** `Certificate.cut_rejoin`_ compares the free join
   with its priced version on the actual heat shear. The conclusions for
-  the three-dimensional datum are `Certificate.centre_actual`_ and
-  `Certificate.centre_ball_global`_. The equal-amplitude row count and
-  clipped interval are `Certificate.equal_shear_rows`_ and
+  the three-dimensional datum are `Certificate.centre_masses`_,
+  `Certificate.centre_actual`_, `Certificate.centre_ball_global`_ and
+  `Certificate.centre_ball_above_two`_. The equal-amplitude checks are `Certificate.equal_shear_rows`_ and
   `Certificate.equal_shear_clipped`_.
 * **Bounded data.** `finite_tail`_ and `measured_distance`_ price
   unseen frequencies. `minimum_attained`_ and `minimum_zero_iff`_
@@ -425,7 +420,7 @@ They give a route from each paper claim to its hypotheses and proof.
 * **Reduction.** `finite_completeness`_ supplies a rational polynomial
   trial at arbitrary positive accuracy. `Name.enclose_spec`_ proves
   termination and containment for an effective input. `smooth_at`_ supplies positive-time
-  smoothness. `smooth_breakdown_iff_small_trials`_ states Theorem 3.
+  smoothness. `smooth_breakdown_iff_bounded_trials`_ states Theorem 3.
   `Scaling.observable_state`_ gives periodic rescaling invariance.
 * **Independent use.** A separate Lake package proves an exact value for
   a unit cosine shear in the third component at frequency (3,4,0).
@@ -433,40 +428,55 @@ They give a route from each paper claim to its hypotheses and proof.
   :math:`G=\exp(-1/50)`. Its exported conclusion is
   `LifetimeClient.observable_exact`_.
 
-Morosi and Pizzocchero bound the lifespan and the state error from an
-approximate torus flow. Here the error being priced is a terminal scalar.
-There are precedents for exponential accumulated costs in
-domain-of-attraction analysis and for using compactness to formulate
-periodic regularity questions quantitatively.
-`Morosi and Pizzocchero (2012) <https://arxiv.org/abs/1104.3832>`_,
-`Meng, Zhou and Liu (2024) <https://arxiv.org/abs/2311.15119>`_ and
-`Tao (2007) <https://arxiv.org/abs/0710.1604>`_.
+Related work
+------------
 
-Source, public declarations, external client and reproduction instructions
-are available in the `Toromi repository <https://github.com/Protonk/toromi>`_.
-The original paper is licensed under CC BY 4.0 and the original code
-and formal proofs under MIT.
+`Lei and Lin (2011) <https://arxiv.org/abs/1203.2699>`_ prove global
+existence on :math:`\mathbb R^3` for divergence-free data whose inverse-frequency
+Fourier norm is strictly below the viscosity. Section 2 uses the periodic
+norm and the paired projected symbol. The exponential of accumulated
+cost has the form of the complement of the bounded function in
+`Zubov’s attraction theory <https://books.google.com/books/about/Methods_of_A_M_Lyapunov_and_Their_Applic.html?id=yOpq0QEACAAJ>`_. `Meng, Zhou and Liu (2025) <https://doi.org/10.1109/TAC.2025.3560653>`_
+give the corresponding weighted evolution for ordinary differential equations.
 
-.. _observable_pos_iff_global: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeGlobal.lean#L9
-.. _finite_endpoint_bound: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeGlobal.lean#L25
-.. _observable_restart: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeRestart.lean#L46
-.. _observable_residual: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeComparisonLaw.lean#L65
-.. _observable_lipschitz: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeComparisonLaw.lean#L50
-.. _observable_enclosure: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeComparisonEnclosure.lean#L26
-.. _Certificate.cut_rejoin: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeCertificateCut.lean#L64
-.. _Certificate.centre_actual: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeCertificateActual.lean#L25
-.. _Certificate.centre_ball_global: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeCertificateActual.lean#L35
-.. _Certificate.equal_shear_rows: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeCertificateEqual.lean#L7
-.. _Certificate.equal_shear_clipped: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeCertificateEqual.lean#L57
-.. _finite_tail: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeMeasurement.lean#L46
-.. _measured_distance: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeMeasurement.lean#L70
-.. _minimum_attained: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeCompact.lean#L92
-.. _minimum_zero_iff: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeMinimum.lean#L19
-.. _Mesh.net_cover: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeNet.lean#L61
-.. _ballMinimumEvaluator: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeBallSearch.lean#L9
-.. _finite_completeness: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeComparisonCompleteness.lean#L100
-.. _Name.enclose_spec: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeSearchComplete.lean#L101
-.. _smooth_at: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeSmoothing.lean#L73
-.. _smooth_breakdown_iff_small_trials: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeSmoothReduction.lean#L9
-.. _Scaling.observable_state: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/formal/Toromi/LifetimeScalingFlow.lean#L91
-.. _LifetimeClient.observable_exact: https://github.com/Protonk/toromi/blob/d7410380386d2e3cab6fe3a53b87281c639182c6/clients/lifetime/lean/ObliqueShear.lean#L177
+`Chernyshenko, Constantin, Robinson and Titi (2007) <https://arxiv.org/abs/math/0607181>`_
+certify a strong solution through a prescribed time from an approximate
+trajectory and its defect. `Robinson and Sadowski (2008) <https://arxiv.org/abs/math/0701268>`_
+give a finite-cover verification procedure that terminates under regularity.
+`Morosi and Pizzocchero (2012) <https://arxiv.org/abs/1104.3832>`_ bound
+lifespan and state error for approximate torus flows.
+`Tao (2007) <https://arxiv.org/abs/0710.1604>`_ uses compactness to relate
+qualitative periodic regularity to quantitative bounds. Here a finite
+reference bounds a terminal scalar on both sides, even when the exact
+flow ends before the reference.
+
+The `Toromi repository <https://github.com/Protonk/toromi>`_ supplies the source, external
+clients and replay instructions. The paper is licensed under CC BY 4.0 and the proofs and code under MIT.
+
+.. _observable_pos_iff_global: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeGlobal.lean#L9
+.. _strict_entry_tail: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeThreshold.lean#L53
+.. _global_of_strict_entry: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeThreshold.lean#L86
+.. _finite_endpoint_lattice: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeEndpoint.lean#L31
+.. _observable_restart: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeRestart.lean#L46
+.. _observable_residual: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonLaw.lean#L65
+.. _observable_lipschitz: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonLaw.lean#L50
+.. _observable_enclosure: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonEnclosure.lean#L26
+.. _Certificate.cut_rejoin: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateCut.lean#L64
+.. _Certificate.centre_masses: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateCalibration.lean#L35
+.. _Certificate.centre_actual: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateActual.lean#L25
+.. _Certificate.centre_ball_global: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateActual.lean#L35
+.. _Certificate.centre_ball_above_two: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateCalibration.lean#L52
+.. _Certificate.equal_shear_rows: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateEqual.lean#L7
+.. _Certificate.equal_shear_clipped: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCertificateEqual.lean#L57
+.. _finite_tail: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeMeasurement.lean#L46
+.. _measured_distance: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeMeasurement.lean#L70
+.. _minimum_attained: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeCompact.lean#L92
+.. _minimum_zero_iff: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeMinimum.lean#L19
+.. _Mesh.net_cover: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeNet.lean#L61
+.. _ballMinimumEvaluator: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeBallSearch.lean#L9
+.. _finite_completeness: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeComparisonCompleteness.lean#L100
+.. _Name.enclose_spec: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeSearchComplete.lean#L101
+.. _smooth_at: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeSmoothing.lean#L73
+.. _smooth_breakdown_iff_bounded_trials: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeSmoothReduction.lean#L16
+.. _Scaling.observable_state: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/formal/Toromi/LifetimeScalingFlow.lean#L91
+.. _LifetimeClient.observable_exact: https://github.com/Protonk/toromi/blob/3dc6fdec9b4dc2f20a2e6c9981a84e0ad0ad1974/clients/lifetime/lean/ObliqueShear.lean#L177
