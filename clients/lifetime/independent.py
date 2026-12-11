@@ -1,4 +1,4 @@
-"""Independent §6 producer using binomial bounds and analytic signed mixed rows."""
+"""Independent §5 producer using binomial bounds and analytic signed mixed rows."""
 from fractions import Fraction as Q
 from itertools import product
 
@@ -35,6 +35,9 @@ def main():
     rows, lo, hi = verify((Q(2), Q(1,100), Q(1,100)), 256)
     assert len(rows)==12 and lo > Q(3,50) and hi < Q(1,5)
     print("centre: 12 signed diagonal rows; 3/50 < G < 1/5")
+    rows, lo, hi = verify((Q(2), Q(1,44), Q(1,44)), 256)
+    assert len(rows) == 12 and lo > Q(1,500) and hi < Q(1,4)
+    print("d=1/44: 12 signed diagonal rows; 1/500 < G < 1/4")
     _, lo, hi = verify((Q(1),)*3, 256)
     assert (lo,hi)==(0,1)
     print("equal shears: [0,1]")

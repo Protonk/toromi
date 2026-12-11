@@ -5,22 +5,30 @@ namespace Toromi.Lifetime.Certificate
 open Sobolev PeriodicStability EndpointConversion GlobalControl SuccessorProcedure Real Set
 noncomputable section
 
-theorem path_initial : path 0 = centreState := by
+theorem UnitTaper.path_initial (U : UnitTaper) : U.path 0 = U.state := by
   apply Subtype.ext
-  change phi 0 • coefficients centre = coefficients centre
+  change phi 0 • coefficients U.table = coefficients U.table
   norm_num [phi]
+
+theorem UnitTaper.segment (U : UnitTaper) :
+    Segment (observable U.state) 1 (pathWeight (fun t => wiener (U.path t).val) 256)
+      (3*((U.s:ℝ)/257 + (256/513)*((U.c:ℝ)/sqrt 2))) := by
+  refine ⟨(pathWeight_pos _ _).le, ?_⟩
+  have h := observable_residual U.state U.path U.defect U.rate (H := 256) (by norm_num)
+    U.path_regular.continuousOn U.rate_cont.continuousOn (fun t _ => U.rate_nonneg t)
+    (fun t _ k => (U.path_deriv t k).hasDerivWithinAt) (fun t _ S => U.path_price t S)
+  dsimp only at h
+  rw [U.path_terminal,U.path_initial,sub_self] at h
+  simpa only [minusOne,negativeRow,Pi.zero_apply,norm_zero,mul_zero,tsum_zero,zero_add] using
+    h.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left U.discounted_price (by norm_num : (0:ℝ) ≤ 3)))
+
+theorem path_initial : path 0 = centreState := centreTaper.path_initial
 
 theorem centre_segment :
     Segment (observable centreState) 1 (pathWeight (fun t => wiener (path t).val) 256)
       (3*((101/50)/257 + (256/513)*((401/10000)/sqrt 2))) := by
-  refine ⟨(pathWeight_pos _ _).le, ?_⟩
-  have h := observable_residual centreState path defect rate (H := 256) (by norm_num)
-    path_regular.continuousOn rate_cont.continuousOn (fun t _ => rate_nonneg t)
-    (fun t _ k => (path_deriv t k).hasDerivWithinAt) (fun t _ S => path_price t S)
-  dsimp only at h
-  rw [path_terminal,path_initial,sub_self] at h
-  simpa only [minusOne,negativeRow,Pi.zero_apply,norm_zero,mul_zero,tsum_zero,zero_add] using
-    h.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left discounted_price (by norm_num : (0:ℝ) ≤ 3)))
+  simpa only [path, centreState, UnitTaper.state, centreTaper, Rat.cast_div, Rat.cast_ofNat] using
+    centreTaper.segment
 
 theorem centre_actual : 3/50 < observable centreState := by
   have h := (abs_le.mp centre_segment.bound).1

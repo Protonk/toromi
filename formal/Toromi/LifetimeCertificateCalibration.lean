@@ -8,7 +8,7 @@ open Sobolev PeriodicStability EndpointConversion GlobalControl SuccessorProcedu
 noncomputable section
 
 /-- Sum exact rational coefficient amplitudes on a single frequency shell. -/
-private theorem exactShellMass (U : Poly) (d : ℚ) (q : Lattice → ℚ)
+theorem exact_shell_mass (U : Poly) (d : ℚ) (q : Lattice → ℚ)
     (rows : ∀ k ∈ Arithmetic.seats U,
       (wave k).sq = d ∧ 0 ≤ q k ∧ (coeff U (wave k)).absSq = (q k)^2) :
     minusOne (coefficients U) = (∑ k ∈ Arithmetic.seats U, q k : ℚ) / Real.sqrt (d : ℝ) := by
@@ -37,8 +37,8 @@ theorem centre_masses :
     minusOne (bilinear centreState.val centreState.val) = (401/10000) / Real.sqrt 2 := by
   let input : Lattice → ℚ := fun k => if k.1 = 0 then 1/200 else 1
   let output : Lattice → ℚ := fun k => if k.1 = 0 then 1/40000 else 1/200
-  have a := exactShellMass centre 1 input (by decide +kernel)
-  have b := exactShellMass mixed 2 output (by decide +kernel)
+  have a := exact_shell_mass centre 1 input (by decide +kernel)
+  have b := exact_shell_mass mixed 2 output (by decide +kernel)
   have sa : ∑ k ∈ Arithmetic.seats centre, input k = 101/50 := by decide +kernel
   have sb : ∑ k ∈ Arithmetic.seats mixed, output k = 401/10000 := by decide +kernel
   have flow : bilinear centreState.val centreState.val = coefficients mixed :=

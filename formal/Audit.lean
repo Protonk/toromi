@@ -629,6 +629,12 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.Lifetime.Certificate.centre_masses
 #print axioms Toromi.Lifetime.Certificate.centre_ball_above_two
 #print axioms Toromi.Lifetime.Certificate.centre_actual
+#print axioms Toromi.Lifetime.Certificate.centre_comparison
+#print axioms Toromi.Lifetime.Certificate.second_comparison
+#print axioms Toromi.Lifetime.Certificate.shear_observable
+#print axioms Toromi.Lifetime.Certificate.shear_size
+#print axioms Toromi.Lifetime.ballMinimum_shear_bound
+#print axioms Toromi.Lifetime.ballMinimum_tendsto_zero
 
 open Lean in
 run_cmd

@@ -23,41 +23,58 @@ theorem shear_zero : observable (shearState 0) = 1 := by
   have h := finite_terminal [] _ hz (M := 0) (by norm_num [ProducedMode.majorant,ThreeShear.bound]) (by norm_num)
   exact le_antisymm (G_le_one _) (by simpa using h)
 
+theorem shear_distance (r : ℝ) : minusOne (shearState r).val = |r| := by
+  suffices minusOne (shearState r).val = wiener (shearState r).val by rw [this,shear_mass]
+  apply tsum_congr
+  intro k
+  by_cases mem : wave k ∈ shearTable.map Mode.k
+  · have support : ∀ l ∈ shearTable.map Mode.k, l.sq = 1 := by decide +kernel
+    have hl := frequency_sq k
+    rw [support _ mem] at hl
+    have len : length k = 1 := by
+      norm_cast at hl
+      nlinarith [norm_nonneg (vector k),show 0 ≤ length k from norm_nonneg _]
+    simp only [negativeRow,len,inv_one,one_mul]
+  · change (length k)⁻¹ * ‖r • coefficients shearTable k‖ = ‖r • coefficients shearTable k‖
+    simp [coefficients_zero _ _ (coeff_outside _ _ mem)]
+
 theorem heat_distance (t : ℝ) :
     minusOne ((heatShear t).val-(shearState 0).val) = exp (-t) := by
-  change minusOne (exp (-t) • coefficients shearTable - (0:ℝ) • coefficients shearTable) = _
-  rw [zero_smul,sub_zero]
-  have e : minusOne (exp (-t) • coefficients shearTable) = wiener (heatShear t).val := by
-    apply tsum_congr
-    intro k
-    by_cases mem : wave k ∈ shearTable.map Mode.k
-    · have support : ∀ l ∈ shearTable.map Mode.k, l.sq = 1 := by decide +kernel
-      have hl := frequency_sq k
-      rw [support _ mem] at hl
-      have len : length k = 1 := by
-        norm_cast at hl
-        nlinarith [norm_nonneg (vector k),show 0 ≤ length k from norm_nonneg _]
-      simp only [negativeRow,len,inv_one,one_mul]; rfl
-    · change (length k)⁻¹ * ‖exp (-t) • coefficients shearTable k‖ = ‖exp (-t) • coefficients shearTable k‖
-      simp [coefficients_zero _ _ (coeff_outside _ _ mem)]
-  rw [e,heatShear,shear_mass,abs_of_pos (exp_pos _)]
+  have hz : (shearState 0).val = 0 := zero_smul ℝ _
+  rw [hz,sub_zero,heatShear,shear_distance,abs_of_pos (exp_pos _)]
 
-theorem heat_actual : observable (heatShear 0) = exp (-(1:ℝ)/2) := by
+/-- The exact observable of a real cosine shear of arbitrary signed amplitude. -/
+theorem shear_observable (A : ℝ) : observable (shearState A) = exp (-A^2/2) := by
   have dw := tendsto_exp_neg_atTop_nhds_zero
-  have dG : Tendsto (fun t => observable (heatShear t)) atTop (𝓝 1) := by
+  have dG : Tendsto (fun t => observable (shearState (A * exp (-t)))) atTop (𝓝 1) := by
     apply tendsto_iff_dist_tendsto_zero.mpr
-    apply squeeze_zero (fun t => dist_nonneg)
+    apply squeeze_zero (fun _ => dist_nonneg)
     · intro t
-      simpa only [Real.dist_eq,←shear_zero,heat_distance] using observable_lipschitz (heatShear t) (shearState 0)
-    · simpa only [mul_zero] using dw.const_mul 3
-  have dp : Tendsto (pathWeight (fun s => exp (-s))) atTop (𝓝 (exp (-(1:ℝ)/2))) := by
-    rw [show pathWeight (fun s => exp (-s)) = fun t => exp (-(1-exp (-t)^2)/2) from funext heat_weight]
-    simpa using ((((tendsto_const_nhds (x := (1:ℝ))).sub (dw.pow 2)).neg.div_const 2).rexp)
+      have lip := observable_lipschitz (shearState (A * exp (-t))) (shearState 0)
+      have hz : (shearState 0).val = 0 := zero_smul ℝ _
+      simpa only [Real.dist_eq, shear_zero, hz, sub_zero, shear_distance, abs_mul,
+        abs_of_pos (exp_pos _)] using lip
+    · simpa only [mul_zero] using (dw.const_mul |A|).const_mul 3
+  have wt (t : ℝ) : pathWeight (fun s => |A| * exp (-s)) t =
+      exp (A^2 * (-(1-exp (-t)^2)/2)) := by
+    have h := Real.exp_injective (heat_weight t)
+    unfold pathWeight at *
+    simp_rw [mul_pow, sq_abs]
+    rw [intervalIntegral.integral_const_mul]
+    congr 1
+    linarith only [congrArg (fun x : ℝ => A^2 * x) h]
+  have dp : Tendsto (pathWeight (fun s => |A| * exp (-s))) atTop (𝓝 (exp (-A^2/2))) := by
+    simp_rw [show pathWeight (fun s => |A| * exp (-s)) = _ from funext wt]
+    convert! ((((tendsto_const_nhds (x := (1:ℝ))).sub (dw.pow 2)).neg.div_const 2).const_mul (A^2)).rexp using 1
+    norm_num
+    ring
   have f := dp.mul dG
   simp only [mul_one] at f
-  have h : Tendsto (fun _ : ℝ => observable (heatShear 0)) atTop (𝓝 (exp (-(1:ℝ)/2))) :=
-    f.congr' (eventually_atTop.2 ⟨0,fun _ ht => (heat_segment ht).symm⟩)
-  exact tendsto_nhds_unique tendsto_const_nhds h
+  exact tendsto_nhds_unique tendsto_const_nhds
+    (f.congr' (eventually_atTop.2 ⟨0,fun _ ht => (shear_segment A ht).symm⟩))
+
+theorem heat_actual : observable (heatShear 0) = exp (-(1:ℝ)/2) := by
+  simpa [heatShear] using shear_observable 1
 
 /-- At the cut with half the initial amplitude, the free-jump prediction is
 strictly above the actual answer. The price multiplies the jump by its prefix weight. -/

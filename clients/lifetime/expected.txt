@@ -1,4 +1,7 @@
-three interacting shears: [64491/1000000, 196551/1000000]
+d=1/100 exact shear: [15067/200000, 24417/125000]
+d=1/100 interacting taper: [64491/1000000, 196551/1000000]
+d=1/44 exact shear: [0, 271699/1000000]
+d=1/44 interacting taper: [823/250000, 244611/1000000]
 equal shears: [0, 1]
 heat shear true: [60653/100000, 606531/1000000]
 heat shear omitted jump (rejected): [687289/1000000, 68729/100000]

@@ -40,7 +40,9 @@ theorem shear_vector (r : ℝ) (k : Lattice) :
     simp [hl]
   · simp [coefficients_zero _ _ (coeff_outside _ _ mem)]
 
-theorem shear_mass (r : ℝ) : wiener (shearState r).val = |r| := by
+theorem shear_norm_row (r : ℝ) (k : Lattice) :
+    ‖(shearState r).val k‖ =
+      (if k = (-1,0,0) then |r|/2 else 0) + (if k = (1,0,0) then |r|/2 else 0) := by
   let j : Lattice := (-1,0,0)
   let l : Lattice := (1,0,0)
   have jl : j ≠ l := by decide
@@ -50,45 +52,57 @@ theorem shear_mass (r : ℝ) : wiener (shearState r).val = |r| := by
     apply (Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num : (0:ℝ) < 1/2)).mpr
     norm_num [v,packed,ThreeShear.realVec,Interpretation.component,Interpretation.embed,Fin.sum_univ_three,
       Complex.sq_norm,Complex.normSq_apply,show (2 : Fin 3) ≠ 0 by decide]
-  have row (k : Lattice) : ‖(shearState r).val k‖ =
-      (if k = j then |r|/2 else 0) + (if k = l then |r|/2 else 0) := by
-    change ‖r • coefficients shearTable k‖ = _
-    simp only [norm_smul,Real.norm_eq_abs,shearTable,coefficients_cons,coefficients_zero [] k rfl,add_zero]
-    change |r| * ‖if k=j then packed v + (if k=l then packed v else 0) else (if k=l then packed v else 0)‖ = _
-    by_cases hj : k=j
-    · subst k; simp [jl,nv]; ring
-    by_cases hl : k=l
-    · subst k; simp [jl.symm,nv]; ring
-    simp [hj,hl]
+  change ‖r • coefficients shearTable k‖ = _
+  simp only [norm_smul,Real.norm_eq_abs,shearTable,coefficients_cons,coefficients_zero [] k rfl,add_zero]
+  change |r| * ‖if k=j then packed v + (if k=l then packed v else 0) else (if k=l then packed v else 0)‖ = _
+  change _ = (if k=j then |r|/2 else 0) + (if k=l then |r|/2 else 0)
+  by_cases hj : k=j
+  · subst k; simp [jl,nv]; ring
+  by_cases hl : k=l
+  · subst k; simp [jl.symm,nv]; ring
+  simp [hj,hl]
+
+theorem shear_mass (r : ℝ) : wiener (shearState r).val = |r| := by
+  let j : Lattice := (-1,0,0)
+  let l : Lattice := (1,0,0)
   unfold wiener
-  simp_rw [row]
+  simp_rw [shear_norm_row]
   rw [((hasSum_ite_eq j (|r|/2)).summable).tsum_add ((hasSum_ite_eq l (|r|/2)).summable)]
   simp
 
 def heatShear (t : ℝ) := shearState (exp (-t))
 
-theorem heat_segment {H : ℝ} (hH : 0 ≤ H) :
-    observable (heatShear 0) = pathWeight (fun t => exp (-t)) H * observable (heatShear H) := by
-  have cv : Continuous (fun t => hilbert3 (heatShear t)) := by
-    have eq : (fun t => hilbert3 (heatShear t)) = fun t => exp (-t) • hilbert3 (shearState 1) := by
+theorem shear_segment (A : ℝ) {H : ℝ} (hH : 0 ≤ H) :
+    observable (shearState A) = pathWeight (fun t => |A| * exp (-t)) H *
+      observable (shearState (A * exp (-H))) := by
+  let V (t : ℝ) := shearState (A * exp (-t))
+  have cv : Continuous (fun t => hilbert3 (V t)) := by
+    have eq : (fun t => hilbert3 (V t)) = fun t => (A * exp (-t)) • hilbert3 (shearState 1) := by
       funext t
       apply lp.ext
       funext k
-      change length k ^ 3 • (exp (-t) • coefficients shearTable k) =
-        exp (-t) • length k ^ 3 • (1:ℝ) • coefficients shearTable k
+      change length k ^ 3 • ((A * exp (-t)) • coefficients shearTable k) =
+        (A * exp (-t)) • length k ^ 3 • (1:ℝ) • coefficients shearTable k
       rw [one_smul,smul_comm]
     rw [eq]; fun_prop
-  have h := observable_residual (heatShear 0) heatShear (fun _ _ => 0) (fun _ => 0)
+  have h := observable_residual (V 0) V (fun _ _ => 0) (fun _ => 0)
     hH cv.continuousOn continuousOn_const (fun _ _ => le_rfl) (by
       intro t _ k
-      rw [heatShear,shear_vector,add_zero]
+      change HasDerivWithinAt _ (vectorField 1 (shearState (A * exp (-t))).val k + 0) _ _
+      rw [shear_vector,add_zero]
       have d : HasDerivAt (fun s : ℝ => exp (-s)) (-exp (-t)) t := by
         simpa using ((hasDerivAt_id t).neg.exp)
-      exact (d.smul_const (coefficients shearTable k)).hasDerivWithinAt) (fun _ _ _ => by simp [negativeRow])
+      have dr : HasDerivAt (fun s : ℝ => A * exp (-s)) (-(A * exp (-t))) t := by
+        simpa only [mul_neg] using d.const_mul A
+      exact (dr.smul_const (coefficients shearTable k)).hasDerivWithinAt) (fun _ _ _ => by simp [negativeRow])
   dsimp only at h
   simp only [sub_self,minusOne,negativeRow,Pi.zero_apply,norm_zero,mul_zero,tsum_zero,
     intervalIntegral.integral_zero,zero_add,abs_nonpos_iff,sub_eq_zero] at h
-  simpa only [heatShear,shear_mass,abs_of_pos (exp_pos _)] using h
+  simpa only [V,neg_zero,exp_zero,mul_one,shear_mass,abs_mul,abs_of_pos (exp_pos _)] using h
+
+theorem heat_segment {H : ℝ} (hH : 0 ≤ H) :
+    observable (heatShear 0) = pathWeight (fun t => exp (-t)) H * observable (heatShear H) := by
+  simpa [heatShear] using shear_segment 1 hH
 
 end
 end Toromi.Lifetime.Certificate

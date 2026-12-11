@@ -63,50 +63,70 @@ noncomputable section
 
 def centreState : State := ⟨coefficients centre, centre_legal, finite_square_summable 5 centre⟩
 
-theorem centre_symbol (r : ℝ) (k : Lattice) :
-    vectorField 1 (r • coefficients centre) k =
-      (-r) • coefficients centre k + r^2 • coefficients mixed k := by
-  let a := MildState.packed _ (finite_square_summable 3 centre) centre_legal
-  have raw : MildState.raw a = coefficients centre := OpeningPolynomial.raw_table _ _
-  have rawr : MildState.raw (r • a) = r • coefficients centre := by
+/-- A finite datum on the unit shell, with the full nonlinear output on the
+squared-length-two shell. The two rational majorants price the residual. -/
+structure UnitTaper where
+  table : Poly
+  legal : admissible (coefficients table)
+  s : ℚ
+  c : ℚ
+  unit_keys : ∀ k ∈ table.map Mode.k, k.sq = 1
+  input_sum : ProducedMode.majorant 0 table = s
+  diagonal_keys : ∀ k ∈ (Sparse.B table table).map Mode.k, k.sq = 2
+  output_sum : ProducedMode.majorant 0 (Sparse.B table table) = c
+
+def centreTaper : UnitTaper :=
+  ⟨centre, centre_legal, 101/50, 401/10000, centre_rows.1, centre_rows.2.1,
+    centre_rows.2.2.1, centre_rows.2.2.2.1⟩
+
+namespace UnitTaper
+
+def state (U : UnitTaper) : State := ⟨coefficients U.table, U.legal, finite_square_summable 5 _⟩
+
+theorem symbol (U : UnitTaper) (r : ℝ) (k : Lattice) :
+    vectorField 1 (r • coefficients U.table) k =
+      (-r) • coefficients U.table k + r^2 • coefficients (Sparse.B U.table U.table) k := by
+  let a := MildState.packed _ (finite_square_summable 3 U.table) U.legal
+  have raw : MildState.raw a = coefficients U.table := OpeningPolynomial.raw_table _ _
+  have rawr : MildState.raw (r • a) = r • coefficients U.table := by
     rw [OpeningPolynomial.raw_scale,raw]
-  have b : bilinear (r • coefficients centre) (r • coefficients centre) k =
-      r^2 • coefficients mixed k := by
+  have b : bilinear (r • coefficients U.table) (r • coefficients U.table) k =
+      r^2 • coefficients (Sparse.B U.table U.table) k := by
     rw [←rawr,←OpeningPolynomial.decode_product]
     simp only [MildState.bounded_product.smul_left,MildState.bounded_product.smul_right,
-      map_smul,OpeningPolynomial.decode_product,raw,←FiniteEvolution.bilinear,smul_smul,pow_two,mixed]
+      map_smul,OpeningPolynomial.decode_product,raw,←FiniteEvolution.bilinear,smul_smul,pow_two]
   rw [vectorField,one_smul,b]
   congr 1
-  by_cases mem : wave k ∈ centre.map Mode.k
+  by_cases mem : wave k ∈ U.table.map Mode.k
   · have hl := frequency_sq k
-    rw [centre_rows.1 _ mem] at hl
+    rw [U.unit_keys _ mem] at hl
     norm_cast at hl
     simp [PeriodicStability.laplacian,hl]
   · simp [PeriodicStability.laplacian,coefficients_zero _ _ (coeff_outside _ _ mem)]
 
 /-- The actual Fourier residual of any scalar-amplitude path, row by row. -/
-theorem centre_residual (r d : ℝ) (k : Lattice) :
-    d • coefficients centre k - vectorField 1 (r • coefficients centre) k =
-      (d+r) • coefficients centre k + (-r^2) • coefficients mixed k := by
-  rw [centre_symbol]; module
+theorem residual (U : UnitTaper) (r d : ℝ) (k : Lattice) :
+    d • coefficients U.table k - vectorField 1 (r • coefficients U.table) k =
+      (d+r) • coefficients U.table k + (-r^2) • coefficients (Sparse.B U.table U.table) k := by
+  rw [U.symbol]; module
 
-theorem centre_price (r d : ℝ) :
-    Summable (negativeRow (fun k => d • coefficients centre k - vectorField 1 (r • coefficients centre) k)) ∧
-    minusOne (fun k => d • coefficients centre k - vectorField 1 (r • coefficients centre) k) ≤
-      |d+r| *(101/50) + r^2*((401/10000)/sqrt 2) := by
-  have u := shell_mass centre_rows.1
-  have v := shell_mass centre_rows.2.2.1
-  rw [centre_rows.2.1] at u
-  rw [centre_rows.2.2.2.1] at v
+theorem price (U : UnitTaper) (r d : ℝ) :
+    Summable (negativeRow (fun k => d • coefficients U.table k - vectorField 1 (r • coefficients U.table) k)) ∧
+    minusOne (fun k => d • coefficients U.table k - vectorField 1 (r • coefficients U.table) k) ≤
+      |d+r| *(U.s:ℝ) + r^2*((U.c:ℝ)/sqrt 2) := by
+  have u := shell_mass U.unit_keys
+  have v := shell_mass U.diagonal_keys
+  rw [U.input_sum] at u
+  rw [U.output_sum] at v
   norm_num at u v
   let A := |d+r|
   let B := r^2
   have bound (k : Lattice) : negativeRow
-      (fun k => d • coefficients centre k - vectorField 1 (r • coefficients centre) k) k ≤
-      A * negativeRow (coefficients centre) k + B * negativeRow (coefficients mixed) k := by
-    simp only [negativeRow,centre_residual]
-    have e := mul_le_mul_of_nonneg_left (norm_add_le ((d+r) • coefficients centre k)
-      ((-r^2) • coefficients mixed k)) (inv_nonneg.mpr (norm_nonneg _ : 0 ≤ length k))
+      (fun k => d • coefficients U.table k - vectorField 1 (r • coefficients U.table) k) k ≤
+      A * negativeRow (coefficients U.table) k + B * negativeRow (coefficients (Sparse.B U.table U.table)) k := by
+    simp only [negativeRow,U.residual]
+    have e := mul_le_mul_of_nonneg_left (norm_add_le ((d+r) • coefficients U.table k)
+      ((-r^2) • coefficients (Sparse.B U.table U.table) k)) (inv_nonneg.mpr (norm_nonneg _ : 0 ≤ length k))
     simp only [norm_smul,Real.norm_eq_abs,abs_neg,abs_of_nonneg (sq_nonneg r)] at e
     apply e.trans_eq
     dsimp [A,B,length]; ring
@@ -120,6 +140,22 @@ theorem centre_price (r d : ℝ) :
   apply add_le_add (mul_le_mul_of_nonneg_left u.2 (abs_nonneg _))
   apply mul_le_mul_of_nonneg_left _ (sq_nonneg r)
   simpa only [div_eq_mul_inv, mul_comm] using v.2
+
+end UnitTaper
+
+theorem centre_symbol (r : ℝ) (k : Lattice) :
+    vectorField 1 (r • coefficients centre) k =
+      (-r) • coefficients centre k + r^2 • coefficients mixed k := centreTaper.symbol r k
+
+theorem centre_residual (r d : ℝ) (k : Lattice) :
+    d • coefficients centre k - vectorField 1 (r • coefficients centre) k =
+      (d+r) • coefficients centre k + (-r^2) • coefficients mixed k := centreTaper.residual r d k
+
+theorem centre_price (r d : ℝ) :
+    Summable (negativeRow (fun k => d • coefficients centre k - vectorField 1 (r • coefficients centre) k)) ∧
+    minusOne (fun k => d • coefficients centre k - vectorField 1 (r • coefficients centre) k) ≤
+      |d+r| *(101/50) + r^2*((401/10000)/sqrt 2) := by
+  simpa only [centreTaper, Rat.cast_div, Rat.cast_ofNat] using centreTaper.price r d
 
 end
 end Toromi.Lifetime.Certificate

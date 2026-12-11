@@ -1,6 +1,6 @@
 import Toromi.LifetimeEndpoint
-import Toromi.LifetimeCertificateCalibration
-import Toromi.LifetimeCertificateCut
+import Toromi.LifetimeTaperComparison
+import Toromi.LifetimeShearMinimum
 import Toromi.LifetimeCertificateEqual
 import Toromi.LifetimeScalingAudit
 import Toromi.LifetimeScalingFlow

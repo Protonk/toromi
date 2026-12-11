@@ -45,9 +45,22 @@ def diagonal_client(amplitudes, n):
 
 
 def main():
-    positive = diagonal_client((Q(2),Q(1,100),Q(1,100)), 256)
-    assert positive[0] > Q(3,50)
-    report("three interacting shears", positive)
+    heat_lo, heat_hi = exponential(Q(2), 60)
+    base = shears((Q(2), Q(0), Q(0)))
+    for d in (Q(1,100), Q(1,44)):
+        amplitudes = (Q(2), d, d)
+        delta = f.combine(shears(amplitudes), f.scale(-1, base))
+        # Four unit-frequency rows of magnitude d/2 give W₋₁ = 2d exactly.
+        assert len(delta) == 4 and all(f.sq(k) == 1 for k in delta)
+        assert all(sum(c.re**2 + c.im**2 for c in row) == (d/2)**2 for row in delta.values())
+        shear = (max(0, heat_lo - 6*d), min(1, heat_hi + 6*d))
+        taper = diagonal_client(amplitudes, 256)
+        if d == Q(1,100):
+            assert Q(3,50) < taper[0] < shear[0] <= shear[1] < taper[1]
+        else:
+            assert heat_hi < 6*d and shear[0] == 0 < taper[0]
+        report(f"d={d} exact shear", shear)
+        report(f"d={d} interacting taper", taper)
     inconclusive = diagonal_client((Q(1),)*3, 256)
     assert inconclusive == (0,1)
     report("equal shears", inconclusive)
