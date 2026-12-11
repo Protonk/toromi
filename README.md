@@ -40,6 +40,6 @@ ulimit -Sn 16384
 LEAN_NUM_THREADS=2 ./scripts/check.sh
 ```
 
-The check builds the libraries and their clients, audits assumptions, replays exports with both kernels, and exercises the nineteen standard corrupted certificates. It prints the directory containing its logs. Each experiment also has a smaller reproduction command. [Replay levels and toolchains](LIBRARY.md#replay-levels) · [Earlier verification records](experiments/control-transfer-report.md)
+The check builds the libraries and their clients, audits assumptions, replays exports with both kernels, and exercises the nineteen standard corrupted certificates. It prints the directory containing its logs. Each experiment also has a smaller reproduction command. [Lifetime replay and external builds](experiments/lifetime/report.md) · [Replay levels and toolchains](LIBRARY.md#replay-levels) · [Earlier verification records](experiments/control-transfer-report.md)
 
 Original code and proofs are available under the [MIT License](LICENSE). The original papers are available under [CC BY 4.0](paper/LICENSE.md).
