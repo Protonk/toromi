@@ -622,6 +622,10 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.Lifetime.observable_restart
 #print axioms Toromi.Lifetime.observable_lipschitz
 #print axioms Toromi.Lifetime.observable_residual
+#print axioms Toromi.Lifetime.global_of_strict_entry
+#print axioms Toromi.Lifetime.finite_endpoint_of_negative_h1
+#print axioms Toromi.Lifetime.Certificate.centre_masses
+#print axioms Toromi.Lifetime.Certificate.centre_ball_above_two
 #print axioms Toromi.Lifetime.Certificate.centre_actual
 
 open Lean in
