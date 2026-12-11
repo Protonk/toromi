@@ -18,7 +18,7 @@ ROOTS = (
 )
 PRINT = (
     "paper/lifetime-observable.rst", "paper/lifetime-observable.pdf",
-    "paper/build-lifetime.sh", "paper/paper.yaml",
+    "paper/build-lifetime.sh", "paper/lean-links.lua",
 )
 PACKAGE = ("formal/lean-toolchain", "formal/lake-manifest.json", "formal/lakefile.toml")
 IMPORT = re.compile(r"^import (Toromi(?:\.\w+)*)\s*$", re.MULTILINE)
@@ -41,7 +41,7 @@ def declaration_client():
     """Resolve each printed Lean name under the namespace specified in the appendix."""
     paper = (ROOT / "paper/lifetime-observable.rst").read_text()
     appendix = paper.split("Checking the statements\n", 1)[1]
-    names = re.findall(r"``([A-Za-z][\w.]*)``", appendix)
+    names = re.findall(r"`([A-Za-z][\w.]*)`_", appendix)
     if not names:
         raise ValueError("no Lean declarations in the paper appendix")
     checks = []

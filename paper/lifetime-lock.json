@@ -184,8 +184,8 @@
   "formal/lake-manifest.json": "420c22845faa43fd76b0c29834afbdb9cf19ec8885ff4b48572f80b1b932366c",
   "formal/lakefile.toml": "e854ccb2c9fd5406b957fe6c8ca43e8e3609ac354c1cf2b27b66eed034b3d18c",
   "formal/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-  "paper/build-lifetime.sh": "d08185869ec35cda43ba2fdb9bd7a52690124e8e7c70298392b9155e8ce9765e",
-  "paper/lifetime-observable.pdf": "7b6a8c082f733626cbef4aad5ac0c59c56fdf005e2499067c991dfdb8180bdcc",
-  "paper/lifetime-observable.rst": "2a62aeb3f11f9e9d3cde827c5fbaf68a968dfce5795938f8e9661449886ec649",
-  "paper/paper.yaml": "fd5c80321e90642ed282f43bcdbebcb58d54abc808a9f8d236c3a4e945a2f177"
+  "paper/build-lifetime.sh": "d72a36a734f045c116968efd372f609f1d6b849cb311bd8971c8d41cd3c92da6",
+  "paper/lean-links.lua": "da375224ba7e342942bc8fb7db2d32d79383997f968936aa68996dd333f835f1",
+  "paper/lifetime-observable.pdf": "a84aae93676a94390fbbfb1bbf0cdcaa4d7ea8587dda236116aee7c479a8d4ec",
+  "paper/lifetime-observable.rst": "9b18eb27940f1103866d9869afd9c98919e90f173b4fb5fec5b17da1c498f16b"
 }
