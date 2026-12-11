@@ -1,4 +1,4 @@
-import Toromi.LifetimeThreshold
+import Toromi.LifetimeEndpoint
 import Toromi.LifetimeCertificateCalibration
 import Toromi.LifetimeCertificateCut
 import Toromi.LifetimeCertificateEqual
