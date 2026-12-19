@@ -8,6 +8,7 @@ import Toromi.Client.ControlRefusals
 import Toromi.Client.LifetimeReview
 import Toromi.Client.LifetimeOblique
 import Toromi.Client.LifetimeMeasured
+import Toromi.Client.Thread
 import Lean.Util.CollectAxioms
 
 #print axioms Toromi.ObservableRows.rows
@@ -618,6 +619,8 @@ import Lean.Util.CollectAxioms
 #print axioms Toromi.Client.LifetimeReview.named_input
 #print axioms Toromi.Client.LifetimeReview.minimum_interval
 #print axioms LifetimeClient.observable_exact
+#print axioms OneThread.observable_exact
+#print axioms OneThread.after_shutter
 #print axioms Toromi.Lifetime.observable_pos_iff_global
 #print axioms Toromi.Lifetime.observable_restart
 #print axioms Toromi.Lifetime.observable_lipschitz

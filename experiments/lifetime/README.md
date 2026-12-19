@@ -22,6 +22,34 @@ Run `python3 -B clients/lifetime/independent.py` for a second implementation of 
 
 The two Python producers compare all twelve signed complex rows of the §5 interaction in the paper, including their vector components. The Rocq client independently reconstructs the rational tables and their mass, support and shell counts with its own sparse convolution. Its segment theorem uses Q arithmetic. The native-flow shear test in Lean uses the full vector field for a unit cosine and zero defect, computes the lifetime exactly, then tests the missing and charged join at log 2.
 
+## One thread
+
+[Figure 1](https://protonk.github.io/toromi/) follows one vertical line through the unforced solution. Set v(z) = (sin z, cos z, 0), A = 27/20 and B = 9/5. At viscosity one on the torus of side 2π the velocity is
+
+    u(t,z) = A exp(−t) v(z) + B exp(−4t) v(2z + 7/10).
+
+The amplitudes, polarizations and phases belong to the initial datum. The field is horizontal and depends only on height. All ordered transport terms vanish and the pressure can be zero. Diffusion gives the two decay rates. The full equation has zero residual.
+
+Mark (0,0,z) at time zero. Height stays fixed, so integration gives the horizontal displacement
+
+    A (1 − exp(−t)) v(z) + (B/4) (1 − exp(−4t)) v(2z + 7/10).
+
+The [renderer](../../site/thread.js) displays a lift of one period centred at z = 1.03, with 384 equal intervals of initial height. It draws the same thread at 384 equally spaced times including 0 and 17/25. Each original interval gets equal ink at each reading. The cut, exposure, projection and viewing angle belong to the drawing. The line is passive and the velocity evolves without intervention.
+
+The positive Fourier vector for a unit wave of phase θ is exp(iθ)(−i,1,0)/2. Its negative partner is the conjugate. Thus W₀ = √2 (A exp(−t) + B exp(−4t)). Integrating its square from T to infinity gives
+
+    R(T) = A² exp(−2T) + (4AB/5) exp(−5T) + (B²/4) exp(−8T).
+
+In [Thread.lean](../../clients/lifetime/Thread.lean), `OneThread.equation` checks every signed frequency. `shutter` uses the zero-defect case of the comparison theorem. `weight_exact` gives exp(R(T) − R(0)) and `after_shutter` gives exp(−R(T)). Their product is the lifetime observable for the initial field. At T = 17/25 the factors round to 0.01759 and 0.58499. The exact product is exp(−9153/2000).
+
+From the repository root, check this client against the local library.
+
+```sh
+cd formal
+lake build Toromi.LifetimeComparisonDensity Toromi.LifetimeComparisonEnclosure
+lake env lean -DwarningAsError=true ../clients/lifetime/Thread.lean
+```
+
 ## Search from an effective input
 
 `search.enclose_until(name, width)` takes a positive rational width. For each nonnegative integer j the caller supplies an admissible finite rational Fourier table `name(j)` lying within 2⁻ʲ in W₋₁ of one fixed, promised admissible H⁵ datum. This distance is information supplied by the caller. The trial pays for it as well as for the measured mismatch to its reference.

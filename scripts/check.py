@@ -232,7 +232,7 @@ def main():
         for unit in ("CubicAccept", "CubicReview"):
             lean(unit)
             rocq(unit)
-        for unit in ("LifetimeOblique", "LifetimeMeasured", "TrialCodeReview", "EvaluatorSmoke", "MeshReview", "SearchReview"):
+        for unit in ("LifetimeOblique", "LifetimeMeasured", "Thread", "TrialCodeReview", "EvaluatorSmoke", "MeshReview", "SearchReview"):
             lean(unit, dest=report / f"{unit}-build.txt")
         lean("LifetimeReview")
         rocq("LifetimeReview")
@@ -246,7 +246,7 @@ def main():
         audited = set(re.findall(r"^assumption audit (\S+) ", assumptions, re.M))
         required = {".".join(p.relative_to(FORMAL).with_suffix("").parts)
                     for p in (FORMAL / "Toromi").rglob("*.lean")}
-        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview", "SuccessorData", "SuccessorReview", "CubicLiterals", "CubicBudget", "CubicAccept", "CubicReview", "LifetimeReview", "LifetimeOblique", "LifetimeMeasured", "ControlRefusals"))
+        required.update("Toromi.Client." + unit for unit in ("Certificate", "Inputs", "Review", "ShearData", "ShearReview", "ContinueReview", "SuccessorData", "SuccessorReview", "CubicLiterals", "CubicBudget", "CubicAccept", "CubicReview", "LifetimeReview", "LifetimeOblique", "LifetimeMeasured", "Thread", "ControlRefusals"))
         if not required <= audited:
             raise RuntimeError(f"missing Lean assumption audits for {required - audited}")
         shutil.copy2(ROOT / "rocq/Audit.v", stage)
@@ -256,7 +256,7 @@ def main():
             raise RuntimeError("Rocq assumption count mismatch")
         print("Replaying Toromi exports with leanchecker and rocq check.", flush=True)
         run(["leanchecker", "-v", "Toromi"], cwd=FORMAL, env=en, report=report / "lean-replay.txt")
-        for unit in ("Review", "ShearReview", "ContinueReview", "SuccessorReview", "CubicReview", "LifetimeReview", "LifetimeOblique", "LifetimeMeasured", "ControlRefusals"):
+        for unit in ("Review", "ShearReview", "ContinueReview", "SuccessorReview", "CubicReview", "LifetimeReview", "LifetimeOblique", "LifetimeMeasured", "Thread", "ControlRefusals"):
             run(["leanchecker", "-v", "Toromi.Client." + unit], cwd=FORMAL, env=en,
                 report=report / f"{unit}-lean-replay.txt")
         context = run(["rocq", "check", "-silent", "-o", *proj, *["Toromi."+Path(p).stem for p in units],
