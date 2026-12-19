@@ -31,42 +31,43 @@
   </figure>
 
   <article>
-    <p>We have stopped the exposure. We have yet to finish the calculation.</p>
+    <section id="thread">
+      <h2>0. The thread</h2>
+      <p>Every point on the thread keeps its height. The surface in Figure&nbsp;1 is the record of the same line drawn 384 times at equal intervals of time. What becomes of the flow after we close the shutter?</p>
 
-    <p>Every point on the thread keeps its height. The surface in Figure&nbsp;1 is the record of the same line drawn 384 times at equal intervals of time. What becomes of the flow after we close the shutter?</p>
+      <p>Let <i>u</i> be the velocity, initially <i>a</i>. Add the lengths of its Fourier coefficients, counting both signs, and call the sum <i>W</i><sub>0</sub>(<i>u</i>). At each time the solution attains, give it the weight</p>
+      <div class="equation">
+        <math display="block">
+          <mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
+          <mi>exp</mi><mrow><mo>[</mo><mo>−</mo>
+          <msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup>
+          <msup><mrow><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mn>2</mn></msup>
+          <mspace width="0.2em"/><mi mathvariant="normal">d</mi><mi>s</mi><mo>]</mo></mrow><mo>.</mo>
+        </math>
+        <span>(1)</span>
+      </div>
+      <p>Call the infimum of these weights <i>G</i>(<i>a</i>). At the close of the exposure the weight is about 0.01759. Start the calculation again with the velocity at that moment and we find <span class="term"><i>G</i>(<i>u</i>(0.68)) ≈ 0.58499.</span> The two readings multiply.</p>
+      <div class="equation">
+        <math display="block">
+          <mi>G</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
+          <mspace width="0.15em"/><mi>G</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>.</mo>
+        </math>
+        <span>(2)</span>
+      </div>
+      <p>For the flow in Figure&nbsp;1 we can do the whole calculation by hand. We get <span class="term"><i>G</i>(<i>a</i>) = <i>e</i><sup>−9153/2000</sup> ≈ 0.01029.</span></p>
 
-    <p>Let <i>u</i> be the velocity, initially <i>a</i>. Add the lengths of its Fourier coefficients, counting both signs, and call the sum <i>W</i><sub>0</sub>(<i>u</i>). At each time the solution attains, give it the weight</p>
-    <div class="equation">
-      <math display="block">
-        <mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
-        <mi>exp</mi><mrow><mo>[</mo><mo>−</mo>
-        <msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup>
-        <msup><mrow><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mn>2</mn></msup>
-        <mspace width="0.2em"/><mi mathvariant="normal">d</mi><mi>s</mi><mo>]</mo></mrow><mo>.</mo>
-      </math>
-      <span>(1)</span>
-    </div>
-    <p>Call the infimum of these weights <i>G</i>(<i>a</i>). At the close of the exposure the weight is about 0.01759. Start the calculation again with the velocity at that moment and we find <span class="term"><i>G</i>(<i>u</i>(0.68)) ≈ 0.58499.</span> The two readings multiply.</p>
-    <div class="equation">
-      <math display="block">
-        <mi>G</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
-        <mspace width="0.15em"/><mi>G</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>.</mo>
-      </math>
-      <span>(2)</span>
-    </div>
-    <p>For the flow in Figure&nbsp;1 we can do the whole calculation by hand. We get <span class="term"><i>G</i>(<i>a</i>) = <i>e</i><sup>−9153/2000</sup> ≈ 0.01029.</span></p>
-
-    <details>
-      <summary>The calculation for Figure 1</summary>
-      <p>Use the torus of side 2π and viscosity one. Write <span class="term"><i>v</i>(<i>z</i>) = (sin <i>z</i>, cos <i>z</i>, 0).</span> Put <i>A</i> = 27/20 and <i>B</i> = 9/5. The velocity is</p>
-      <p class="formula"><span><i>u</i>(<i>z</i>, <i>t</i>) = <i>Ae</i><sup>−<i>t</i></sup> <i>v</i>(<i>z</i>)</span> <span>+ <i>Be</i><sup>−4<i>t</i></sup> <i>v</i>(2<i>z</i> + 0.7).</span></p>
-      <p>At each time the velocity varies only with height and has no vertical component. Thus the transport term vanishes, the pressure is constant and each wave decays by diffusion. Integrating at fixed height gives the two displacements along <i>v</i>(<i>z</i>) and <i>v</i>(2<i>z</i> + 0.7), respectively,</p>
-      <p class="formula"><span><i>A</i>(1 − <i>e</i><sup>−<i>t</i></sup>)</span> &nbsp; and &nbsp; <span>(<i>B</i>/4)(1 − <i>e</i><sup>−4<i>t</i></sup>).</span></p>
-      <p>Each wave of unit amplitude contributes two Fourier coefficients of length 1/√2. Hence <span class="term"><i>W</i><sub>0</sub>(<i>u</i>) = √2 (<i>Ae</i><sup>−<i>t</i></sup> + <i>Be</i><sup>−4<i>t</i></sup>).</span> Square and integrate from <i>t</i> to infinity. The remaining integral is</p>
-      <p class="formula"><span><i>R</i>(<i>t</i>) = <i>A</i>²<i>e</i><sup>−2<i>t</i></sup></span> <span>+ (4<i>AB</i>/5) <i>e</i><sup>−5<i>t</i></sup></span> <span>+ (<i>B</i>²/4) <i>e</i><sup>−8<i>t</i></sup>.</span></p>
-      <p>Now <i>R</i>(0) = 9153/2000. The two factors in (2) are <i>e</i><sup><i>R</i>(<i>t</i>) − <i>R</i>(0)</sup> and <i>e</i><sup>−<i>R</i>(<i>t</i>)</sup>. The shutter time cancels.</p>
-      <p class="links"><a href="https://github.com/Protonk/toromi/blob/main/clients/lifetime/Thread.lean">Proof in Lean</a> · <a href="https://github.com/Protonk/toromi/blob/main/site/thread.js">Drawing</a></p>
-    </details>
+      <details>
+        <summary>The calculation for Figure 1</summary>
+        <p>Use the torus of side 2π and viscosity one. Write <span class="term"><i>v</i>(<i>z</i>) = (sin <i>z</i>, cos <i>z</i>, 0).</span> Put <i>A</i> = 27/20 and <i>B</i> = 9/5. The velocity is</p>
+        <p class="formula"><span><i>u</i>(<i>z</i>, <i>t</i>) = <i>Ae</i><sup>−<i>t</i></sup> <i>v</i>(<i>z</i>)</span> <span>+ <i>Be</i><sup>−4<i>t</i></sup> <i>v</i>(2<i>z</i> + 0.7).</span></p>
+        <p>At each time the velocity varies only with height and has no vertical component. Thus the transport term vanishes, the pressure is constant and each wave decays by diffusion. Integrating at fixed height gives the two displacements along <i>v</i>(<i>z</i>) and <i>v</i>(2<i>z</i> + 0.7), respectively,</p>
+        <p class="formula"><span><i>A</i>(1 − <i>e</i><sup>−<i>t</i></sup>)</span> &nbsp; and &nbsp; <span>(<i>B</i>/4)(1 − <i>e</i><sup>−4<i>t</i></sup>).</span></p>
+        <p>Each wave of unit amplitude contributes two Fourier coefficients of length 1/√2. Hence <span class="term"><i>W</i><sub>0</sub>(<i>u</i>) = √2 (<i>Ae</i><sup>−<i>t</i></sup> + <i>Be</i><sup>−4<i>t</i></sup>).</span> Square and integrate from <i>t</i> to infinity. The remaining integral is</p>
+        <p class="formula"><span><i>R</i>(<i>t</i>) = <i>A</i>²<i>e</i><sup>−2<i>t</i></sup></span> <span>+ (4<i>AB</i>/5) <i>e</i><sup>−5<i>t</i></sup></span> <span>+ (<i>B</i>²/4) <i>e</i><sup>−8<i>t</i></sup>.</span></p>
+        <p>Now <i>R</i>(0) = 9153/2000. The two factors in (2) are <i>e</i><sup><i>R</i>(<i>t</i>) − <i>R</i>(0)</sup> and <i>e</i><sup>−<i>R</i>(<i>t</i>)</sup>. The shutter time cancels.</p>
+        <p class="links"><a href="https://github.com/Protonk/toromi/blob/main/clients/lifetime/Thread.lean">Proof in Lean</a> · <a href="https://github.com/Protonk/toromi/blob/main/site/thread.js">Drawing</a></p>
+      </details>
+    </section>
 
     <section id="paper">
       <h2>1. The paper</h2>
