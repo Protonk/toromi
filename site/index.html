@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toromi · On the lifetime of an unforced flow</title>
+  <meta name="description" content="What can a finite Fourier calculation tell us about the lifetime of an unforced Navier–Stokes flow? A paper, a Lean library and a worked example.">
+  <meta property="og:title" content="Toromi">
+  <meta property="og:description" content="On the lifetime of an unforced flow">
+  <meta property="og:image" content="https://protonk.github.io/toromi/thread.png">
+  <meta property="og:image:alt" content="One thread carried by a periodic shear, seen in a long exposure.">
+  <link rel="stylesheet" href="page.css">
+  <script defer src="thread.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Toromi</h1>
+    <p>On the lifetime of an unforced flow</p>
+  </header>
+
+  <figure>
+    <div class="plate">
+      <canvas hidden tabindex="0" role="img" aria-label="A thread swept into two overlapping blue folds. Drag or use the arrow keys to turn. Pinch or use plus and minus to zoom. Double-tap or press Home to reset."></canvas>
+      <img src="thread.png" alt="A long exposure of one thread swept into two overlapping blue folds.">
+    </div>
+    <figcaption>
+      <span><b>Figure 1.</b> A straight thread carried by an unforced periodic solution of the three-dimensional Navier–Stokes equation. The exposure ends at <span class="term"><i>t</i> = 0.68.</span></span>
+      <a id="full" href="thread/">Full view</a>
+    </figcaption>
+  </figure>
+
+  <article>
+    <p>We have stopped the exposure. We have yet to finish the calculation.</p>
+
+    <p>Every point on the thread keeps its height. The surface in Figure&nbsp;1 is the record of the same line drawn 384 times at equal intervals of time. What becomes of the flow after we close the shutter?</p>
+
+    <p>Let <i>u</i> be the velocity, initially <i>a</i>. Add the lengths of its Fourier coefficients, counting both signs, and call the sum <i>W</i><sub>0</sub>(<i>u</i>). At each time the solution attains, give it the weight</p>
+    <div class="equation">
+      <math display="block">
+        <mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
+        <mi>exp</mi><mrow><mo>[</mo><mo>−</mo>
+        <msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup>
+        <msup><mrow><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mn>2</mn></msup>
+        <mspace width="0.2em"/><mi mathvariant="normal">d</mi><mi>s</mi><mo>]</mo></mrow><mo>.</mo>
+      </math>
+      <span>(1)</span>
+    </div>
+    <p>Call the infimum of these weights <i>G</i>(<i>a</i>). At the close of the exposure the weight is about 0.01759. Start the calculation again with the velocity at that moment and we find <span class="term"><i>G</i>(<i>u</i>(0.68)) ≈ 0.58499.</span> The two readings multiply.</p>
+    <div class="equation">
+      <math display="block">
+        <mi>G</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
+        <mspace width="0.15em"/><mi>G</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>.</mo>
+      </math>
+      <span>(2)</span>
+    </div>
+    <p>For the flow in Figure&nbsp;1 we can do the whole calculation by hand. We get <span class="term"><i>G</i>(<i>a</i>) = <i>e</i><sup>−9153/2000</sup> ≈ 0.01029.</span></p>
+
+    <details>
+      <summary>The calculation for Figure 1</summary>
+      <p>Use the torus of side 2π and viscosity one. Write <span class="term"><i>v</i>(<i>z</i>) = (sin <i>z</i>, cos <i>z</i>, 0).</span> Put <i>A</i> = 27/20 and <i>B</i> = 9/5. The velocity is</p>
+      <p class="formula"><span><i>u</i>(<i>z</i>, <i>t</i>) = <i>Ae</i><sup>−<i>t</i></sup> <i>v</i>(<i>z</i>)</span> <span>+ <i>Be</i><sup>−4<i>t</i></sup> <i>v</i>(2<i>z</i> + 0.7).</span></p>
+      <p>At each time the velocity varies only with height and has no vertical component. Thus the transport term vanishes, the pressure is constant and each wave decays by diffusion. Integrating at fixed height gives the two displacements along <i>v</i>(<i>z</i>) and <i>v</i>(2<i>z</i> + 0.7), respectively,</p>
+      <p class="formula"><span><i>A</i>(1 − <i>e</i><sup>−<i>t</i></sup>)</span> &nbsp; and &nbsp; <span>(<i>B</i>/4)(1 − <i>e</i><sup>−4<i>t</i></sup>).</span></p>
+      <p>Each wave of unit amplitude contributes two Fourier coefficients of length 1/√2. Hence <span class="term"><i>W</i><sub>0</sub>(<i>u</i>) = √2 (<i>Ae</i><sup>−<i>t</i></sup> + <i>Be</i><sup>−4<i>t</i></sup>).</span> Square and integrate from <i>t</i> to infinity. The remaining integral is</p>
+      <p class="formula"><span><i>R</i>(<i>t</i>) = <i>A</i>²<i>e</i><sup>−2<i>t</i></sup></span> <span>+ (4<i>AB</i>/5) <i>e</i><sup>−5<i>t</i></sup></span> <span>+ (<i>B</i>²/4) <i>e</i><sup>−8<i>t</i></sup>.</span></p>
+      <p>Now <i>R</i>(0) = 9153/2000. The two factors in (2) are <i>e</i><sup><i>R</i>(<i>t</i>) − <i>R</i>(0)</sup> and <i>e</i><sup>−<i>R</i>(<i>t</i>)</sup>. The shutter time cancels.</p>
+      <p class="links"><a href="https://github.com/Protonk/toromi/blob/main/clients/lifetime/Thread.lean">Proof in Lean</a> · <a href="https://github.com/Protonk/toromi/blob/main/site/thread.js">Drawing</a></p>
+    </details>
+
+    <section id="paper">
+      <h2>1. The paper</h2>
+      <p>How much can a finite calculation tell us about whether a fluid will behave itself forever?</p>
+      <p>For the unforced periodic problem, <i>G</i>(<i>a</i>) is positive exactly when the strong solution exists for all time. A finite Fourier calculation can give upper and lower bounds on <i>G</i>(<i>a</i>) even when the solution ends before the calculation does.</p>
+      <p>We choose a path we can calculate, substitute it into the equation and keep the discrepancy. The estimate charges us both for that discrepancy and for any difference between the initial velocities.</p>
+      <p class="citation"><cite>A two-sided certificate for a Navier–Stokes lifetime observable</cite><br>By <a href="mailto:adam@adampunk.com">Adam</a> &ensp;·&ensp; <a href="paper/lifetime-observable.pdf">PDF</a> &ensp;·&ensp; <a href="https://github.com/Protonk/toromi/blob/main/paper/lifetime-observable.rst">Manuscript</a></p>
+    </section>
+
+    <section id="library">
+      <h2>2. The library</h2>
+      <p>With Toromi in a Lean 4 project, the following gives a bound on the change in <i>G</i> when we change the initial velocity. Both velocities are real, divergence-free, mean-zero <i>H</i>⁵ fields on the torus. Here <code>minusOne</code> sums the lengths of the Fourier coefficients after dividing each by the length of its wavevector.</p>
+      <pre><code>import Toromi.Lifetime
+
+open Toromi.Lifetime
+open Toromi.GlobalControl
+open Toromi.SuccessorProcedure
+
+example (a b : State) :
+    |observable a - observable b| ≤
+      3 * minusOne (a.val - b.val) :=
+  observable_lipschitz a b</code></pre>
+      <p>The <a href="https://github.com/Protonk/toromi/blob/main/clients/lifetime/Thread.lean">proof for Figure 1</a> starts with the four signed Fourier coefficients. It checks the equation at every frequency and proves (2) for this flow at every nonnegative time.</p>
+      <p>Two small projects take other starting points. One computes <i>G</i> for an <a href="https://github.com/Protonk/toromi/tree/main/clients/lifetime/lean">oblique shear</a>. The other starts with a <a href="https://github.com/Protonk/toromi/tree/main/clients/lifetime/release">finite measurement</a> and a bound on the frequencies it misses.</p>
+      <p class="links"><a href="https://github.com/Protonk/toromi/blob/main/LIBRARY.md">Library guide</a> · <a href="https://github.com/Protonk/toromi/blob/main/LIBRARY.md#replay-levels">Reproducing the results</a></p>
+    </section>
+
+    <section id="further">
+      <h2>3. Further calculations</h2>
+      <p><a href="https://github.com/Protonk/toromi/tree/main/experiments/phase-pair">What energy misses.</a> Two velocities agree in energy at every frequency. In the vertical cosine at <span class="term">(1, 1, 0)</span> the initial rate of change of energy is +1 for the first velocity and −3 for the second.</p>
+      <p><a href="paper/signed-fourier-observable.pdf">What a sign can tell you</a> (PDF). A cubic approximation gives zero at the frequency (2, 2, 2). Its interaction terms and a bound on the discrepancy give a strictly positive reading of the actual flow for a short interval.</p>
+      <p><a href="https://github.com/Protonk/toromi/tree/main/experiments/lifetime">Three interacting shears.</a> In §5 of the paper, an exact shear gives the tighter bounds in the first example. In the second, only the polynomial comparison gives a positive lower bound.</p>
+    </section>
+  </article>
+</main>
+<footer>
+  <a href="https://github.com/Protonk/toromi/blob/main/spec/conventions.md">Conventions</a>
+  <a href="https://github.com/Protonk/toromi/blob/main/CLAIMS.md">Claim ledger</a>
+  <a href="https://github.com/Protonk/toromi">Source</a>
+  <a href="https://github.com/Protonk/toromi/blob/main/LICENSE">MIT</a>
+  <a href="https://github.com/Protonk/toromi/blob/main/paper/LICENSE.md">CC BY 4.0</a>
+</footer>
+</body>
+</html>

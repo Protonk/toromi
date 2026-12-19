@@ -1,0 +1,160 @@
+:root {
+  --paper: #fff;
+  --ink: #191b20;
+  --link: #174e80;
+  --sea: #030811;
+  --measure: 38rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: 100% Georgia, "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+main, footer { margin-inline: auto; }
+header {
+  padding: clamp(2.25rem, 5.5vh, 4rem) 1rem clamp(1.7rem, 4vh, 2.75rem);
+  text-align: center;
+}
+h1, h2, p, figure, pre { margin: 0; }
+h1, h2 { font-weight: 400; line-height: 1.1; }
+h1 { font-size: clamp(3rem, 6vw, 4.25rem); letter-spacing: -0.045em; }
+header p {
+  font-size: clamp(1.05rem, 5vw, 1.5rem);
+  line-height: 1.3;
+  font-style: italic;
+  margin-top: 0.38em;
+}
+a, summary {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.18em;
+}
+a:hover, summary:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid #277eae; outline-offset: 4px; }
+figure {
+  width: min(52rem, 100% - 3rem);
+  margin-inline: auto;
+}
+.plate {
+  background: var(--sea);
+  position: relative;
+  overflow: hidden;
+}
+figure .plate {
+  width: 100%;
+  aspect-ratio: 1.44;
+  max-height: 64svh;
+}
+.plate canvas, .plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+canvas {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+canvas:focus-visible { outline-offset: -3px; }
+canvas:active { cursor: grabbing; }
+canvas:not([hidden]) + img { display: none; }
+.full, .full .plate {
+  background: var(--sea);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin: 0.85rem 0 2.25rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #333941;
+}
+figcaption b { margin-right: 0.25em; }
+figcaption > span { max-width: 42rem; }
+#full, .term, .formula span { white-space: nowrap; }
+article, footer { width: min(var(--measure), 100% - 3rem); margin-inline: auto; }
+article {
+  font-size: clamp(1.1rem, 1rem + 0.22vw, 1.2rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+p + p, pre + p { margin-top: 0.9em; }
+sub, sup { font-size: 0.72em; line-height: 0; }
+.equation {
+  display: grid;
+  grid-template-columns: 2em 1fr 2em;
+  margin: 1.25em 0;
+  align-items: center;
+}
+math { grid-column: 2; font-size: 1.12em; }
+.equation > span { text-align: right; font-size: 0.92em; }
+details { margin-top: 1em; }
+summary { cursor: pointer; width: fit-content; font-size: 0.95em; }
+details[open] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #c9ced3;
+}
+details[open] summary { margin-bottom: 1em; }
+.formula { text-align: center; }
+section { margin-top: 2.25em; }
+h2 {
+  font-size: 1.6em;
+  letter-spacing: -0.027em;
+  margin-bottom: 0.65em;
+}
+.links, .citation { font-size: 0.95em; }
+pre {
+  margin-block: 1.3em;
+  padding: 1.1em 0 1.1em 1.3em;
+  border-left: 2px solid #a7bacb;
+  font: 0.79em/1.55 "SFMono-Regular", Menlo, Consolas, monospace;
+  overflow-x: auto;
+  color: #172d40;
+}
+pre code { font: inherit; }
+p code { font: 0.83em Menlo, Consolas, monospace; }
+.citation cite { display: inline-block; margin-bottom: 0.35em; }
+footer {
+  margin-top: 3rem;
+  border-top: 1px solid #c9ced3;
+  padding: 1.35rem 0 3.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
+}
+@media (max-width: 42rem) {
+  figure .plate { aspect-ratio: 0.95; }
+  figcaption { flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.65rem; }
+  .equation { grid-template-columns: 1fr auto; column-gap: 0.4em; }
+  math { grid-column: 1; font-size: 1.02em; }
+  pre { font-size: min(0.78em, 3.4vw); padding-left: 0.8em; }
+  footer { gap: 0.9rem 1.1rem; }
+}
+@media (max-width: 23rem) {
+  article .term { white-space: normal; }
+  math { font-size: 0.91em; }
+}
+@media print {
+  @page { margin: 18mm; }
+  figure { width: 100%; }
+  figure .plate { aspect-ratio: 2; max-height: 35vh; print-color-adjust: exact; }
+  #full, footer { display: none; }
+  article, footer { width: 100%; }
+  article { font-size: 11pt; }
+  header { padding-top: 0; }
+  h1 { font-size: 30pt; }
+  h2 { break-after: avoid; }
+  pre, .equation, figure { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

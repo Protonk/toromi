@@ -15,6 +15,8 @@ The package pins Lean 4.33.1 and the Toromi Git revision. Lake resolves the reco
 
 A second downstream package proves global existence from a finite measurement of a covered shear and a tail budget. At a different physical clock it uses the same library to disprove a free replacement of the reference by zero. Both projects contain their own manifests. [Measurement client and build instructions](clients/lifetime/release)
 
+The [thread in Figure 1](https://protonk.github.io/toromi/) uses two circularly polarized waves. [Thread.lean](clients/lifetime/Thread.lean) uses the comparison theorem at every shutter time to compute the lifetime observable of the pictured flow. [Calculation and local build](experiments/lifetime/README.md#one-thread)
+
 To use the general residual theorem in your own project, put the same Lean version in `lean-toolchain` and add a dependency to `lakefile.toml`.
 
 ```toml

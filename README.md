@@ -2,7 +2,7 @@
 
 Toromi is a paper and a proof library about the unforced three-dimensional Navier–Stokes equation on the periodic torus. The paper asks what a finite Fourier calculation can establish about the lifetime of a solution. The library lets another project check the answer, supply a different comparison field, or prove a theorem about its own initial data.
 
-[Read the paper (PDF)](paper/lifetime-observable.pdf) · [Use the library](LIBRARY.md)
+[Read the paper (PDF)](paper/lifetime-observable.pdf) · [Use the library](LIBRARY.md) · [One thread](https://protonk.github.io/toromi/)
 
 ## The paper
 
